@@ -1490,11 +1490,11 @@ golem:G1_Character rdf:type owl:Class ;
                                      owl:onProperty golem:GP1_is_character_in ;
                                      owl:someValuesFrom golem:G19_Work
                                    ] ;
-                   owl:disjointWith golem:G16_Object ;  
-                   owl:disjointUnionOf (
-                          golem:G23_Character_Individual
-                          golem:G24_Character_Group
-                      ) ;  
+                  #  owl:disjointWith golem:G16_Object ;  
+                  #  owl:disjointUnionOf (
+                  #         golem:G23_Character_Individual
+                  #         golem:G24_Character_Group
+                  #     ) ;  
                    rdfs:comment
                          """“Character is a text- or media-based figure in a storyworld,
 usually human or human-like,” understood through readers’
