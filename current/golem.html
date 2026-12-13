@@ -313,7 +313,7 @@ td {
     "https://schema.org/description": [
       {
         "@language": "en",
-        "@value": "GOLEM ONTOLOGY FOR NARRATIVE AND FICTION\n\n========================================\n\nGOLEM v2.0\n\nCreated by Pianzola, F., Pannach, F., Cheng, L., Yang, X, and\nScotti, L. (GOLEM lab: https://golemlab.eu/), October 10, 2024.\n\nCC BY 4.0\nhttps://creativecommons.org/licenses/by/4.0/legalcode\n\n\nOVERVIEW\n========\n\nGOLEM\n-----\n\nOntology of fiction and narrative, developed as an extension of\nthe Erlangen CRM and aligned with the DOLCE-Lite-Plus Ecosystem.\nIt adopts a DOLCE+DnS Ultralite design pattern for modelling\ntextual and character attributes. GOLEM also reuses selected\nconstructs from LRMoo while preserving their original namespace\nand introducing only the additional classes and relations\nrequired for its modelling purposes.\n\nNarrative phenomena can be viewed as interconnected systems in\nwhich various components influence one another. Understanding\nthe properties of narratives requires analyzing them in relation\nto each other and within their broader context, rather than in\nisolation (Pianzola, 2018). Formal ontologies provide a\nstructured and systematic approach to representing the\nessential elements of storytelling. By capturing relevant\nconcepts, constraints, and interrelationships among narrative\nelements, ontology ensures a consistent and explicit\nrepresentation of the narrative domain.\n\nIn literary studies, traditional quantitative and probabilistic\nmethods often struggle to account for the semantic richness and\nintensional qualities of texts (Ciotti, 2016). In contrast,\nontology modeling highlights the complexities of narrative\nstructure, making these elements explicit and computable.\n\nThe GOLEM project developed an ontology that models narratives\nand fiction independently of their specific domains. To achieve\nthis, the project seeks to identify a common ground that defines\nhow key elements of narrative structure—such as events,\ncharacters, social relationships, and settings—interrelate.\nBy employing a modularization approach, GOLEM will create a\ncomprehensive library of modules that encapsulate these\nnarrative components, including modules for characters,\nrelationships, events, settings, and narrative inference.\n\nFurthermore, the ontology contributes to comparative studies\nby providing a structured framework for analyzing narratives\nacross different cultural contexts. It enhances our understanding\nof cumulative cultural evolution in narratives, allowing for a\nmore nuanced exploration of how narratives evolve and grows\ncumulatively over time (Pianzola et al., 2020).\n\n\nGOLEM v2.0\n----------\n\nGOLEM v2.0 introduces a major architectural and semantic\nrefactoring of the ontology. The ontology now adopts Erlangen\nCRM as its CRM foundation and uses a lightweight reuse strategy\nfor selected LRMoo constructs, avoiding the import of the full\nLRMoo and CRM OWL dependency chain. The feature model has been\nrevised through the DUL Region pattern, with G2_Feature\nrepresented as a region and GP0_has_feature aligned with the\ncorresponding region relation.\n\nThe v2.0 revision further removes the use of\ndol:generically-dependent-on, avoiding an unnecessary semantic\ncommitment where the relevant dependencies can instead be\naddressed through provenance mechanisms.\n\nThese changes substantially reduce the ontology's import\nclosure while preserving the intended semantics of the GOLEM\nconceptualization and improving computational tractability\nand maintainability.\n\nThe detailed description of each module can be read in the\nGitHub wiki:\nhttps://github.com/GOLEM-lab/golem-ontology/wiki\n\n\nREFERENCES\n==========\n\nAbbott, H. P. (2019). Narrativity. In P. Hühn et al. (Eds.),\nThe living handbook of narratology. Hamburg University.\n\nBartalesi, V., Meghini, C., & Metilli, D. (2017). A\nconceptualisation of narratives and its expression in the CRM.\nInternational Journal of Metadata, Semantics and Ontologies,\n12(1), 35-46. https://doi.org/10.1504/IJMSO.2017.087692\n\nBekiari, C., Bruseker, G., Canning, E., Doerr, M., Michon, P.,\nOre, C.-E., Stead, S., & Velios, A. (2024, October).\nConceptual reference model (CIDOC CRM), version 7.3\n(Tech. rep.). CIDOC CRM-SIG.\n\nCarroll, N. (2015). Interpretation. In The Routledge companion\nto philosophy of literature (pp. 302–312). Routledge.\n\nChaturvedi, S., Srivastava, S., Daume III, H., & Dyer, C.\n(2015). Modeling dynamic relationships between characters\nin literary novels. arXiv preprint arXiv:1511.09376.\nhttp://arxiv.org/abs/1511.09376\n\nCiotti, F. (2016). Toward a formal ontology for narrative.\nMATLIT: Materialidades da Literatura, 4(1), 29-44.\n\nDoerr, M., Kritsotaki, A., Rousakis, Y., Hiebel, G., &\nTheodoridou, M. (2023, October). CRMsci: The scientific\nobservation model (Tech. rep.). CIDOC CRM-SIG.\n\nJannidis, F. (2019). Character. In P. Hühn et al. (Eds.),\nThe living handbook of narratology. Hamburg University.\n\nKukkonen, K. (2019). Plot. In P. Hühn et al. (Eds.),\nThe living handbook of narratology. Hamburg University.\n\nLea, K. M. (1962). Italian popular comedy: A study in the\ncommedia dell'arte, 1560–1620 with special reference to the\nEnglish stage (Vol. 1). Russell & Russell.\n\nMika, P., & Gangemi, A. (2016). Descriptions of social\nrelations. Benefits, 1, 14.\n\nPannach, F. (2023, July). “Orpheus came to his end by being\nstruck by a thunderbolt”: Annotating events in mythological\nsequences. In Proceedings of the 17th Linguistic Annotation\nWorkshop (LAW-XVII) (pp. 10-18).\n\nPannach, F. A. K. (2024). Narrative echoes across time and space.\n\nPannach, F., Sporleder, C., May, W., Krishnan, A., &\nSewchurran, A. (2021). Of lions and Yakshis. Semantic Web,\n12(2), 219-239.\n\nPropp, V. (1968). Morphology of the folktale.\nUniversity of Texas Press.\n\nPianzola, F. (2018). Looking at narrative as a complex system:\nThe proteus principle. In Narrating complexity (pp. 101-122).\n\nPianzola, F., Acerbi, A., & Rebora, S. (2020). Cultural\naccumulation and improvement in online fan fiction.\nIn CEUR Workshop Proceedings (Vol. 2723). CEUR-WS. org.\n\nRyan, M.-L. (2019). Space. In P. Hühn et al. (Eds.),\nThe living handbook of narratology. Hamburg University.\n\nSanfilippo, E. M., & Ferrario, R. (2024).\nD3.1—Observations modeling: State of the art.\n\nSchöch, C., Hinzmann, M., Röttgermann, J., Dietz, K., &\nKlee, A. (2022). Smart modelling for literary history.\nInternational Journal of Humanities and Arts Computing,\n16(1), 78–93.\n\nZgoll, A., Cuperly, B., & Cöster-Gilbert, A. (2023).\nIn search of Dumuzi: An introduction to holistic narratology.\nIn The shape of stories (pp. 285-350). Brill.\n\nZgoll, C. (2020). Myths as polymorphous and polystratic\nErzählstoffe. In Mythische Sphärenwechsel: Methodisch neue\nZugänge zu antiken Mythen in Orient und Okzident\n(pp. 9-82)."
+        "@value": "GOLEM ONTOLOGY FOR NARRATIVE AND FICTION\n========================================\n\nGOLEM v2.0\n----------\n\nCreated by Pianzola, F., Pannach, F., Cheng, L., Yang, X, and\nScotti, L. (GOLEM lab: https://golemlab.eu/), October 10, 2024.\n\nCC BY 4.0\nhttps://creativecommons.org/licenses/by/4.0/legalcode\n\n\nOVERVIEW\n========\n\nGOLEM\n-----\n\nOntology of fiction and narrative, developed as an extension of\nthe Erlangen CRM and aligned with the DOLCE-Lite-Plus Ecosystem.\nIt adopts a DOLCE+DnS Ultralite design pattern for modelling\ntextual and character attributes. GOLEM also reuses selected\nconstructs from LRMoo while preserving their original namespace\nand introducing only the additional classes and relations\nrequired for its modelling purposes.\n\nNarrative phenomena can be viewed as interconnected systems in\nwhich various components influence one another. Understanding\nthe properties of narratives requires analyzing them in relation\nto each other and within their broader context, rather than in\nisolation (Pianzola, 2018). Formal ontologies provide a\nstructured and systematic approach to representing the\nessential elements of storytelling. By capturing relevant\nconcepts, constraints, and interrelationships among narrative\nelements, ontology ensures a consistent and explicit\nrepresentation of the narrative domain.\n\nIn literary studies, traditional quantitative and probabilistic\nmethods often struggle to account for the semantic richness and\nintensional qualities of texts (Ciotti, 2016). In contrast,\nontology modeling highlights the complexities of narrative\nstructure, making these elements explicit and computable.\n\nThe GOLEM project developed an ontology that models narratives\nand fiction independently of their specific domains. To achieve\nthis, the project seeks to identify a common ground that defines\nhow key elements of narrative structure—such as events,\ncharacters, social relationships, and settings—interrelate.\nBy employing a modularization approach, GOLEM will create a\ncomprehensive library of modules that encapsulate these\nnarrative components, including modules for characters,\nrelationships, events, settings, and narrative inference.\n\nFurthermore, the ontology contributes to comparative studies\nby providing a structured framework for analyzing narratives\nacross different cultural contexts. It enhances our understanding\nof cumulative cultural evolution in narratives, allowing for a\nmore nuanced exploration of how narratives evolve and grows\ncumulatively over time (Pianzola et al., 2020).\n\n\nGOLEM v2.0\n----------\n\nGOLEM v2.0 introduces a major architectural and semantic\nrefactoring of the ontology. The ontology now adopts Erlangen\nCRM as its CRM foundation and uses a lightweight reuse strategy\nfor selected LRMoo constructs, avoiding the import of the full\nLRMoo and CRM OWL dependency chain. The feature model has been\nrevised through the DUL Region pattern, with G2_Feature\nrepresented as a region and GP0_has_feature aligned with the\ncorresponding region relation.\n\nThe v2.0 revision further removes the use of\ndol:generically-dependent-on, avoiding an unnecessary semantic\ncommitment where the relevant dependencies can instead be\naddressed through provenance mechanisms.\n\nThese changes substantially reduce the ontology's import\nclosure while preserving the intended semantics of the GOLEM\nconceptualization and improving computational tractability\nand maintainability.\n\nThe detailed description of each module can be read in the\nGitHub wiki:\nhttps://github.com/GOLEM-lab/golem-ontology/wiki\n\n\nREFERENCES\n==========\n\nAbbott, H. P. (2019). Narrativity. In P. Hühn et al. (Eds.),\nThe living handbook of narratology. Hamburg University.\n\nBartalesi, V., Meghini, C., & Metilli, D. (2017). A\nconceptualisation of narratives and its expression in the CRM.\nInternational Journal of Metadata, Semantics and Ontologies,\n12(1), 35-46. https://doi.org/10.1504/IJMSO.2017.087692\n\nBekiari, C., Bruseker, G., Canning, E., Doerr, M., Michon, P.,\nOre, C.-E., Stead, S., & Velios, A. (2024, October).\nConceptual reference model (CIDOC CRM), version 7.3\n(Tech. rep.). CIDOC CRM-SIG.\n\nCarroll, N. (2015). Interpretation. In The Routledge companion\nto philosophy of literature (pp. 302–312). Routledge.\n\nChaturvedi, S., Srivastava, S., Daume III, H., & Dyer, C.\n(2015). Modeling dynamic relationships between characters\nin literary novels. arXiv preprint arXiv:1511.09376.\nhttp://arxiv.org/abs/1511.09376\n\nCiotti, F. (2016). Toward a formal ontology for narrative.\nMATLIT: Materialidades da Literatura, 4(1), 29-44.\n\nDoerr, M., Kritsotaki, A., Rousakis, Y., Hiebel, G., &\nTheodoridou, M. (2023, October). CRMsci: The scientific\nobservation model (Tech. rep.). CIDOC CRM-SIG.\n\nJannidis, F. (2019). Character. In P. Hühn et al. (Eds.),\nThe living handbook of narratology. Hamburg University.\n\nKukkonen, K. (2019). Plot. In P. Hühn et al. (Eds.),\nThe living handbook of narratology. Hamburg University.\n\nLea, K. M. (1962). Italian popular comedy: A study in the\ncommedia dell'arte, 1560–1620 with special reference to the\nEnglish stage (Vol. 1). Russell & Russell.\n\nMika, P., & Gangemi, A. (2016). Descriptions of social\nrelations. Benefits, 1, 14.\n\nPannach, F. (2023, July). “Orpheus came to his end by being\nstruck by a thunderbolt”: Annotating events in mythological\nsequences. In Proceedings of the 17th Linguistic Annotation\nWorkshop (LAW-XVII) (pp. 10-18).\n\nPannach, F. A. K. (2024). Narrative echoes across time and space.\n\nPannach, F., Sporleder, C., May, W., Krishnan, A., &\nSewchurran, A. (2021). Of lions and Yakshis. Semantic Web,\n12(2), 219-239.\n\nPropp, V. (1968). Morphology of the folktale.\nUniversity of Texas Press.\n\nPianzola, F. (2018). Looking at narrative as a complex system:\nThe proteus principle. In Narrating complexity (pp. 101-122).\n\nPianzola, F., Acerbi, A., & Rebora, S. (2020). Cultural\naccumulation and improvement in online fan fiction.\nIn CEUR Workshop Proceedings (Vol. 2723). CEUR-WS. org.\n\nRyan, M.-L. (2019). Space. In P. Hühn et al. (Eds.),\nThe living handbook of narratology. Hamburg University.\n\nSanfilippo, E. M., & Ferrario, R. (2024).\nD3.1—Observations modeling: State of the art.\n\nSchöch, C., Hinzmann, M., Röttgermann, J., Dietz, K., &\nKlee, A. (2022). Smart modelling for literary history.\nInternational Journal of Humanities and Arts Computing,\n16(1), 78–93.\n\nZgoll, A., Cuperly, B., & Cöster-Gilbert, A. (2023).\nIn search of Dumuzi: An introduction to holistic narratology.\nIn The shape of stories (pp. 285-350). Brill.\n\nZgoll, C. (2020). Myths as polymorphous and polystratic\nErzählstoffe. In Mythische Sphärenwechsel: Methodisch neue\nZugänge zu antiken Mythen in Orient und Okzident\n(pp. 9-82)."
       }
     ],
     "https://schema.org/license": [
@@ -442,9 +442,8 @@ td {
             <dt>
               <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
             </dt>
-            <dd><p>GOLEM ONTOLOGY FOR NARRATIVE AND FICTION</p>
-<p>========================================</p>
-<p>GOLEM v2.0</p>
+            <dd><h1>GOLEM ONTOLOGY FOR NARRATIVE AND FICTION</h1>
+<h2>GOLEM v2.0</h2>
 <p>Created by Pianzola, F., Pannach, F., Cheng, L., Yang, X, and
 Scotti, L. (GOLEM lab: https://golemlab.eu/), October 10, 2024.</p>
 <p>CC BY 4.0
@@ -1096,7 +1095,7 @@ of the myth.</p></td>
                           <span class="cardinality">some</span>
                           <span>
                             <span>
-                              <a href="n39c9ec82010f4fac9266de00201b50b0b9">n39c9ec82010f4fac9266de00201b50b0b9</a>
+                              <a href="n480becd77e2f486da5a85caccde24ab9b9">n480becd77e2f486da5a85caccde24ab9b9</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -1162,8 +1161,7 @@ of the myth.</p></td>
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>A narrative role refers to the functional roles that
-characters (G1), and, in some cases, animated objects (G16), play within a story.</p></td>
+              <td><p>A narrative role refers to the functional roles that characters (G1), and, in some cases, animated objects (G16), play within a story.</p></td>
             </tr>
             <tr>
               <th>
@@ -1198,7 +1196,7 @@ characters (G1), and, in some cases, animated objects (G16), play within a story
                           <span class="cardinality">some</span>
                           <span>
                             <span>
-                              <a href="n39c9ec82010f4fac9266de00201b50b0b15">n39c9ec82010f4fac9266de00201b50b0b15</a>
+                              <a href="n480becd77e2f486da5a85caccde24ab9b15">n480becd77e2f486da5a85caccde24ab9b15</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -1236,7 +1234,7 @@ characters (G1), and, in some cases, animated objects (G16), play within a story
                           <span class="cardinality">some</span>
                           <span>
                             <span>
-                              <a href="n39c9ec82010f4fac9266de00201b50b0b20">n39c9ec82010f4fac9266de00201b50b0b20</a>
+                              <a href="n480becd77e2f486da5a85caccde24ab9b20">n480becd77e2f486da5a85caccde24ab9b20</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -1279,8 +1277,14 @@ Alternate Universe settings.</p></td>
                 <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#example" title="An example of the use of a concept. Defined in SKOS Vocabulary">Example</a>
               </th>
               <td>
-                <pre>The Wizarding World for the Harry Potter novels. 'The
-setting of 'Eveline' [by J. Joyce] is early 20th-century lower-middle-class Dublin' (Ryan, 2015).</pre>
+                <ul>
+                  <li>
+                    <pre>The Wizarding World for the Harry Potter novels.</pre>
+                  </li>
+                  <li>
+                    <pre>The setting of 'Eveline' [by J. Joyce] is early 20th-century lower-middle-class Dublin' (Ryan, 2015).</pre>
+                  </li>
+                </ul>
               </td>
             </tr>
             <tr>
@@ -1306,7 +1310,7 @@ setting of 'Eveline' [by J. Joyce] is early 20th-century lower-middle-class Dubl
                       <span class="cardinality">some</span>
                       <span>
                         <span>
-                          <a href="n39c9ec82010f4fac9266de00201b50b0b24">n39c9ec82010f4fac9266de00201b50b0b24</a>
+                          <a href="n480becd77e2f486da5a85caccde24ab9b24">n480becd77e2f486da5a85caccde24ab9b24</a>
                           <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                         </span>
                       </span>
@@ -1344,8 +1348,7 @@ within the narrative domain.</p></td>
                 <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#example" title="An example of the use of a concept. Defined in SKOS Vocabulary">Example</a>
               </th>
               <td>
-                <pre>'England' or the 'Forbidden Forest' as depicted in the
-Harry Potter series—both conceived and situated within the fictional narrative context.</pre>
+                <pre>'England' or the 'Forbidden Forest' as depicted in the Harry Potter series—both conceived and situated within the fictional narrative context.</pre>
               </td>
             </tr>
             <tr>
@@ -1545,10 +1548,7 @@ flower.</pre>
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>A fandom is a group of fans who share a common
-interest in a particular work or topic, such as a
-book or movie, and engage in fan activities like
-discussions or creating fan works.</p></td>
+              <td><p>A fandom is a group of fans who share a common interest in a particular work or topic, such as a book or movie, and engage in fan activities like discussions or creating fan works.</p></td>
             </tr>
             <tr>
               <th>
@@ -1607,10 +1607,7 @@ discussions or creating fan works.</p></td>
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>An object refers to a persistent item that has a
-narrative significance in the story and, although it
-may also play narrative roles, is distinct from a
-character.</p></td>
+              <td><p>An object refers to a persistent item that has a narrative significance in the story and, although it may also play narrative roles, is distinct from a character.</p></td>
             </tr>
             <tr>
               <th>
@@ -1646,7 +1643,7 @@ character.</p></td>
                       <span class="cardinality">only</span>
                       <span>
                         <span>
-                          <a href="n39c9ec82010f4fac9266de00201b50b0b34">n39c9ec82010f4fac9266de00201b50b0b34</a>
+                          <a href="n480becd77e2f486da5a85caccde24ab9b34">n480becd77e2f486da5a85caccde24ab9b34</a>
                           <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                         </span>
                       </span>
@@ -1676,16 +1673,14 @@ character.</p></td>
 defining a character's identity, including biographical
 (e.g., birth, death), physical (e.g., hair color,
 scars), and psychological features (e.g., personality).
-These three subcategories are specified using
-ecrm:E55_Type.</p></td>
+These three subcategories are specified using ecrm:E55_Type.</p></td>
             </tr>
             <tr>
               <th>
                 <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#example" title="An example of the use of a concept. Defined in SKOS Vocabulary">Example</a>
               </th>
               <td>
-                <pre>Harry Potter’s bravery as inferred from the
-sentence “Harry screwed up his courage” (chapter 17 of 'Harry Potter and the Philosopher’s Stone').</pre>
+                <pre>Harry Potter’s bravery as inferred from the sentence “Harry screwed up his courage” (chapter 17 of 'Harry Potter and the Philosopher’s Stone').</pre>
               </td>
             </tr>
             <tr>
@@ -1764,9 +1759,8 @@ specified using ecrm:E55_Type.</p></td>
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>In GOLEM, a Work is a specific variant of a narrative
-Stoff. It includes specific characters, events, themes,
-and settings that are organized in a particular way (e.g. syuzhet).</p></td>
+              <td><p>In GOLEM, a Work is a specific variant of a narrative Stoff.
+It includes specific characters, events, themes, and settings that are organized in a particular way (e.g. syuzhet).</p></td>
             </tr>
             <tr>
               <th>
@@ -1833,8 +1827,7 @@ and settings that are organized in a particular way (e.g. syuzhet).</p></td>
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>In GOLEM, an expression is the realization of a work,
-reflecting how a story is conveyed through specific forms such as texts, audio, movies, or other visual media.</p></td>
+              <td><p>In GOLEM, an expression is the realization of a work, reflecting how a story is conveyed through specific forms such as texts, audio, movies, or other visual media.</p></td>
             </tr>
             <tr>
               <th>
@@ -1896,8 +1889,25 @@ reflecting how a story is conveyed through specific forms such as texts, audio, 
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>A position within exactly one narrative sequence (G7), identifying exactly one narrative unit (G9)
-                                   and ordered relative to the other positions of the same sequence.</p></td>
+              <td><p>A position within exactly one narrative sequence (G7), identifying exactly one narrative unit (G9) and ordered relative to the other positions of the same sequence.</p></td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#example" title="An example of the use of a concept. Defined in SKOS Vocabulary">Example</a>
+              </th>
+              <td>
+                <pre>The narrative unit H4 (“Apollo loves Hyacinthus”) is
+placed at position fab_4 in the fabula and at position
+syu_1 in the syuzhet of the same narrative. In the fabula,
+fab_4 is followed by fab_5, which identifies H5 (“Apollo
+mourns Hyacinthus”). In the syuzhet, syu_1 is instead
+followed by syu_2, which identifies H6 (“Apollo meets
+Hyacinthus”). Each position belongs to exactly one
+narrative sequence and identifies exactly one narrative
+unit. Thus, H4 can participate in both sequences while
+occupying distinct positions and having different
+successors in each sequence.</pre>
+              </td>
             </tr>
             <tr>
               <th>
@@ -2318,10 +2328,7 @@ features can be further specified using ecrm:E55_Type.</p></td>
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>A psychological state is a temporal mental condition
-that may change over time but possesses relatively
-constant qualities, such as emotions, motivations,
-beliefs, and goals.</p></td>
+              <td><p>A psychological state is a temporal mental condition that may change over time but possesses relatively constant qualities, such as emotions, motivations, beliefs, and goals.</p></td>
             </tr>
             <tr>
               <th>
@@ -2380,7 +2387,7 @@ and criticizes Hermione. His anger reveals his jealousy
                           <span class="cardinality">only</span>
                           <span>
                             <span>
-                              <a href="n39c9ec82010f4fac9266de00201b50b0b49">n39c9ec82010f4fac9266de00201b50b0b49</a>
+                              <a href="n480becd77e2f486da5a85caccde24ab9b49">n480becd77e2f486da5a85caccde24ab9b49</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -2399,7 +2406,7 @@ and criticizes Hermione. His anger reveals his jealousy
                           <span class="cardinality">only</span>
                           <span>
                             <span>
-                              <a href="n39c9ec82010f4fac9266de00201b50b0b53">n39c9ec82010f4fac9266de00201b50b0b53</a>
+                              <a href="n480becd77e2f486da5a85caccde24ab9b53">n480becd77e2f486da5a85caccde24ab9b53</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -2418,7 +2425,7 @@ and criticizes Hermione. His anger reveals his jealousy
                           <span class="cardinality">only</span>
                           <span>
                             <span>
-                              <a href="n39c9ec82010f4fac9266de00201b50b0b57">n39c9ec82010f4fac9266de00201b50b0b57</a>
+                              <a href="n480becd77e2f486da5a85caccde24ab9b57">n480becd77e2f486da5a85caccde24ab9b57</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -2437,7 +2444,7 @@ and criticizes Hermione. His anger reveals his jealousy
                           <span class="cardinality">only</span>
                           <span>
                             <span>
-                              <a href="n39c9ec82010f4fac9266de00201b50b0b61">n39c9ec82010f4fac9266de00201b50b0b61</a>
+                              <a href="n480becd77e2f486da5a85caccde24ab9b61">n480becd77e2f486da5a85caccde24ab9b61</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -2465,18 +2472,16 @@ and criticizes Hermione. His anger reveals his jealousy
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>“A social description defining roles for the interaction
-of cognitive agents (DOLCE-Lite-Plus, 2005)” or
-dlp:agentive-social-objects. Characters are involved in
-social relationships.</p></td>
+              <td><p>“A social description defining roles for the interaction of cognitive agents (DOLCE-Lite-Plus, 2005)” or dlp:agentive-social-objects.
+Characters are involved in social relationships.</p></td>
             </tr>
             <tr>
               <th>
                 <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#example" title="An example of the use of a concept. Defined in SKOS Vocabulary">Example</a>
               </th>
               <td>
-                <pre>Romantic love between Ron and Hermione, which can be
-inferred from the following paragraph:
+                <pre>Romantic love between Ron and Hermione, which can be inferred from the following paragraph:
+
 'There was a clatter as the basilisk fangs cascaded out
 of Hermione’s arms. Running at Ron, she flung them
 around his neck and kissed him full on the mouth. Ron
@@ -2665,7 +2670,7 @@ enthusiasm that he lifted Hermione off her feet
                           <span class="cardinality">some</span>
                           <span>
                             <span>
-                              <a href="n39c9ec82010f4fac9266de00201b50b0b70">n39c9ec82010f4fac9266de00201b50b0b70</a>
+                              <a href="n480becd77e2f486da5a85caccde24ab9b70">n480becd77e2f486da5a85caccde24ab9b70</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -2684,7 +2689,7 @@ enthusiasm that he lifted Hermione off her feet
                           <span class="cardinality">some</span>
                           <span>
                             <span>
-                              <a href="n39c9ec82010f4fac9266de00201b50b0b74">n39c9ec82010f4fac9266de00201b50b0b74</a>
+                              <a href="n480becd77e2f486da5a85caccde24ab9b74">n480becd77e2f486da5a85caccde24ab9b74</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -2703,7 +2708,7 @@ enthusiasm that he lifted Hermione off her feet
                           <span class="cardinality">some</span>
                           <span>
                             <span>
-                              <a href="n39c9ec82010f4fac9266de00201b50b0b78">n39c9ec82010f4fac9266de00201b50b0b78</a>
+                              <a href="n480becd77e2f486da5a85caccde24ab9b78">n480becd77e2f486da5a85caccde24ab9b78</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -2722,7 +2727,7 @@ enthusiasm that he lifted Hermione off her feet
                           <span class="cardinality">some</span>
                           <span>
                             <span>
-                              <a href="n39c9ec82010f4fac9266de00201b50b0b82">n39c9ec82010f4fac9266de00201b50b0b82</a>
+                              <a href="n480becd77e2f486da5a85caccde24ab9b82">n480becd77e2f486da5a85caccde24ab9b82</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -2750,19 +2755,15 @@ enthusiasm that he lifted Hermione off her feet
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>A relationship role refers to the functional role a
-character plays within the context of their interactions
-with other characters, serving as a descriptive
-counterpart to their enduring qualities, with characters
-participating in events (perdurants).</p></td>
+              <td><p>A relationship role refers to the functional role a character plays within the context of their interactions with other characters, serving as a descriptive counterpart to their enduring qualities, with characters participating in events (perdurants).</p></td>
             </tr>
             <tr>
               <th>
                 <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#example" title="An example of the use of a concept. Defined in SKOS Vocabulary">Example</a>
               </th>
               <td>
-                <pre>Lover (both Ron and Hermione in the “Ron and
-Hermione” romantic relationship). Beloved (both Ron and Hermione in the “Ron and Hermione” romantic relationship).</pre>
+                <pre>Lover (both Ron and Hermione in the “Ron and Hermione” romantic relationship).
+Beloved (both Ron and Hermione in the “Ron and Hermione” romantic relationship).</pre>
               </td>
             </tr>
             <tr>
@@ -2880,7 +2881,9 @@ a set of events (dlp:perdurant).</p></td>
                 <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#example" title="An example of the use of a concept. Defined in SKOS Vocabulary">Example</a>
               </th>
               <td>
-                <pre>Text: “(1) I used to love this boy, and (2) he used
+                <pre>Text:
+
+ “(1) I used to love this boy, and (2) he used
 to love me. (3) But I failed, he has been dead for years,
 and I am a god…(4) We were in a sunny field playing,
 as we both loved sports. He grabbed a diskus...He ran
@@ -2973,7 +2976,7 @@ H5: Zephyros is the West Wind. (durative-constant)</pre>
                           <span class="cardinality">some</span>
                           <span>
                             <span>
-                              <a href="n39c9ec82010f4fac9266de00201b50b0b89">n39c9ec82010f4fac9266de00201b50b0b89</a>
+                              <a href="n480becd77e2f486da5a85caccde24ab9b89">n480becd77e2f486da5a85caccde24ab9b89</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -3172,7 +3175,7 @@ loves Hyacinthus.'</p></td>
                           <span class="cardinality">some</span>
                           <span>
                             <span>
-                              <a href="n39c9ec82010f4fac9266de00201b50b0b98">n39c9ec82010f4fac9266de00201b50b0b98</a>
+                              <a href="n480becd77e2f486da5a85caccde24ab9b98">n480becd77e2f486da5a85caccde24ab9b98</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -3235,9 +3238,7 @@ association between an instance of F2 Expression and the
 instance of F1 Work it conveys without identifying the
 particular instances of F2 Expression that were part of a
 chain of derivation from the source.</p></li>
-                  <li><p>In GOLEM, a narrative or idea (work) is realized in a
-specific expression, such as a text, movie, performance,
-or other medium.</p></li>
+                  <li><p>In GOLEM, a narrative or idea (work) is realized in a specific expression, such as a text, movie, performance, or other medium.</p></li>
                 </ul>
               </td>
             </tr>
@@ -3246,9 +3247,7 @@ or other medium.</p></li>
                 <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#example" title="An example of the use of a concept. Defined in SKOS Vocabulary">Example</a>
               </th>
               <td>
-                <pre>The work Harry Potter and the Deathly Hallows (F1) is
-realised in the text of Harry Potter and the Deathly Hallows
-(Rowling, 2007) (F2).</pre>
+                <pre>The work Harry Potter and the Deathly Hallows (F1) is realised in the text of Harry Potter and the Deathly Hallows (Rowling, 2007) (F2).</pre>
               </td>
             </tr>
             <tr>
@@ -3416,9 +3415,7 @@ by R75 incorporates (is incorporated in)
                 <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#example" title="An example of the use of a concept. Defined in SKOS Vocabulary">Example</a>
               </th>
               <td>
-                <pre>Text of Harry Potter and the Deathly Hallows (Rowling, 2007) (F2)
-has component a paragraph in Harry Potter and the Deathly Hallows
-(F2).</pre>
+                <pre>Text of Harry Potter and the Deathly Hallows (Rowling, 2007) (F2) has component a paragraph in Harry Potter and the Deathly Hallows (F2).</pre>
               </td>
             </tr>
             <tr>
@@ -3555,8 +3552,7 @@ by R75 incorporates (is incorporated in)
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>In the GOLEM ontology, it indicates that a Stoff variant exhibits
-features of the Stoff, such as a Character-Stoff or Narrative-Stoff.</p></td>
+              <td><p>In the GOLEM ontology, it indicates that a Stoff variant exhibits features of the Stoff, such as a Character-Stoff or Narrative-Stoff.</p></td>
             </tr>
             <tr>
               <th>
@@ -3565,12 +3561,10 @@ features of the Stoff, such as a Character-Stoff or Narrative-Stoff.</p></td>
               <td>
                 <ul>
                   <li>
-                    <pre>Harry Potter (character) who appears in Harry Potter and the
-Philosopher's Stone (movie, 2001) (G1)  shows features of Harry Potter Stoff (G0).</pre>
+                    <pre>Harry Potter (character) who appears in Harry Potter and the Philosopher's Stone (movie, 2001) (G1)  shows features of Harry Potter Stoff (G0).</pre>
                   </li>
                   <li>
-                    <pre>The Battle of Hogwarts in Harry Potter and the Deathly Hallows
-(Rowling, 2007) (G7) shows features of Battle of Hogwarts Stoff (G14).</pre>
+                    <pre>The Battle of Hogwarts in Harry Potter and the Deathly Hallows (Rowling, 2007) (G7) shows features of Battle of Hogwarts Stoff (G14).</pre>
                   </li>
                 </ul>
               </td>
@@ -3606,12 +3600,10 @@ Philosopher's Stone (movie, 2001) (G1)  shows features of Harry Potter Stoff (G0
               <td>
                 <ul>
                   <li>
-                    <pre>Relationship assignment for Ron and Hermione (E13) assigned
-attribute to romantic love between Ron and Hermione (G4).</pre>
+                    <pre>Relationship assignment for Ron and Hermione (E13) assigned attribute to romantic love between Ron and Hermione (G4).</pre>
                   </li>
                   <li>
-                    <pre>The topic assignment for Harry Potter and the Philosopher's Stone
-(E13) assigned attribute to the work Harry Potter and the Philosopher's Stone (Rowling, 1997) (F1).</pre>
+                    <pre>The topic assignment for Harry Potter and the Philosopher's Stone (E13) assigned attribute to the work Harry Potter and the Philosopher's Stone (Rowling, 1997) (F1).</pre>
                   </li>
                 </ul>
               </td>
@@ -3636,12 +3628,10 @@ attribute to romantic love between Ron and Hermione (G4).</pre>
               <td>
                 <ul>
                   <li>
-                    <pre>Relationship assignment for Ron and Hermione (E13) assigned Ron
-(G1) [to romantic love between Ron and Hermione (G4)].</pre>
+                    <pre>Relationship assignment for Ron and Hermione (E13) assigned Ron (G1) [to romantic love between Ron and Hermione (G4)].</pre>
                   </li>
                   <li>
-                    <pre>The topic assignment for Harry Potter and the Philosopher's Stone
-(E13) assigned “friendship” (E55) [to the work Harry Potter and the Philosopher's Stone (F1)].</pre>
+                    <pre>The topic assignment for Harry Potter and the Philosopher's Stone (E13) assigned “friendship” (E55) [to the work Harry Potter and the Philosopher's Stone (F1)].</pre>
                   </li>
                 </ul>
               </td>
@@ -3663,8 +3653,7 @@ attribute to romantic love between Ron and Hermione (G4).</pre>
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>In GOLEM, indicates that an object (G16) is used in a
-narrative event (G5), or a source is used in an observation or inference process (E13).</p></td>
+              <td><p>In GOLEM, indicates that an object (G16) is used in a narrative event (G5), or a source is used in an observation or inference process (E13).</p></td>
             </tr>
           </table>
         </div>
@@ -3684,8 +3673,7 @@ narrative event (G5), or a source is used in an observation or inference process
                 <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#example" title="An example of the use of a concept. Defined in SKOS Vocabulary">Example</a>
               </th>
               <td>
-                <pre>The topic assignment for Harry Potter and the Philosopher's
-Stone (E13) assigned property of type “topic” (E55).</pre>
+                <pre>The topic assignment for Harry Potter and the Philosopher's Stone (E13) assigned property of type “topic” (E55).</pre>
               </td>
             </tr>
           </table>
@@ -3733,8 +3721,7 @@ Stone (E13) assigned property of type “topic” (E55).</pre>
                 <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#example" title="An example of the use of a concept. Defined in SKOS Vocabulary">Example</a>
               </th>
               <td>
-                <pre>The hyleme “Voldemort casts the ‘Avada Kedavra’ curse” (G9)
-refers to the event “Harry heard the high voice shriek [...]: ‘Avada Kedavra!’” (G5).</pre>
+                <pre>The hyleme “Voldemort casts the ‘Avada Kedavra’ curse” (G9) refers to the event “Harry heard the high voice shriek [...]: ‘Avada Kedavra!’” (G5).</pre>
               </td>
             </tr>
           </table>
@@ -3828,8 +3815,7 @@ refers to the event “Harry heard the high voice shriek [...]: ‘Avada Kedavra
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>In GOLEM, specifies the location (G13) of an enduring entity,
-such as a character (G1) or object (G16), within the narrative.</p></td>
+              <td><p>In GOLEM, specifies the location (G13) of an enduring entity, such as a character (G1) or object (G16), within the narrative.</p></td>
             </tr>
           </table>
         </div>
@@ -3848,8 +3834,7 @@ such as a character (G1) or object (G16), within the narrative.</p></td>
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>In GOLEM, specifies the location (G13) of an enduring entity,
-such as a character (G1) or object (G16), within the narrative.</p></td>
+              <td><p>In GOLEM, specifies the location (G13) of an enduring entity, such as a character (G1) or object (G16), within the narrative.</p></td>
             </tr>
             <tr>
               <th>
@@ -3883,8 +3868,7 @@ such as a character (G1) or object (G16), within the narrative.</p></td>
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>In GOLEM, indicates that an endurant, such as a character
-(G1) or object (G16), participates in a specific narrative event (G5).</p></td>
+              <td><p>In GOLEM, indicates that an endurant, such as a character (G1) or object (G16), participates in a specific narrative event (G5).</p></td>
             </tr>
           </table>
         </div>
@@ -3903,8 +3887,7 @@ such as a character (G1) or object (G16), within the narrative.</p></td>
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>In GOLEM, indicates that an endurant, such as a character
-(G1) or object (G16), participates in a specific narrative event (G5).</p></td>
+              <td><p>In GOLEM, indicates that an endurant, such as a character (G1) or object (G16), participates in a specific narrative event (G5).</p></td>
             </tr>
             <tr>
               <th>
@@ -3916,8 +3899,7 @@ such as a character (G1) or object (G16), within the narrative.</p></td>
                     <pre>Harry Potter (G1) participant in the Battle of Hogwarts (G5).</pre>
                   </li>
                   <li>
-                    <pre>The egg (G16) participant in the event in which Cedric
-gives Harry a hint (G5) (chapter 24 of Harry Potter and the Goblet of Fire).</pre>
+                    <pre>The egg (G16) participant in the event in which Cedric gives Harry a hint (G5) (chapter 24 of Harry Potter and the Goblet of Fire).</pre>
                   </li>
                 </ul>
               </td>
@@ -3939,8 +3921,7 @@ gives Harry a hint (G5) (chapter 24 of Harry Potter and the Goblet of Fire).</pr
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>In GOLEM, indicates that an entity is proper part of a larger
-entity. For example, a child location (G13) is proper part of a larger parent location (G13).</p></td>
+              <td><p>In GOLEM, indicates that an entity is proper part of a larger entity. For example, a child location (G13) is proper part of a larger parent location (G13).</p></td>
             </tr>
             <tr>
               <th>
@@ -3949,8 +3930,7 @@ entity. For example, a child location (G13) is proper part of a larger parent lo
               <td>
                 <ul>
                   <li>
-                    <pre>Harry Potter and the Deathly Hallows (Rowling, 2007) (F1)
-has proper part Hyleme “Harry’s triumph, as Voldemort dies from his rebounded curse” (G9).</pre>
+                    <pre>Harry Potter and the Deathly Hallows (Rowling, 2007) (F1) has proper part Hyleme “Harry’s triumph, as Voldemort dies from his rebounded curse” (G9).</pre>
                   </li>
                   <li>
                     <pre>Hogwarts School of Witchcraft and Wizardry (G13) has proper part Forbidden Forest (G13).</pre>
@@ -3975,8 +3955,7 @@ has proper part Hyleme “Harry’s triumph, as Voldemort dies from his rebounde
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>In GOLEM, indicates that an entity is proper part of a larger
-entity. For example, a child location (G13) is proper part of a larger parent location (G13).</p></td>
+              <td><p>In GOLEM, indicates that an entity is proper part of a larger entity. For example, a child location (G13) is proper part of a larger parent location (G13).</p></td>
             </tr>
           </table>
         </div>
@@ -3995,10 +3974,8 @@ entity. For example, a child location (G13) is proper part of a larger parent lo
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>In GOLEM, relates a narrative sequence (G7) to its sequence
-positions, each of which identifies one narrative unit (G9)
-through golem:GP2_has_member. It cannot relate G7 directly to
-G9: a course can only have courses as parts, and G9 is a description.</p></td>
+              <td><p>In GOLEM, relates a narrative sequence (G7) to its sequence positions, each of which identifies one narrative unit (G9) through golem:GP2_has_member.
+it cannot relate G7 directly to G9: a course can only have courses as parts, and G9 is a description.</p></td>
             </tr>
             <tr>
               <th>
@@ -4030,16 +4007,14 @@ and Hyacinthus play the game of discus' and ex:syu_2 holds
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>In GOLEM, relates a sequence position to the narrative
-sequence (G7) it belongs to. Each position has exactly one owning sequence.</p></td>
+              <td><p>In GOLEM, relates a sequence position to the narrative sequence (G7) it belongs to. Each position has exactly one owning sequence.</p></td>
             </tr>
             <tr>
               <th>
                 <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#example" title="An example of the use of a concept. Defined in SKOS Vocabulary">Example</a>
               </th>
               <td>
-                <pre>The second position of the syuzhet belongs to the syuzhet:
-ex:syu_2 dlp_edns:component-of ex:syuzhet .</pre>
+                <pre>The second position of the syuzhet belongs to the syuzhet: ex:syu_2 dlp_edns:component-of ex:syuzhet .</pre>
               </td>
             </tr>
           </table>
@@ -4072,8 +4047,7 @@ G7_Narrative_Sequence).</p></td>
               <td>
                 <ul>
                   <li>
-                    <pre>Harry Potter and the Deathly Hallows (Rowling, 2007) (F1)
-d-uses the fabula of Harry Potter and the Deathly Hallows (G7).</pre>
+                    <pre>Harry Potter and the Deathly Hallows (Rowling, 2007) (F1) d-uses the fabula of Harry Potter and the Deathly Hallows (G7).</pre>
                   </li>
                   <li>
                     <pre>Romantic love between Ron and Hermione (G4) d-uses the role 'lover' (G6).</pre>
@@ -4098,11 +4072,8 @@ d-uses the fabula of Harry Potter and the Deathly Hallows (G7).</pre>
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>This property links a (dlp:)description, such as a work
-(F1) or relationship (G4), to a (dlp:)role, like a narrative
-function (G10) or a relationship role (G6). It also  links a
-work (F1) to a (dlp:)course, like fabula or syuzhet
-(G7_Narrative_Sequence).</p></td>
+              <td><p>This property links a (dlp:)description, such as a work (F1) or relationship (G4), to a (dlp:)role, like a narrative function (G10) or a relationship role (G6).
+It also  links a work (F1) to a (dlp:)course, like fabula or syuzhet (G7_Narrative_Sequence).</p></td>
             </tr>
           </table>
         </div>
@@ -4209,12 +4180,10 @@ story. It can also be used to specify the relationship roles
               <td>
                 <ul>
                   <li>
-                    <pre>Proppian function “Victory” (G10) is the modal target of
-the fabula (G7_Narrative_Sequence) of Harry Potter and the Deathly Hallows (Rowling, 2007).</pre>
+                    <pre>Proppian function “Victory” (G10) is the modal target of the fabula (G7_Narrative_Sequence) of Harry Potter and the Deathly Hallows (Rowling, 2007).</pre>
                   </li>
                   <li>
-                    <pre>“Hero” (G11) is modal target of the narrative sequence
-(G7) of Battle of Hogwarts in Harry Potter and the Deathly Hallows (Rowling, 2007).</pre>
+                    <pre>“Hero” (G11) is modal target of the narrative sequence (G7) of Battle of Hogwarts in Harry Potter and the Deathly Hallows (Rowling, 2007).</pre>
                   </li>
                 </ul>
               </td>
@@ -4272,8 +4241,7 @@ narrative function (G10) or relationship role (G11).</p></td>
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>In GOLEM, an endurant, such as a narrative unit or a
-character, plays a role in a (dlp:)description, such as a narrative function (G10) or relationship role (G11).</p></td>
+              <td><p>In GOLEM, an endurant, such as a narrative unit or a character, plays a role in a (dlp:)description, such as a narrative function (G10) or relationship role (G11).</p></td>
             </tr>
           </table>
         </div>
@@ -4338,8 +4306,8 @@ character, plays a role in a (dlp:)description, such as a narrative function (G1
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>In GOLEM, relates a sequence position to the position that
-immediately follows it within the same narrative sequence (G7). A position has at most one direct successor.</p></td>
+              <td><p>In GOLEM, relates a sequence position to the position that immediately follows it within the same narrative sequence (G7).
+A position has at most one direct successor.</p></td>
             </tr>
           </table>
         </div>
@@ -4358,8 +4326,8 @@ immediately follows it within the same narrative sequence (G7). A position has a
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>In GOLEM, relates a sequence position to the position that
-immediately follows it within the same narrative sequencec(G7). A position has at most one direct successor.</p></td>
+              <td><p>In GOLEM, relates a sequence position to the position that immediately follows it within the same narrative sequencec(G7).
+A position has at most one direct successor.</p></td>
             </tr>
           </table>
         </div>
@@ -4385,8 +4353,7 @@ immediately follows it within the same narrative sequencec(G7). A position has a
                 <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#example" title="An example of the use of a concept. Defined in SKOS Vocabulary">Example</a>
               </th>
               <td>
-                <pre>The setting of 'Wizarding community rivalries during the
-Triwizard Tournament' (G12) satisfies the work Harry Potter and the Goblet of Fire (F1).</pre>
+                <pre>The setting of 'Wizarding community rivalries during the Triwizard Tournament' (G12) satisfies the work Harry Potter and the Goblet of Fire (F1).</pre>
               </td>
             </tr>
           </table>
@@ -4432,8 +4399,7 @@ Triwizard Tournament' (G12) satisfies the work Harry Potter and the Goblet of Fi
                 <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#example" title="An example of the use of a concept. Defined in SKOS Vocabulary">Example</a>
               </th>
               <td>
-                <pre>The fabula and syuzhet (G7) of the Battle of Hogwarts in
-Harry Potter and the Deathly Hallows (J. K. Rowling, 2007) sequences a series of individual events</pre>
+                <pre>The fabula and syuzhet (G7) of the Battle of Hogwarts in Harry Potter and the Deathly Hallows (J. K. Rowling, 2007) sequences a series of individual events</pre>
               </td>
             </tr>
           </table>
@@ -4481,9 +4447,8 @@ to the narrative setting (G12) that provides a situational
 context for it. Settings can therefore be nested to represent
 contextual relationships at different narrative levels, such
 as a chapter setting within the setting of an entire work.</p></li>
-                  <li><p>The relation between a situation and the entities that
-constitute it. (At least some of, or all) such entities must be
-classified by concepts defined by the description that the
+                  <li><p>The relation between a situation and the entities that constitute it.
+(At least some of, or all) such entities must be classified by concepts defined by the description that the
 situation is supposed to satisfy (<a href="https://www.w3.org/2001/sw/BestPractices/WNET/DLP3941_daml.html">DOLCE-Lite-Plus, 2005</a>).</p></li>
                 </ul>
               </td>
@@ -4545,9 +4510,8 @@ to the narrative setting (G12) that provides a situational
 context for it. Settings can therefore be nested to represent
 contextual relationships at different narrative levels, such
 as a chapter setting within the setting of an entire work.</p></li>
-                  <li><p>The relation between a situation and the entities that
-constitute it. (At least some of, or all) such entities must be
-classified by concepts defined by the description that the
+                  <li><p>The relation between a situation and the entities that constitute it.
+(At least some of, or all) such entities must be classified by concepts defined by the description that the
 situation is supposed to satisfy (<a href="https://www.w3.org/2001/sw/BestPractices/WNET/DLP3941_daml.html">DOLCE-Lite-Plus, 2005</a>).</p></li>
                 </ul>
               </td>
@@ -4737,11 +4701,9 @@ situation is supposed to satisfy (<a href="https://www.w3.org/2001/sw/BestPracti
               </th>
               <td>
                 <ul>
-                  <li><p>In GOLEM, describes the temporal relation between two
-narrative events (G5) or psychological states (G3), either chronologically or causally.</p></li>
-                  <li><p>Temporal precedence between two perdurants. No further
-dependence is implied (e.g. mereological, causal)
-(<a href="https://www.w3.org/2001/sw/BestPractices/WNET/DLP3941_daml.html">DOLCE-Lite-Plus, 2005</a>).</p></li>
+                  <li><p>In GOLEM, describes the temporal relation between two narrative events (G5) or psychological states (G3), either chronologically or causally.</p></li>
+                  <li><p>Temporal precedence between two perdurants. 
+No further dependence is implied (e.g. mereological, causal) (<a href="https://www.w3.org/2001/sw/BestPractices/WNET/DLP3941_daml.html">DOLCE-Lite-Plus, 2005</a>).</p></li>
                 </ul>
               </td>
             </tr>
@@ -4777,8 +4739,7 @@ dependence is implied (e.g. mereological, causal)
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>In GOLEM, describes the temporal relation between two
-narrative events (G5) or psychological states (G3), either chronologically or causally.</p></td>
+              <td><p>In GOLEM, describes the temporal relation between two narrative events (G5) or psychological states (G3), either chronologically or causally.</p></td>
             </tr>
           </table>
         </div>
@@ -4799,8 +4760,7 @@ narrative events (G5) or psychological states (G3), either chronologically or ca
               </th>
               <td>
                 <ul>
-                  <li><p>Analytical location holding between physical perdurants
-and temporal regions  (<a href="https://www.w3.org/2001/sw/BestPractices/WNET/DLP3941_daml.html">DOLCE-Lite-Plus, 2005</a>).</p></li>
+                  <li><p>Analytical location holding between physical perdurants and temporal regions  (<a href="https://www.w3.org/2001/sw/BestPractices/WNET/DLP3941_daml.html">DOLCE-Lite-Plus, 2005</a>).</p></li>
                   <li><p>In GOLEM, describes the specific time point at which a narrative event (G5) occurs.</p></li>
                 </ul>
               </td>
@@ -4810,8 +4770,7 @@ and temporal regions  (<a href="https://www.w3.org/2001/sw/BestPractices/WNET/DL
                 <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#example" title="An example of the use of a concept. Defined in SKOS Vocabulary">Example</a>
               </th>
               <td>
-                <pre>The Yule Ball in 'Harry Potter and the Goblet of Fire'
-(movie, 2005) (G5) has temporal location Christmas Eve (time-interval).</pre>
+                <pre>The Yule Ball in 'Harry Potter and the Goblet of Fire' (movie, 2005) (G5) has temporal location Christmas Eve (time-interval).</pre>
               </td>
             </tr>
           </table>
@@ -4850,8 +4809,7 @@ and temporal regions  (<a href="https://www.w3.org/2001/sw/BestPractices/WNET/DL
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>In GOLEM, indicates that a general event (G5) contains
-one or more sub-events (G5) or psychological states (G3).</p></td>
+              <td><p>In GOLEM, indicates that a general event (G5) contains one or more sub-events (G5) or psychological states (G3).</p></td>
             </tr>
             <tr>
               <th>
@@ -4943,8 +4901,7 @@ one or more sub-events (G5) or psychological states (G3).</p></td>
                     <pre>Harry Potter (G1) has feature bravery (G17).</pre>
                   </li>
                   <li>
-                    <pre>The text of 'Harry Potter and the Deathly Hallows'
-(J. K. Rowling, 2007) (F2) hasFeature third-person limited perspective (G18).</pre>
+                    <pre>The text of 'Harry Potter and the Deathly Hallows' (J. K. Rowling, 2007) (F2) hasFeature third-person limited perspective (G18).</pre>
                   </li>
                 </ul>
               </td>
