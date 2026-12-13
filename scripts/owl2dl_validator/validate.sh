@@ -2,12 +2,13 @@
 #!/usr/bin/env bash
 
 # ============================================================
-# GOLEM OWL 2 DL Validator
+# GOLEM OWL 2 DL and Logical Coherence Validator
 # ============================================================
 #
 # Merges an OWL ontology with its import closure, resolving
-# imports through their ontology IRIs (HTTP/HTTPS), and
-# validates the resulting ontology against the OWL 2 DL profile.
+# imports through their ontology IRIs (HTTP/HTTPS), validates
+# the resulting ontology against the OWL 2 DL profile, and
+# checks its logical consistency and coherence using HermiT.
 #
 # Temporary files are stored in RAM-backed storage (/dev/shm)
 # and automatically removed when the script terminates.
@@ -99,7 +100,7 @@ PROFILE_REPORT="$TMP_DIR/profile-report.txt"
 
 echo
 echo "============================================================"
-echo " GOLEM OWL 2 DL Profile Validator"
+echo " GOLEM OWL 2 DL and Logical Coherence Validator"
 echo "============================================================"
 echo
 echo "Repository: $ROOT_DIR"
@@ -113,7 +114,7 @@ echo
 # Step 1: Merge ontology and import closure
 # ------------------------------------------------------------
 
-echo "[1/2] Merging ontology and resolving import closure via HTTP..."
+echo "[1/5] Merging ontology and resolving import closure via HTTP..."
 echo
 
 java "-Xmx${MEMORY}" -jar "$ROBOT_JAR" merge \
@@ -134,7 +135,7 @@ echo
 # Step 2: Validate OWL 2 DL profile
 # ------------------------------------------------------------
 
-echo "[2/2] Validating OWL 2 DL profile..."
+echo "[2/5] Validating OWL 2 DL profile..."
 echo
 
 VALIDATION_EXIT=0
@@ -151,7 +152,7 @@ java "-Xmx${MEMORY}" -jar "$ROBOT_JAR" validate-profile \
 
 echo
 echo "============================================================"
-echo " Validation report"
+echo " OWL 2 DL Profile Validation Report"
 echo "============================================================"
 echo
 
@@ -165,7 +166,7 @@ echo
 echo "============================================================"
 
 # ------------------------------------------------------------
-# Step 4: Determine validation result
+# Step 4: Determine OWL 2 DL profile validation result
 # ------------------------------------------------------------
 
 if [[ "$VALIDATION_EXIT" -eq 0 ]] \
@@ -173,16 +174,41 @@ if [[ "$VALIDATION_EXIT" -eq 0 ]] \
     && grep -Fq "Ontology and imports closure in profile" "$PROFILE_REPORT"; then
 
     echo "RESULT: PASS"
-    echo
     echo "The ontology and its import closure conform to OWL 2 DL."
-    echo "============================================================"
-    exit 0
 
 else
+
     echo "RESULT: FAIL"
-    echo
     echo "OWL 2 DL profile validation failed."
     echo "Inspect the validation report above for details."
     echo "============================================================"
     exit 1
+
 fi
+
+# ------------------------------------------------------------
+# Step 5: Check logical consistency and coherence with HermiT
+# ------------------------------------------------------------
+
+echo
+echo "[5/5] Checking logical consistency and coherence with HermiT..."
+echo
+
+java "-Xmx${MEMORY}" -jar "$ROBOT_JAR" reason \
+    --input "$CLOSURE" \
+    --reasoner hermit \
+    || error "HermiT reasoning failed. The ontology may be inconsistent, contain unsatisfiable classes, or have encountered a reasoning error."
+
+echo
+echo "============================================================"
+echo " Validation result"
+echo "============================================================"
+echo
+echo "RESULT: PASS"
+echo
+echo "The ontology and its import closure:"
+echo "- Conform to the OWL 2 DL profile."
+echo "- Are logically consistent."
+echo "- Contain no unsatisfiable named classes."
+echo
+echo "============================================================"
