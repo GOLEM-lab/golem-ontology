@@ -21,30 +21,31 @@
 @base <https://w3id.org/golem/ontology#> .
 
 <https://w3id.org/golem/ontology> rdf:type owl:Ontology ;
-                                   owl:versionIRI <https://w3id.org/golem/ontology/v2.0> ;
-                                   owl:priorVersion <https://doi.org/10.5281/zenodo.14911393> ;
-                                   owl:versionInfo "2.0.0" ;
-                                   owl:imports <http://www.ontologydesignpatterns.org/ont/dlp/CommonSenseMapping.owl> ,
-                                               <http://erlangen-crm.org/240307/> ,
-                                               <http://www.ontologydesignpatterns.org/cp/owl/region.owl> ;
-                                   dc:created "2024-10-10"^^xsd:date ;
-                                   dc:creator "GOLEM Lab" ;
-                                   dc:license <https://creativecommons.org/licenses/by/4.0/legalcode> ;
-                                   dc:title "GOLEM Ontology" ;
-                                   dcterms:bibliographicCitation "Pianzola, F., Pannach, F., Cheng, L., Yang, X, and Scotti, L. (2024). GOLEM Ontology for Narrative and Fiction. https://doi.org/10.5281/zenodo.14911392" ;
-                                   dcterms:created "2024-10-10"^^xsd:date ;
-                                   dcterms:modified "2026-08-24"^^xsd:date ;
-                                   dcterms:creator "GOLEM Lab" ;
-                                   dcterms:hasVersion "2.0.0" ;
-                                   dcterms:identifier <https://doi.org/10.5281/zenodo.14911392> ,
-                                                      <https://w3id.org/golem/ontology> ;
-                                   dcterms:issued "2024-10-10"^^xsd:date ;
-                                   dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-                                   dcterms:publisher "GOLEM Lab" ;
-                                   dcterms:status "stable" ;
-                                   vann:preferredNamespacePrefix "golem" ;
-                                   vann:preferredNamespaceUri "https://w3id.org/golem/ontology#" ;
-                                   rdfs:comment 
+                                  owl:versionIRI <https://w3id.org/golem/ontology/v2.0> ;
+                                  owl:priorVersion <https://doi.org/10.5281/zenodo.14911393> ;
+                                  owl:versionInfo "2.0.0" ;
+                                  owl:imports <http://www.ontologydesignpatterns.org/ont/dlp/CommonSenseMapping.owl> ,
+                                          <http://erlangen-crm.org/240307/> ,
+                                          <http://www.ontologydesignpatterns.org/cp/owl/region.owl> ;
+                                  dc:created "2024-10-10"^^xsd:date ;
+                                  dc:creator "GOLEM Lab" ;
+                                  dc:license <https://creativecommons.org/licenses/by/4.0/legalcode> ;
+                                  dc:title "GOLEM Ontology" ;
+                                  dcterms:bibliographicCitation "Pianzola, F., Pannach, F., Cheng, L., Yang, X, and Scotti, L. (2024). GOLEM Ontology for Narrative and Fiction. https://doi.org/10.5281/zenodo.14911392" ;
+                                  dcterms:created "2024-10-10"^^xsd:date ;
+                                  dcterms:modified "2026-08-24"^^xsd:date ;
+                                  dcterms:creator "GOLEM Lab" ;
+                                  dcterms:hasVersion "2.0.0" ;
+                                  dcterms:identifier <https://doi.org/10.5281/zenodo.14911392> ,
+                                                <https://w3id.org/golem/ontology> ;
+                                  dcterms:issued "2024-10-10"^^xsd:date ;
+                                  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+                                  dcterms:publisher "GOLEM Lab" ;
+                                  dcterms:status "stable" ;
+                                  vann:preferredNamespacePrefix "golem" ;
+                                  vann:preferredNamespaceUri "https://w3id.org/golem/ontology#" ;
+                                  rdfs:comment 
+
 """GOLEM ONTOLOGY FOR NARRATIVE AND FICTION
 ========================================
 
@@ -218,8 +219,8 @@ Zgoll, C. (2020). Myths as polymorphous and polystratic
 Erzählstoffe. In Mythische Sphärenwechsel: Methodisch neue
 Zugänge zu antiken Mythen in Orient und Okzident
 (pp. 9-82)."""@en ;                           
-                                   rdfs:label "GOLEM Ontology"@en ;
-                                   vs:term_status "stable" .
+                                  rdfs:label "GOLEM Ontology"@en ;
+                                  vs:term_status "stable" .
 
 #################################################################
 #    Annotation properties
@@ -689,18 +690,17 @@ story. It can also be used to specify the relationship roles
 ###  dlp_edns:plays
 dlp_edns:plays rdf:type owl:ObjectProperty ;
                rdfs:comment
-                     """In GOLEM, an endurant, such as a narrative unit or a
-character, plays a role in a (dlp:)description, such as a
-narrative function (G10) or relationship role (G11)."""@en ; 
+                     "In GOLEM, an endurant, such as a narrative unit, a character or an animated object, plays a role in a (dlp:)description, such as a narrative function (G10), a narrative role (G11), a group member role (G25) or a relationship role (G11)."@en ; 
                rdfs:label "plays"@en ;
                skos:example
                      "Ron (G1) plays relationship role 'lover' (G4)."@en ,
-                     "The hyper-hyleme 'Harry defeats Voldemort' (G9) plays proppian function 'Victory' (G10)."@en .
+                     "The hyper-hyleme 'Harry defeats Voldemort' (G9) plays proppian function 'Victory' (G10)."@en ,
+                     "Frodo Baggins (G23) plays group member role 'ring-bearer' (G25) in the Fellowship of the Ring (G24)."@en .
 
 ###  dlp_edns:played-by
 dlp_edns:played-by rdf:type owl:ObjectProperty ;
                    rdfs:comment
-                         "In GOLEM, an endurant, such as a narrative unit or a character, plays a role in a (dlp:)description, such as a narrative function (G10) or relationship role (G11)."@en ;
+                         "In GOLEM, an endurant, such as a narrative unit, a character or an animated object, plays a role in a (dlp:)description, such as a narrative function (G10), a nattative role (G11), a group member role (G25) or a relationship role (G11)."@en ;
                    rdfs:label "played-by"@en .
 
 ###  dlp_edns:successor
@@ -943,14 +943,20 @@ golem:GP0i_is_feature_of rdf:type owl:ObjectProperty ;
 
 ###  golem:GP1_is_character_in
 golem:GP1_is_character_in rdf:type owl:ObjectProperty ;
-                          owl:inverseOf golem:GP1i_has_character ;
-                          rdfs:domain golem:G1_Character ;
-                          rdfs:range golem:G19_Work ;
-                          rdfs:comment
-                                "Indicates that a character appears in a work."@en ;
-                          rdfs:label "is character in"@en ;
-                          skos:example
-                                "Harry Potter (G1) is character in 'Harry Potter and the Philosopher's Stone' (movie, 2001) (F1)."@en .
+						  rdfs:domain golem:G1_Character ;
+						  rdfs:range golem:G19_Work ;	
+						  owl:inverseOf golem:GP1i_has_character ;
+						  owl:propertyChainAxiom (
+						        golem:GP3i_is_character_member_of
+						        golem:GP1_is_character_in
+						    ) ;
+						  rdfs:comment 
+                               """Relates a character, whether an individual or a group, to a work in which it appears.
+Through group membership, participation in a work is also inferred for the members of a character group."""@en ;
+						  rdfs:label "is character in"@en ;
+						  skos:example 
+                               "Harry Potter (G1) is character in 'Harry Potter and the Philosopher's Stone' (movie, 2001) (F1)."@en ,
+						       "The Baudelaire orphans (Violet, Klaus, and Sunny) (G24) are characters in Lemony Snicket's 'A Series of Unfortunate Events' (G19)."@en .
 
 ###  golem:GP1i_has_character
 golem:GP1i_has_character rdf:type owl:ObjectProperty ;
@@ -978,6 +984,57 @@ golem:GP2i_member_of rdf:type owl:ObjectProperty ;
                      rdfs:comment
                            "In GOLEM, relates a position of a narrative sequence (G7) to the narrative unit (G9) placed at that position."@en ;
                      rdfs:label "member of"@en .
+
+### golem:GP3_has_character_member
+golem:GP3_has_character_member rdf:type owl:ObjectProperty ;
+                               rdf:type owl:TransitiveProperty ;
+                               rdfs:subPropertyOf dol:proper-part ;
+                               owl:inverseOf golem:GP3i_is_character_member_of ;
+                               rdfs:domain golem:G24_Character_Group ;
+                               rdfs:range [ rdf:type owl:Class ;
+                                          owl:unionOf ( golem:G1_Character
+                                                      golem:G16_Object )
+                                          ] ;
+                              rdfs:comment 
+                  """Relates a character group to one of its members, whether an individual character, an animated object, or another character group.
+The property represents character-group membership as a mereological relation, with the member being a proper part of the group."""@en ;
+                              rdfs:label "has character member"@en ;  
+                              skos:example 
+                              "The Baudelaire orphans (G24) have Violet Baudelaire (G23) as character member in Lemony Snicket's A Series of Unfortunate Events."@en ,
+                              "The Fellowship of the Ring (G24) has the Fellowship of the Ring's smaller company of hobbits (G24) as character member in J.R.R. Tolkien's The Lord of the Rings."@en .                   
+
+### golem:GP3i_is_character_member_of
+golem:GP3i_is_character_member_of rdf:type owl:ObjectProperty ;
+                                  rdfs:subPropertyOf dol:proper-part-of ;
+                                  rdfs:domain [ rdf:type owl:Class ;
+                                          owl:unionOf ( golem:G1_Character
+                                                      golem:G16_Object )
+                                          ] ;
+                                 rdfs:range golem:G24_Character_Group ;
+                                 rdfs:comment 
+                        """Relates a character group to one of its members, whether a character, an animated object, or another character group.
+      The relation represents character-group membership as a mereological relation, with the member being a proper part of the group."""@en ;
+                                 rdfs:label "is character member of"@en .	
+
+### golem:GP4_has_group_member_role
+golem:GP4_has_group_member_role rdf:type owl:ObjectProperty ;       
+                                owl:inverseOf golem:GP4i_is_group_member_role_of ;
+                                rdfs:domain golem:G24_Character_Group ;
+                                rdfs:range golem:G25_Group_Member_Role ;
+                                rdfs:comment 
+                                    "Relates a character group to a group-member role that is defined within its organisation and fulfilled by one or more of its members."@en ;
+                                rdfs:label "has group member role"@en ;
+                                skos:example
+                                     "The Avengers (G24) has a leader role (G25) within its organisation, fulfilled by one of its members, such as Captain America."@en .                                                
+
+### golem:GP4i_is_group_member_role_of
+golem:GP4i_is_group_member_role_of rdf:type owl:ObjectProperty ;
+                                   owl:inverseOf golem:GP4_has_group_member_role ;
+                                   rdfs:domain golem:G25_Group_Member_Role ;
+                                   rdfs:range golem:G24_Character_Group ;
+                                   rdfs:comment 
+                                       "Relates a character group to a group-member role that is defined within its organisation and fulfilled by one or more of its members."@en ;
+                                   rdfs:label "is group member role of"@en .
 
 
 #################################################################
@@ -1513,7 +1570,59 @@ interpret the story."""@en ;
                    skos:example
                         "Harry Potter in the novel 'Harry Potter and the Philosopher's Stone'."@en ,
                         "The Fellowship of the Ring as a collective character in J.R.R. Tolkien's The Lord of the Rings."@en .
-### add two subclasses of G1 following the ecrm:E39_Actor pattern --> Character_Person and Character_Group
+
+### golem:G23:Character_Individual
+golem:G23_Character_Individual rdf:type owl:Class  ;
+                               rdfs:subClassOf golem:G1_Character ;
+                               rdfs:comment 
+                                    "An individual character representing a single person or person-like entity."@en ;
+                               rdfs:label "G23 Character Individual"@en ;
+                               skos:example
+                                    "Hermione Granger in 'Harry Potter and the Philosopher's Stone'."@en ,
+                                    "Dobby in 'Harry Potter and the Chamber of Secrets'."@en .
+
+### golem:G24:Character_Group
+golem:G24_Character_Group rdf:type owl:Class ;
+							rdfs:subClassOf golem:G1_Character ;
+							rdfs:comment 
+                                                """A collective character representing a plurality of narrative entities, which may include individual characters, animated objects, or other character groups.
+The group is conceived either as a mereological aggregation of its members or as a structured and functionally organised whole, whose members can fulfil specific roles within it.
+Membership may be nested through other character groups."""@en ;
+							rdfs:label "G24 Character Group"@en ;
+							skos:example 
+                                                "The Pevensie siblings (Peter, Susan, Edmund, and Lucy) as a collective character in C.S. Lewis's 'The Chronicles of Narnia: The Lion, the Witch and the Wardrobe'."@en .
+
+### golem:G25_Group_Member_Role
+golem:G25_Group_Member_Role rdf:type owl:Class ;
+                            rdfs:subClassOf dlp_edns:role ,
+                                    [ a owl:Restriction ;
+                                      owl:onProperty golem:GP4i_is_group_member_role_of ;
+                                      owl:someValuesFrom golem:G24_Character_Group
+                                    ] ,
+                                    [ a owl:Restriction ;
+                                      owl:onProperty dlp_edns:played-by ;
+                                      owl:allValuesFrom [
+                                          owl:unionOf (
+                                              golem:G1_Character
+                                              golem:G16_Object
+                                          )
+                                      ]
+                                    ] ,
+                                    [ a owl:Restriction ;
+                                      owl:onProperty dlp_edns:played-by ;
+                                      owl:someValuesFrom [
+                                          owl:unionOf (
+                                              golem:G1_Character
+                                              golem:G16_Object
+                                          )
+                                      ]
+                                    ] ;
+                            rdfs:comment
+                                """A narrative role representing a functional position within the organisation of a character group. 
+It is fulfilled by at least one character or animated object."""@en ;
+                            rdfs:label "G25 Group Member Role"@en ;
+                            skos:example
+                                "The leadership role within the Fellowship of the Ring, fulfilled by Aragorn, a member of the Fellowship."@en .  
 
 ###  golem:G2_Feature
 golem:G2_Feature rdf:type owl:Class ;
@@ -1602,11 +1711,12 @@ golem:G5_Narrative_Event rdf:type owl:Class ;
                          rdfs:subClassOf dol:perdurant ,
                                       [ rdf:type owl:Restriction ;
                                         owl:onProperty dlp_temp:follows ;
-                                        owl:someValuesFrom golem:G3_Psychological_State
-                                      ] ,
-                                      [ rdf:type owl:Restriction ;
-                                        owl:onProperty dlp_temp:follows ;
-                                        owl:allValuesFrom golem:G5_Narrative_Event
+                                        owl:someValuesFrom [
+                                            owl:unionOf (
+                                                golem:G3_Psychological_State
+                                                golem:G5_Narrative_Event
+                                            )
+                                        ]
                                       ] ,
                                       [ rdf:type owl:Restriction ;
                                         owl:onProperty dlp_temp:precedes ;
