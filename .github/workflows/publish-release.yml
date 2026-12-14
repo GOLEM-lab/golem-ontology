@@ -31,6 +31,17 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Verify publication branch
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [ "${GITHUB_REF}" != "refs/heads/main" ]; then
+            echo "ERROR: Release publication must run from the main branch."
+            echo "Current ref: $GITHUB_REF"
+            exit 1
+          fi    
+
 
       # ------------------------------------------------------------
       # 2. Identify the release TTL that triggered the workflow
@@ -41,6 +52,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          shopt -s nullglob
 
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "Workflow manually triggered."
@@ -91,7 +103,7 @@ jobs:
               echo "  after: $after"
 
               mapfile -t ttl_files < <(
-                git diff --name-only "$before" "$after" |
+                git diff --diff-filter=ACMR --name-only "$before" "$after" |
                 grep '^releases/[^/]*/[^/]*\.ttl$' || true
               )
             fi
@@ -287,34 +299,36 @@ jobs:
       - name: Update stable aliases
         shell: bash
         run: |
+          
           set -euo pipefail
 
           latest_dir="${{ steps.latest.outputs.latest_dir }}"
 
-          latest_ttl=$(find "$latest_dir" -maxdepth 1 -type f -name '*.ttl' | sort -V | tail -n 1)
-          latest_owl=$(find "$latest_dir" -maxdepth 1 -type f -name '*.owl' | sort -V | tail -n 1)
-          latest_jsonld=$(find "$latest_dir" -maxdepth 1 -type f -name '*.jsonld' | sort -V | tail -n 1)
-          latest_html=$(find "$latest_dir" -maxdepth 1 -type f -name '*.html' | sort -V | tail -n 1)
+          # Identify the release Turtle file.
+          mapfile -t ttl_files < <(
+            find "$latest_dir" -maxdepth 1 -type f -name '*.ttl'
+          )
 
-          if [ -z "$latest_ttl" ]; then
-            echo "ERROR: No .ttl file found in $latest_dir"
+          if [ "${#ttl_files[@]}" -ne 1 ]; then
+            echo "ERROR: Expected exactly one TTL file in $latest_dir"
             exit 1
           fi
 
-          if [ -z "$latest_owl" ]; then
-            echo "ERROR: No .owl file found in $latest_dir"
-            exit 1
-          fi
+          latest_ttl="${ttl_files[0]}"
+          ontology_name="$(basename "$latest_ttl" .ttl)"
 
-          if [ -z "$latest_jsonld" ]; then
-            echo "ERROR: No .jsonld file found in $latest_dir"
-            exit 1
-          fi
+          # Derive all serializations from the same ontology basename.
+          latest_owl="$latest_dir/$ontology_name.owl"
+          latest_jsonld="$latest_dir/$ontology_name.jsonld"
+          latest_html="$latest_dir/$ontology_name.html"
 
-          if [ -z "$latest_html" ]; then
-            echo "ERROR: No .html file found in $latest_dir"
-            exit 1
-          fi
+          # Verify that every expected artifact exists.
+          for file in "$latest_ttl" "$latest_owl" "$latest_jsonld" "$latest_html"; do
+            if [ ! -s "$file" ]; then
+              echo "ERROR: Missing or empty release artifact: $file"
+              exit 1
+            fi
+          done
 
           echo "Latest TTL:      $latest_ttl"
           echo "Latest OWL:      $latest_owl"
@@ -327,6 +341,7 @@ jobs:
           cp "$latest_owl" current/golem.owl
           cp "$latest_jsonld" current/golem.jsonld
           cp "$latest_html" current/golem.html
+
 
 
       # ------------------------------------------------------------
