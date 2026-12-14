@@ -1,14 +1,17 @@
+
 #!/usr/bin/env python3
 
 import sys
 from pathlib import Path
-
 import rdflib
 from rdflib import Graph
 
 
 def generate_serializations(ttl_path: Path) -> None:
-    if not ttl_path.exists():
+
+    ttl_path = ttl_path.expanduser().resolve()
+
+    if not ttl_path.is_file():
         raise FileNotFoundError(f"Input file not found: {ttl_path}")
 
     if ttl_path.suffix.lower() != ".ttl":
@@ -22,24 +25,23 @@ def generate_serializations(ttl_path: Path) -> None:
 
     print(f"RDFLib version: {rdflib.__version__}")
     print()
-    print(f"Release:   {stem}")
-    print(f"Input:     {ttl_path}")
+    print(f"Source:    {ttl_path}")
     print(f"RDF/XML:   {owl_path}")
     print(f"JSON-LD:   {jsonld_path}")
     print()
 
-    # ------------------------------------------------------------------
+    # --------------------------------------------------------
     # Parse canonical Turtle source
-    # ------------------------------------------------------------------
+    # --------------------------------------------------------
 
     source_graph = Graph()
     source_graph.parse(ttl_path, format="turtle")
 
     print(f"Parsed Turtle graph: {len(source_graph)} triples")
 
-    # ------------------------------------------------------------------
+    # --------------------------------------------------------
     # Generate RDF/XML (.owl)
-    # ------------------------------------------------------------------
+    # --------------------------------------------------------
 
     source_graph.serialize(
         destination=str(owl_path),
@@ -47,14 +49,14 @@ def generate_serializations(ttl_path: Path) -> None:
         encoding="utf-8",
     )
 
-    if not owl_path.exists():
+    if not owl_path.is_file() or owl_path.stat().st_size == 0:
         raise RuntimeError("Failed to create RDF/XML serialization")
 
     print(f"Generated RDF/XML: {owl_path}")
 
-    # ------------------------------------------------------------------
+    # --------------------------------------------------------
     # Generate JSON-LD
-    # ------------------------------------------------------------------
+    # --------------------------------------------------------
 
     source_graph.serialize(
         destination=str(jsonld_path),
@@ -63,14 +65,14 @@ def generate_serializations(ttl_path: Path) -> None:
         auto_compact=True,
     )
 
-    if not jsonld_path.exists():
+    if not jsonld_path.is_file() or jsonld_path.stat().st_size == 0:
         raise RuntimeError("Failed to create JSON-LD serialization")
 
     print(f"Generated JSON-LD: {jsonld_path}")
 
-    # ------------------------------------------------------------------
+    # --------------------------------------------------------
     # Validate generated serializations
-    # ------------------------------------------------------------------
+    # --------------------------------------------------------
 
     owl_graph = Graph()
     owl_graph.parse(owl_path, format="xml")
@@ -110,10 +112,11 @@ def generate_serializations(ttl_path: Path) -> None:
 
 
 def main() -> None:
+
     if len(sys.argv) != 2:
         print(
             "Usage:\n"
-            "  python scripts/generate_serializations.py <ontology.ttl>"
+            "  python convert.py <ontology.ttl>"
         )
         sys.exit(1)
 
@@ -121,8 +124,9 @@ def main() -> None:
 
     try:
         generate_serializations(ttl_path)
+
     except Exception as error:
-        print(f"\nERROR: {error}")
+        print(f"\n[ERROR] {error}", file=sys.stderr)
         sys.exit(1)
 
 
