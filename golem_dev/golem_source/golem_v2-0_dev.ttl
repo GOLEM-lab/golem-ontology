@@ -24,22 +24,22 @@
                                   owl:priorVersion <https://doi.org/10.5281/zenodo.14911393> ;
                                   owl:versionInfo "2.0.0" ;
                                   owl:imports <http://www.ontologydesignpatterns.org/ont/dlp/CommonSenseMapping.owl> ,
-                                          <http://erlangen-crm.org/240307/> ,
-                                          <http://www.ontologydesignpatterns.org/cp/owl/region.owl> ;
+                                              <http://erlangen-crm.org/240307/> ,
+                                              <http://www.ontologydesignpatterns.org/cp/owl/region.owl> ;
                                   dcterms:title "GOLEM Ontology" ;
-                                  dcterms:bibliographicCitation "Pianzola, F., Pannach, F., Cheng, L., Yang, X, and Scotti, L. (2024). GOLEM Ontology for Narrative and Fiction. https://doi.org/10.5281/zenodo.14911392" ;
+                                  dcterms:bibliographicCitation "Pianzola, F., Pannach, F., Cheng, L., Yang, X., and Scotti, L. (2024). GOLEM Ontology for Narrative and Fiction. https://doi.org/10.5281/zenodo.14911392" ;
                                   dcterms:created "2024-10-10"^^xsd:date ;
                                   dcterms:modified "2026-12-16"^^xsd:date ;
                                   dcterms:creator "GOLEM Lab" ;
                                   dcterms:identifier <https://doi.org/10.5281/zenodo.14911392> ,
-                                                <https://w3id.org/golem/ontology> ;
+                                                     <https://w3id.org/golem/ontology> ;
                                   dcterms:issued "2024-10-10"^^xsd:date ;
                                   dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
                                   dcterms:publisher "GOLEM Lab" ;
                                   vann:preferredNamespacePrefix "golem" ;
                                   vann:preferredNamespaceUri "https://w3id.org/golem/ontology#" ;
                                   skos:editorialNote "stable"@en ;
-                                  rdfs:comment 
+                                  dcterms:description 
 
 """GOLEM ONTOLOGY FOR NARRATIVE AND FICTION
 ========================================
@@ -47,7 +47,7 @@
 GOLEM v2.0
 ----------
 
-Created by Pianzola, F., Pannach, F., Cheng, L., Yang, X, and
+Created by Pianzola, F., Pannach, F., Cheng, L., Yang, X., and
 Scotti, L. (GOLEM lab: https://golemlab.eu/), October 10, 2024.
 
 CC BY 4.0
@@ -99,7 +99,7 @@ Furthermore, the ontology contributes to comparative studies
 by providing a structured framework for analyzing narratives
 across different cultural contexts. It enhances our understanding
 of cumulative cultural evolution in narratives, allowing for a
-more nuanced exploration of how narratives evolve and grows
+more nuanced exploration of how narratives evolve and grow
 cumulatively over time (Pianzola et al., 2020).
 
 
@@ -160,6 +160,10 @@ MATLIT: Materialidades da Literatura, 4(1), 29-44.
 Doerr, M., Kritsotaki, A., Rousakis, Y., Hiebel, G., &
 Theodoridou, M. (2023, October). CRMsci: The scientific
 observation model (Tech. rep.). CIDOC CRM-SIG.
+
+Gius, E., and Vauth M., (2022), “Towards an Event Based Plot Model:
+A Computational Narratology Approach,”
+Journal of Computational Literary Studies 1(1), DOI: 10.48694/jcls.110.
 
 Jannidis, F. (2019). Character. In P. Hühn et al. (Eds.),
 The living handbook of narratology. Hamburg University.
@@ -244,11 +248,11 @@ dcterms:issued rdf:type owl:AnnotationProperty .
 ###  http://purl.org/dc/terms/publisher
 dcterms:publisher rdf:type owl:AnnotationProperty .
 
-###  http://purl.org/dc/terms/status
-dcterms:status rdf:type owl:AnnotationProperty .
-
 ###  http://purl.org/dc/terms/modified
 dcterms:modified rdf:type owl:AnnotationProperty .
+
+### http://purl.org/dc/terms/description
+dcterms:description rdf:type owl:AnnotationProperty .
 
 ###  http://purl.org/vocab/vann/preferredNamespacePrefix
 vann:preferredNamespacePrefix rdf:type owl:AnnotationProperty .
@@ -267,6 +271,12 @@ rdfs:label rdf:type owl:AnnotationProperty .
 
 ###  http://www.w3.org/2000/01/rdf-schema#seeAlso
 rdfs:seeAlso rdf:type owl:AnnotationProperty .
+
+### http://www.w3.org/2004/02/skos/core#definition
+skos:definition rdf:type owl:AnnotationProperty .
+
+### http://www.w3.org/2004/02/skos/core#scopeNote
+skos:scopeNote rdf:type owl:AnnotationProperty .
 
 ###  http://www.w3.org/2004/02/skos/core#editorialNote
 skos:editorialNote a owl:AnnotationProperty .
@@ -294,6 +304,7 @@ This property associates an instance of F2 Expression with an instance of F1 Wor
 Our factual knowledge of how a given work is historically realised into expressions is often limited.
 Therefore, this property makes it possible to express the association between an instance of F2 Expression and the instance of F1 Work it conveys without identifying the particular instances of F2 Expression that were part of a chain of derivation from the source."""@en  ,
                               "In GOLEM, a narrative or idea (work) is realized in a specific expression, such as a text, movie, performance, or other medium."@en ;                      
+                      rdfs:isDefinedBy <https://cidoc-crm.org/lrmoo/ModelVersion/version-1.1.1> ;
                       rdfs:label "R3 is realised in"@en ;
                       skos:example
                               "The work Harry Potter and the Deathly Hallows (F1) is realised in the text of Harry Potter and the Deathly Hallows (Rowling, 2007) (F2)."@en .
@@ -320,10 +331,12 @@ Examples:
 - Auguste Rodin’s work ‘The Thinker’ (F1) is realised in the first plaster version of ‘The thinker’ (F2) that Auguste Rodin made around 1881.
 - Auguste Rodin’s work ‘The Thinker’ (F1) is realised in the large-scale version of ‘The thinker’ (F2) created at the Fonderie Alexis Rudier in 1904."""@en ,
                         "A narrative or idea (work) is realized in a specific expression, such as a text, movie, performance, or other medium."@en ;
+                 rdfs:isDefinedBy <https://cidoc-crm.org/lrmoo/ModelVersion/version-1.1.1> ;
                  rdfs:label "R3i realises"@en .
 
 ### lrm:R5_has_component
 lrm:R5_has_component rdf:type owl:ObjectProperty ;
+                     rdf:type owl:TransitiveProperty ; 
                      rdfs:subPropertyOf ecrm:P148_has_component ;
                      owl:inverseOf lrm:R5i_is_component_of ;
                      rdfs:domain lrm:F2_Expression ;
@@ -337,8 +350,9 @@ Any part of an expression that conveys complete propositions, such as a single p
 Any part of an expression that does not completely follow meaningful boundaries, such as lines or pages of text or portions visible on images, can be documented using the property P106 is composed of (forms part of), and not with R5 has component (is component of).
 Fragments, in particular, can be documented with the more specific property R15 has fragment (is fragment of).
 This property does not cover the relationship that exists between expressions that are realisations of different works, where one is re-used in a new, larger expression.
-Such a relationship is modelled by R75 incorporates (is incorporated in) ([LRMoo version1.0, 2024](https://www.cidoc-crm.org/extensions/lrmoo/html/LRMoo_v1.0.html))."""@en ,
+Such a relationship is modelled by R75 incorporates (is incorporated in)."""@en ,
 "In GOLEM, it indicates that an expression (such as a text) contains a specific component, like a word, sentence, or paragraph."@en ;
+                     rdfs:isDefinedBy <https://cidoc-crm.org/lrmoo/ModelVersion/version-1.1.1> ;
                      rdfs:label "R5 has component"@en ;
                      skos:example
                               "Text of Harry Potter and the Deathly Hallows (Rowling, 2007) (F2) has component a paragraph in Harry Potter and the Deathly Hallows (F2)."@en .
@@ -359,6 +373,7 @@ Any part of an expression that does not completely follow meaningful boundaries,
 Fragments, in particular, can be documented with the more specific property R15 has fragment (is fragment of).
 This property does not cover the relationship that exists between expressions that are realisations of different works, where one is re-used in a new, larger expression.
 Such a relationship is modelled by R75 incorporates (is incorporated in) ([LRMoo version1.0, 2024](https://www.cidoc-crm.org/extensions/lrmoo/html/LRMoo_v1.0.html))."""@en ;              
+                        rdfs:isDefinedBy <https://cidoc-crm.org/lrmoo/ModelVersion/version-1.1.1> ;
                         rdfs:label "R5i is component of"@en .
 
 
@@ -367,15 +382,15 @@ Such a relationship is modelled by R75 incorporates (is incorporated in) ([LRMoo
 ###  ecrm:P127_has_broader_term
 ecrm:P127_has_broader_term rdf:type owl:ObjectProperty ;
                            skos:example
-                                    "'Friendship' (E55) has broader term 'topic' (E55)."@en .
+                                     "'Friendship' (E55) has broader term 'topic' (E55)."@en .
 
 ###  ecrm:P130_shows_features_of
 ecrm:P130_shows_features_of rdf:type owl:ObjectProperty ;
                             rdfs:comment
-                                    "In the GOLEM ontology, it indicates that a Stoff variant exhibits features of the Stoff, such as a Character-Stoff or Narrative-Stoff."@en ;
+                                      "In the GOLEM ontology, it indicates that a Stoff variant exhibits features of the Stoff, such as a Character-Stoff or Narrative-Stoff."@en ;
                             skos:example
-                                    "Harry Potter (character) who appears in Harry Potter and the Philosopher's Stone (movie, 2001) (G1)  shows features of Harry Potter Stoff (G0)."@en ,
-                                    "The Battle of Hogwarts in Harry Potter and the Deathly Hallows (Rowling, 2007) (G7) shows features of Battle of Hogwarts Stoff (G14)."@en .
+                                      "Harry Potter (character) who appears in Harry Potter and the Philosopher's Stone (movie, 2001) (G1)  shows features of Harry Potter Stoff (G0)."@en ,
+                                      "The Battle of Hogwarts in Harry Potter and the Deathly Hallows (Rowling, 2007) (G7) shows features of Battle of Hogwarts Stoff (G14)."@en .
 
 ###  ecrm:P140_assigned_attribute_to
 ecrm:P140_assigned_attribute_to rdf:type owl:ObjectProperty ;
@@ -418,7 +433,7 @@ ecrm:P91_has_unit rdf:type owl:ObjectProperty ;
                               "Word count (E54) has unit word count (E58)."@en .
 
 
-## DLP ###
+### DLP ###
 
 ###  dlp_csm:duration
 dlp_csm:duration rdf:type owl:ObjectProperty ;
@@ -443,11 +458,11 @@ dol:generic-location rdf:type owl:ObjectProperty ;
 ###  dol:generic-location-of
 dol:generic-location-of rdf:type owl:ObjectProperty ;
                         rdfs:comment
-                                    "In GOLEM, specifies the location (G13) of an enduring entity, such as a character (G1) or object (G16), within the narrative."@en ;
+                                   "In GOLEM, specifies the location (G13) of an enduring entity, such as a character (G1) or object (G16), within the narrative."@en ;
                         rdfs:label "generic location of"@en ;
                         skos:example
-                                    "Quidditch World Cup Campsite (G13) is generic location of Harry Potter (G1)."@en ,
-                                    "Quidditch World Cup Campsite (G13) is generic location of Quidditch banners and flags (G16)."@en .
+                                  "Quidditch World Cup Campsite (G13) is generic location of Harry Potter (G1)."@en ,
+                                  "Quidditch World Cup Campsite (G13) is generic location of Quidditch banners and flags (G16)."@en .
 
 ###  dol:participant
 dol:participant rdf:type owl:ObjectProperty ;
@@ -483,24 +498,24 @@ dol:proper-part-of rdf:type owl:ObjectProperty ;
 dlp_edns:component rdf:type owl:ObjectProperty ;
                      rdfs:comment
 """In GOLEM, relates a narrative sequence (G7) to its sequence positions, each of which identifies one narrative unit (G9) through golem:GP2_has_member.
-it cannot relate G7 directly to G9: a course can only have courses as parts, and G9 is a description."""@en ;
+It cannot relate G7 directly to G9: a course can only have courses as parts, and G9 is a description."""@en ;
                      rdfs:label "component"@en ;
                      skos:example
-                              "The syuzhet (a G7 Narrative Sequence) of the fanfiction 'Smile as Bright as the Sun as You Fade into Darkness' has as components its sequence positions: ex:syuzhet dlp_edns:component ex:syu_1 , ex:syu_2 ; where ex:syu_1 holds the hyleme 'Apollo and Hyacinthus play the game of discus' and ex:syu_2 holds 'Zephyros causes the wind to change'."@en .
+                               "The syuzhet (a G7 Narrative Sequence) of the fanfiction 'Smile as Bright as the Sun as You Fade into Darkness' has as components its sequence positions: ex:syuzhet dlp_edns:component ex:syu_1 , ex:syu_2 ; where ex:syu_1 holds the hyleme 'Apollo and Hyacinthus play the game of discus' and ex:syu_2 holds 'Zephyros causes the wind to change'."@en .
 
 ## dlp_edns:component-of
 dlp_edns:component-of rdf:type owl:ObjectProperty ;
                       rdfs:comment
-                              "In GOLEM, relates a sequence position to the narrative sequence (G7) it belongs to. Each position has exactly one owning sequence."@en ;
+                                "In GOLEM, relates a sequence position to the narrative sequence (G7) it belongs to. Each position has exactly one owning sequence."@en ;
                       rdfs:label "component of"@en ;
                       skos:example
-                              "The second position of the syuzhet belongs to the syuzhet: ex:syu_2 dlp_edns:component-of ex:syuzhet ."@en .
+                                "The second position of the syuzhet belongs to the syuzhet: ex:syu_2 dlp_edns:component-of ex:syuzhet ."@en .
 
 ###  dlp_edns:d-uses
 dlp_edns:d-uses rdf:type owl:ObjectProperty ;
                 rdfs:comment
 """This property links a (dlp:)description, such as a work (F1) or relationship (G4), to a (dlp:)role, like a narrative function (G10) or a relationship role (G6).
-It also  links a work (F1) to a (dlp:)course, like fabula or syuzhet G7_Narrative_Sequence)."""@en ;
+It also links a work (F1) to a (dlp:)course, like the fabula or syuzhet (G7_Narrative_Sequence)."""@en ;
                   rdfs:label "d-uses"@en ;
                   skos:example
                               "Harry Potter and the Deathly Hallows (Rowling, 2007) (F1) d-uses the fabula of Harry Potter and the Deathly Hallows (G7)."@en ,
@@ -509,8 +524,8 @@ It also  links a work (F1) to a (dlp:)course, like fabula or syuzhet G7_Narrativ
 ###  dlp_edns:d-used-by
 dlp_edns:d-used-by rdf:type owl:ObjectProperty ;
                    rdfs:comment
-"""This property links a (dlp:)description, such as a work (G19) or relationship (G4), to a (dlp:)role, like a narrative function (G10) or a relationship role (G6).
-It also  links a work (F1) to a (dlp:)course, like fabula or syuzhet (G7_Narrative_Sequence)."""@en ;
+"""This property links a (dlp:)description, such as a work (F1) or relationship (G4), to a (dlp:)role, like a narrative function (G10) or a relationship role (G6).
+It also links a work (F1) to a (dlp:)course, like the fabula or syuzhet (G7_Narrative_Sequence)."""@en ;
                     rdfs:label "d-used-by"@en .
 
 ###  dlp_edns:involves
@@ -531,16 +546,14 @@ dlp_edns:involved-in rdf:type owl:ObjectProperty ;
 dlp_edns:modal-target rdf:type owl:ObjectProperty ;                      
                       rdfs:comment
 """In GOLEM, it relates a narrative function (G10) or narrative role (G11) to their target sequence of narrative events (dlp:perdurants), like fabula or syuzhet (G7_Narrative_Sequence).
-This property is useful both to link tropes to the whole course of action of a story and to retrieve all the narrative functions associated with the events of a story.
-It can also be used to specify the relationship roles (G6) of a social relationship (G4)."""@en ;
+This property is useful both to link tropes to the whole course of action of a story and to retrieve all the narrative functions associated with the events of a story."""@en ;
                       rdfs:label "modal target"@en .
 
 ###  dlp_edns:modal-target-of
 dlp_edns:modal-target-of rdf:type owl:ObjectProperty ;
                          rdfs:comment
 """In GOLEM, it relates a narrative function (G10) or narrative role (G11) to their target sequence of narrative events (dlp:perdurants), like fabula or syuzhet (G7_Narrative_Sequence).
-This property is useful both to link tropes to the whole course of action of a story and to retrieve all the narrative functions associated with the events of a story.
-It can also be used to specify the relationship roles (G6) of a social relationship (G4)."""@en ;
+This property is useful both to link tropes to the whole course of action of a story and to retrieve all the narrative functions associated with the events of a story."""@en ;
                           rdfs:label "modal target of"@en ;
                           skos:example
                                     "Proppian function “Victory” (G10) is the modal target of the fabula (G7_Narrative_Sequence) of Harry Potter and the Deathly Hallows (Rowling, 2007)."@en ,
@@ -622,9 +635,7 @@ dlp_edns:sequenced-by rdf:type owl:ObjectProperty ;
 dlp_edns:setting rdf:type owl:ObjectProperty ;
                  rdfs:comment
 """In GOLEM, links any kind of particular, including stories (G19), story parts (G9), characters (G1), objects (G16), events (G5), features (G2), places (G13), and other settings (G12), to the narrative setting (G12) that provides a situational context for it.
-Settings can therefore be nested to represent contextual relationships at different narrative levels, such as a chapter setting within the setting of an entire work."""@en ,
-"""The relation between a situation and the entities that constitute it.
-(At least some of, or all) such entities must be classified by concepts defined by the description that the situation is supposed to satisfy ([DOLCE-Lite-Plus, 2005](https://www.w3.org/2001/sw/BestPractices/WNET/DLP3941_daml.html))."""@en ;
+Settings can therefore be nested to represent contextual relationships at different narrative levels, such as a chapter setting within the setting of an entire work."""@en ;
                  rdfs:label "setting"@en ;
                  skos:example
 """In Harry Potter and the Philosopher's Stone, the Hogwarts narrative setting provides the situational context for various particulars: the story itself (G19), the chapter 'The Sorting Hat' (G9), Harry Potter (G1), the Sorting Hat (G16), the Sorting Ceremony (G5), the enchanted ceiling of the Great Hall (G2), and the Great Hall as a place (G13)."""@en ,
@@ -637,9 +648,7 @@ The settings of the individual tales narrated by the brigata are linked to this 
 dlp_edns:setting-for rdf:type owl:ObjectProperty ;
                      rdfs:comment
 """In GOLEM, links any kind of particular, including stories (G19), story parts (G9), characters (G1), objects (G16), events (G5), features (G2), places (G13), and other settings (G12), to the narrative setting (G12) that provides a situational context for it.
-Settings can therefore be nested to represent contextual relationships at different narrative levels, such as a chapter setting within the setting of an entire work."""@en ,
-"""The relation between a situation and the entities that constitute it.
-(At least some of, or all) such entities must be classified by concepts defined by the description that the situation is supposed to satisfy ([DOLCE-Lite-Plus, 2005](https://www.w3.org/2001/sw/BestPractices/WNET/DLP3941_daml.html))."""@en ;
+Settings can therefore be nested to represent contextual relationships at different narrative levels, such as a chapter setting within the setting of an entire work."""@en ;
                      rdfs:label "setting for"@en ;
                      skos:example
                               "Wizarding community rivalries during the Triwizard Tournament (G12) is setting for Harry Potter (G1)."@en ,
@@ -663,8 +672,9 @@ dlp_edns:used-by rdf:type owl:ObjectProperty ;
 ###  dlp_funct:has-state
 dlp_funct:has-state rdf:type owl:ObjectProperty ;
                     rdfs:comment
-                              "Participation in a state  ([DOLCE-Lite-Plus, 2005](https://www.w3.org/2001/sw/BestPractices/WNET/DLP3941_daml.html))."@en ,
+                              "Participation in a state."@en ,
                               "In GOLEM, indicates the psychological state (G3) of a character (G1)."@en ;
+                    rdfs:isDefinedBy <https://www.w3.org/2001/sw/BestPractices/WNET/DLP3941_daml.html> ;
                     rdfs:label "has-state"@en ;
                     skos:example
                               "Ron in Harry Potter and the Goblet of Fire (G1) has state “jealousy” (G3) during the event Yule Ball (G5)."@en .
@@ -673,8 +683,9 @@ dlp_funct:has-state rdf:type owl:ObjectProperty ;
 ###  dlp_funct:state-of
 dlp_funct:state-of rdf:type owl:ObjectProperty ;
                    rdfs:comment
-                              "In GOLEM, indicates the psychological state (G3) of a character (G1)."@en ,
-                              "Participation in a state ([DOLCE-Lite-Plus, 2005](https://www.w3.org/2001/sw/BestPractices/WNET/DLP3941_daml.html))."@en ;
+                             "In GOLEM, indicates the psychological state (G3) of a character (G1)."@en ,
+                             "Participation in a state."@en ;
+                   rdfs:isDefinedBy <https://www.w3.org/2001/sw/BestPractices/WNET/DLP3941_daml.html> ;
                    rdfs:label "state-of"@en .
 
 ###  dlp_spat:participant-place
@@ -688,7 +699,7 @@ dlp_spat:participant-place rdf:type owl:ObjectProperty ;
 ###  dlp_spat:participant-place-of
 dlp_spat:participant-place-of rdf:type owl:ObjectProperty ;    
                               rdfs:comment
-                                          "In GOLEM, indicates the location (G13) where a narrative event (G5) took place."@en ;                                                      
+                                        "In GOLEM, indicates the location (G13) where a narrative event (G5) took place."@en ;                                                      
                               rdfs:label "participant place of"@en .
 
 ###  dlp_temp:follows
@@ -696,7 +707,8 @@ dlp_temp:follows rdf:type owl:ObjectProperty ;
                  rdfs:comment
                            "In GOLEM, describes the temporal relation between two narrative events (G5) or psychological states (G3), either chronologically or causally."@en ,
 """Temporal precedence between two perdurants. 
-No further dependence is implied (e.g. mereological, causal) ([DOLCE-Lite-Plus, 2005](https://www.w3.org/2001/sw/BestPractices/WNET/DLP3941_daml.html))."""@en ;
+No further dependence is implied (e.g. mereological, causal)."""@en ;
+                 rdfs:isDefinedBy <https://www.w3.org/2001/sw/BestPractices/WNET/DLP3941_daml.html> ;
                  rdfs:label "follows"@en ;
                  skos:example
                            "Ron argues with Hermione about her date (G5) follows Hermione arrives at the ball with Viktor Krum (G5)."@en ,
@@ -705,22 +717,23 @@ No further dependence is implied (e.g. mereological, causal) ([DOLCE-Lite-Plus, 
 ###  dlp_temp:precedes
 dlp_temp:precedes rdf:type owl:ObjectProperty ;
                   rdfs:comment
-                              "In GOLEM, describes the temporal relation between two narrative events (G5) or psychological states (G3), either chronologically or causally."@en ;
+                            "In GOLEM, describes the temporal relation between two narrative events (G5) or psychological states (G3), either chronologically or causally."@en ;
                   rdfs:label "precedes"@en .
 
 ###  dlp_temp:temporal-location
 dlp_temp:temporal-location rdf:type owl:ObjectProperty ;
                            rdfs:comment
-                                    "Analytical location holding between physical perdurants and temporal regions  ([DOLCE-Lite-Plus, 2005](https://www.w3.org/2001/sw/BestPractices/WNET/DLP3941_daml.html))."@en ,
-                                    "In GOLEM, describes the specific time point at which a narrative event (G5) occurs."@en ;
+                                     "Analytical location holding between physical perdurants and temporal regions."@en ,
+                                     "In GOLEM, describes the specific time point at which a narrative event (G5) occurs."@en ;
+                           rdfs:isDefinedBy <https://www.w3.org/2001/sw/BestPractices/WNET/DLP3941_daml.html> ;
                            rdfs:label "temporal location"@en ;
                            skos:example
-                                    "The Yule Ball in 'Harry Potter and the Goblet of Fire' (movie, 2005) (G5) has temporal location Christmas Eve (time-interval)."@en .
+                                     "The Yule Ball in 'Harry Potter and the Goblet of Fire' (movie, 2005) (G5) has temporal location Christmas Eve (time-interval)."@en .
 
 ###  dlp_temp:temporal-location-of
 dlp_temp:temporal-location-of rdf:type owl:ObjectProperty ;
                               rdfs:comment
-                                          "In GOLEM, describes the specific time point at which a narrative event (G5) occurs."@en ;
+                                        "In GOLEM, describes the specific time point at which a narrative event (G5) occurs."@en ;
                               rdfs:label "temporal location of"@en .
 
 ###  dlp_temp:temporally-includes
@@ -754,13 +767,13 @@ golem:GP0_has_feature rdf:type owl:ObjectProperty ;
                       rdfs:subPropertyOf dul_region:hasRegion ;
                       owl:inverseOf golem:GP0i_is_feature_of ;
                       rdfs:domain [ rdf:type owl:Class ;
-                                    owl:unionOf ( golem:G20_Expression
-                                                  golem:G1_Character
-                                                  golem:G16_Object )
+                                      owl:unionOf ( golem:G20_Expression
+                                                    golem:G1_Character
+                                                    golem:G16_Object )
                         ] ;
                       rdfs:range golem:G2_Feature ;
-                      rdfs:comment 
-                                "Associates an work realisation (G20), character (G1), or object (G16) with the feature (G2) it exhibits ."@en ;
+                      skos:definition 
+                                   "Associates an expression (G20), a character (G1), or an object (G16), with the feature (G2) it exhibits."@en ;
                       rdfs:label "has feature"@en ;
                       skos:example 
                                 "Harry Potter (G1) has feature bravery (G17)."@en ,
@@ -772,12 +785,12 @@ golem:GP0i_is_feature_of rdf:type owl:ObjectProperty ;
                          rdfs:subPropertyOf dul_region:isRegionFor ;
                          rdfs:domain golem:G2_Feature ;
                          rdfs:range [ rdf:type owl:Class ;
-                                    owl:unionOf ( golem:G20_Expression
-                                                  golem:G1_Character
-                                                  golem:G16_Object )
-                                  ] ;
-                         rdfs:comment
-                                    "Indicates that a narrative element (G9), a character (G1), or an object (G16), has certain features (G2)."@en ;
+                                        owl:unionOf ( golem:G20_Expression
+                                                      golem:G1_Character
+                                                      golem:G16_Object )
+                                    ] ;
+                         skos:definition
+                                      "Associates an expression (G20), a character (G1), or an object (G16), with the feature (G2) it exhibits."@en ;
                          rdfs:label "is feature of"@en .
 
 ###  golem:GP1_is_character_in
@@ -786,23 +799,20 @@ golem:GP1_is_character_in rdf:type owl:ObjectProperty ;
                           owl:inverseOf golem:GP1i_has_character ;
                           rdfs:domain golem:G1_Character ;
                           rdfs:range golem:G19_Work ;	
-                          rdfs:comment 
-"""Relates a character (G1), whether an individual (G23) or a group (G24), to a work (G19) in which it appears.
-Through group membership, participation in a work is also inferred for the members of a character group."""@en ;
+                          skos:definition 
+                                       "Relates a character (G1), whether an individual (G23) or a group (G24), to a work (G19) in which it appears."@en ;
                           rdfs:label "is character in"@en ;
                           skos:example 
-                                    "Harry Potter is character in 'Harry Potter and the Philosopher's Stone' (movie, 2001)."@en ,
+                                    "Harry Potter is a character in 'Harry Potter and the Philosopher's Stone' (movie, 2001)."@en ,
 						                        "The Baudelaire orphans (Violet, Klaus, and Sunny) are characters in Lemony Snicket's 'A Series of Unfortunate Events'."@en .
 
 ###  golem:GP1i_has_character
 golem:GP1i_has_character rdf:type owl:ObjectProperty ;
                          rdfs:subPropertyOf golem:GP5i_has_appearance_by ;
-                         owl:propertyDisjointWith golem:GP6i_has_object ;
                          rdfs:domain golem:G19_Work ;
                          rdfs:range golem:G1_Character ;
-                         rdfs:comment
-"""Relates a character (G1), whether an individual (G23) or a group (G24), to a work (G19) in which it appears.
-Through group membership, participation in a work is also inferred for the members of a character group."""@en ;               
+                         skos:definition
+                                      "Relates a character (G1), whether an individual (G23) or a group (G24), to a work (G19) in which it appears."@en ;          
                          rdfs:label "has character"@en .
 
 ### golem:GP6_is_object_in
@@ -811,20 +821,20 @@ golem:GP6_is_object_in rdf:type owl:ObjectProperty ;
                        owl:inverseOf golem:GP6i_has_object ;
                        rdfs:domain golem:G16_Object ;
                        rdfs:range golem:G19_Work ;
-                       rdfs:comment 
-                                  "Relates an object (G16) to a work (G19) in which it appears."@en ;
+                       skos:definition 
+                                    "Relates an object (G16) to a work (G19) in which it appears."@en ;
                        rdfs:label "is object in"@en ;
                        skos:example
-                                  "The One Ring is an object in The Lord of the Rings."@en ,
-                                  "The Sorting Hat is an object in Harry Potter and the Philosopher's Stone"@en .             
+                                 "The One Ring is an object in The Lord of the Rings."@en ,
+                                 "The Sorting Hat is an object in Harry Potter and the Philosopher's Stone"@en .             
 
 ### golem:GP6i_has_object
 golem:GP6i_has_object rdf:type owl:ObjectProperty ;
                       rdfs:subPropertyOf golem:GP5i_has_appearance_by ;
                       rdfs:domain golem:G19_Work ;
                       rdfs:range golem:G16_Object ;
-                      rdfs:comment
-                                 "Relates an object (G16) to a work (G19) in which it appears."@en ;
+                      skos:definition
+                                   "Relates an object (G16) to a work (G19) in which it appears."@en ;
                       rdfs:label "has object"@en .
 
 ###  golem:GP2_has_member  
@@ -833,8 +843,8 @@ golem:GP2_has_member rdf:type owl:ObjectProperty ;
                      owl:inverseOf golem:GP2i_member_of ;
                      rdfs:domain golem:G22_Sequence_Position ;
                      rdfs:range  golem:G9_Narrative_Unit ;
-                     rdfs:comment
-                               "In GOLEM, relates a position (G22) of a narrative sequence (G7) to the narrative unit (G9) placed at that position."@en ;
+                     skos:definition
+                                  "In GOLEM, relates a position (G22) of a narrative sequence (G7) to the narrative unit (G9) placed at that position."@en ;
                      rdfs:label "has member"@en .
 
 ###  golem:GP2i_member_of 
@@ -842,8 +852,8 @@ golem:GP2i_member_of rdf:type owl:ObjectProperty ;
                      rdfs:subPropertyOf dlp_edns:referenced-by ;
                      rdfs:domain golem:G9_Narrative_Unit ;
                      rdfs:range golem:G22_Sequence_Position ;
-                     rdfs:comment
-                               "In GOLEM, relates a position (G22) of a narrative sequence (G7) to the narrative unit (G9) placed at that position."@en ;
+                     skos:definition
+                                  "In GOLEM, relates a position (G22) of a narrative sequence (G7) to the narrative unit (G9) placed at that position."@en ;
                      rdfs:label "member of"@en .
 
 ### golem:GP3_has_group_member
@@ -852,12 +862,13 @@ golem:GP3_has_group_member rdf:type owl:ObjectProperty ;
                            owl:inverseOf golem:GP3i_is_group_member_of ;
                            rdfs:domain golem:G24_Character_Group ;
                            rdfs:range [ rdf:type owl:Class ;
-                                      owl:unionOf ( golem:G1_Character
-                                                  golem:G16_Object )
+                                        owl:unionOf ( golem:G1_Character
+                                                      golem:G16_Object )
                                       ] ;
-                           rdfs:comment 
-"""Relates a character group (G24) to one of its members, whether an individual character (G23), an object (G16), or another character group (G24).
-The property represents character-group membership as a mereological relation, with the member being a proper part of the group."""@en ;
+                           skos:definition 
+                                        "Relates a character group (G24) to one of its members, whether an individual character (G23), an object (G16), or another character group (G24)."@en ;
+                           skos:scopeNote 
+                                       "The property represents character-group membership as a mereological relation, with the member being a proper part of the group."@en ; 
                            rdfs:label "has group member"@en ;  
                            skos:example 
                                       "The Baudelaire orphans have Violet Baudelaire as character member in Lemony Snicket's 'A Series of Unfortunate Events'."@en ,
@@ -867,13 +878,14 @@ The property represents character-group membership as a mereological relation, w
 golem:GP3i_is_group_member_of rdf:type owl:ObjectProperty ;
                                   rdfs:subPropertyOf dol:proper-part-of ;
                                   rdfs:domain [ rdf:type owl:Class ;
-                                          owl:unionOf ( golem:G1_Character
-                                                      golem:G16_Object )
+                                                  owl:unionOf ( golem:G1_Character
+                                                                golem:G16_Object )
                                           ] ;
                                  rdfs:range golem:G24_Character_Group ;
-                                 rdfs:comment 
-"""Relates a character group (G24) to one of its members, whether an individual character (G23), an object (G16), or another character group (G24).
-The property represents character-group membership as a mereological relation, with the member being a proper part of the group."""@en ;
+                                 skos:definition 
+                                              "Relates a character group (G24) to one of its members, whether an individual character (G23), an object (G16), or another character group (G24)."@en ;
+                                 skos:scopeNote 
+                                             "The property represents character-group membership as a mereological relation, with the member being a proper part of the group."@en ; 
                                  rdfs:label "is group member of"@en .	
 
 ### golem:GP4_has_group_member_role
@@ -881,8 +893,8 @@ golem:GP4_has_group_member_role rdf:type owl:ObjectProperty ;
                                 owl:inverseOf golem:GP4i_is_group_member_role_of ;
                                 rdfs:domain golem:G24_Character_Group ;
                                 rdfs:range golem:G25_Group_Member_Role ;
-                                rdfs:comment 
-                                          "Relates a character group (G24) to a group-member role (G25) that is defined within its organisation and fulfilled by one or more of its members."@en ;
+                                skos:definition 
+                                             "Relates a character group (G24) to a group-member role (G25) associated with its internal organisation."@en ;
                                 rdfs:label "has group member role"@en ;
                                 skos:example
                                           "The Avengers has a leader role within its organisation, fulfilled by one of its members, such as Captain America."@en .                                                
@@ -892,45 +904,47 @@ golem:GP4i_is_group_member_role_of rdf:type owl:ObjectProperty ;
                                    owl:inverseOf golem:GP4_has_group_member_role ;
                                    rdfs:domain golem:G25_Group_Member_Role ;
                                    rdfs:range golem:G24_Character_Group ;
-                                   rdfs:comment 
-                                             "Relates a character group (G24) to a group-member role (G25) that is defined within its organisation and fulfilled by one or more of its members."@en ;
+                                   skos:definition
+                                                "Relates a character group (G24) to a group-member role (G25) that is defined within its organisation and fulfilled by one or more of its members."@en ;
                                    rdfs:label "is group member role of"@en .
 
 ### golem:GP5_appears_in
 golem:GP5_appears_in rdf:type owl:ObjectProperty ;
-			   owl:inverseOf golem:GP5i_has_appearance_by ;
-			   rdfs:domain [ rdf:type owl:Class ;
-                          owl:unionOf (
-                              golem:G1_Character
-                              golem:G16_Object
-                              )
-                        ] ;
-			   rdfs:range golem:G19_Work ;
-			   owl:propertyChainAxiom (
-                              golem:GP3i_is_group_member_of
-                              golem:GP1_is_character_in
-                        ) ;
-			   rdfs:comment 
-"""Relates a character (G1) or an object (G16) to a work (G19) in which it appears.
-This general relation provides a common superproperty for representing the involvement of characters and objects in narrative works, as well as for propagating work appearances through character-group membership."""@en ;
-	               rdfs:label "appears in"@en ;
-	               skos:example 
-                            "The character Sherlock Holmes, appears in A. C. Doyle's work 'A Study in Scarlet'."@en ,
-                            "The One Ring appears in J.R.R. Tolkien's work 'The Lord of the Rings'."@en .
+                     owl:inverseOf golem:GP5i_has_appearance_by ;
+                     rdfs:domain [ rdf:type owl:Class ;
+                                      owl:unionOf (
+                                          golem:G1_Character
+                                          golem:G16_Object
+                                          )
+                                    ] ;
+                     rdfs:range golem:G19_Work ;
+                     owl:propertyChainAxiom (
+                                          golem:GP3i_is_group_member_of
+                                          golem:GP1_is_character_in
+                                    ) ;
+                     skos:definition 
+                                  "Relates a character (G1) or an object (G16) to a work (G19) in which it appears."@en ; 
+                     skos:scopeNote 
+                                 "This general relation provides a common superproperty for representing the involvement of characters and objects in narrative works, as well as for propagating work appearances through character-group membership."@en ;
+                     rdfs:label "appears in"@en ;
+                     skos:example 
+                               "The character Sherlock Holmes appears in A. C. Doyle's work 'A Study in Scarlet'."@en ,
+                               "The One Ring appears in J.R.R. Tolkien's work 'The Lord of the Rings'."@en .
                             
 ### golem:GP5i_has_appearance_by
 golem:GP5i_has_appearance_by rdf:type owl:ObjectProperty ;
-                    rdfs:domain golem:G19_Work ;
-                    rdfs:range [rdf:type owl:Class ;
-                        owl:unionOf (
-                            golem:G1_Character
-                            golem:G16_Object
-                            )
-                    ] ;
-                    rdfs:label "has appearance by"@en ;
-                    rdfs:comment 
-"""Relates a character (G1) or an object (G16) to a work (G19) or social relationship (G4) in which it appears.
-This general relation provides a common superproperty for representing the involvement of characters and objects in narrative works, as well as for propagating work appearances through character-group membership."""@en .
+                             rdfs:domain golem:G19_Work ;
+                             rdfs:range [rdf:type owl:Class ;
+                                  owl:unionOf (
+                                      golem:G1_Character
+                                      golem:G16_Object
+                                      )
+                              ] ;
+                             skos:definition 
+                                          "Relates a character (G1) or an object (G16) to a work (G19) in which it appears."@en ; 
+                             skos:scopeNote 
+                                         "This general relation provides a common superproperty for representing the involvement of characters and objects in narrative works, as well as for propagating work appearances through character-group membership."@en ;
+                             rdfs:label "has appearance by"@en .
 
 
 #################################################################
@@ -939,19 +953,17 @@ This general relation provides a common superproperty for representing the invol
 
 ###  ecrm:P90_has_value
 ecrm:P90_has_value rdf:type owl:DatatypeProperty ;
-                   rdfs:comment 
-                              "This property allows an instance of E54 Dimension to be approximated by an instance of E60 Number primitive."@en ;
                    rdfs:label "P90 has value"@en ;
                    skos:example 
-                              "Kudos (E54) has value 59 (E60). ('Smile as Bright as the Sun as You Fade into Darkness' from AO3)."@en ,
-                              "Word count (E54) has value 1,337 (E60)."@en .
+                             "Kudos (E54) has value 59 (E60). ('Smile as Bright as the Sun as You Fade into Darkness' from AO3)."@en ,
+                             "Word count (E54) has value 1,337 (E60)."@en .
 
 
 #################################################################
 #    Classes
 #################################################################
 
-### lrm ###
+### LRM ###
 
 ###  lrm:F1_Work
 lrm:F1_Work rdf:type owl:Class ;  
@@ -967,7 +979,8 @@ A Work can evolve over time, such as through revised editions.
 A Work may be elaborated by one or more Actors simultaneously, in parallel, or over time.
 Additional expressions of a Work can continue to be created over time.
 The boundaries of a Work have nothing to do with the value of the intellectual achievement but only with the dominance of a concept.
-The main purpose of this class is to enable bringing together intellectually equivalent Expressions in order to display to a user all available alternatives of the same intellectual or artistic content ([LRMoo version 1.0, 2024](https://www.cidoc-crm.org/extensions/lrmoo/html/LRMoo_v1.0.html))."""@en ;
+The main purpose of this class is to enable bringing together intellectually equivalent Expressions in order to display to a user all available alternatives of the same intellectual or artistic content."""@en ;
+            rdfs:isDefinedBy <https://cidoc-crm.org/lrmoo/ModelVersion/version-1.1.1> ;
             rdfs:label "F1 Work"@en .            
 
 ###  lrm:F2_Expression
@@ -978,7 +991,8 @@ lrm:F2_Expression rdf:type owl:Class ;
 The substance of F2 Expression is signs. An Expression is the outcome of the intellectual or creative process of realizing a Work. Subsequent expressions conveying the same work may be created over time. Expressions do not depend on a specific physical carrier and can exist on one or more carriers simultaneously.
 As far as bibliographic practice is concerned, only instances of F2 Expression that are externalised on physical carriers other than both the creator’s brain and an auditor’s brain are taken into account. The form of F2 Expression is an inherent characteristic of the F2 Expression. Differences in form imply different Expressions (e.g., from text to spoken word, a transcript of a recording). Similarly, differences in language or means of performance imply different Expressions (e.g., translations or arrangements for different instruments).
 Thus, if a text is revised or modified, the result is considered to be a new F2 Expression. While theoretically any change in signs will result in a new Expression, conventionally the context and use will determine the rules for distinguishing among expressions.
-An instance of F2 Expression which includes spoken or written text may be multiply instantiated as an instance of E33 Linguistic Object. This allows for the association of the E56 Language of the text with the instance of F2 Expression by using the property P72 has language (is language of) ([LRMoo version 1.0, 2024](https://www.cidoc-crm.org/extensions/lrmoo/html/LRMoo_v1.0.html))."""@en ;
+An instance of F2 Expression which includes spoken or written text may be multiply instantiated as an instance of E33 Linguistic Object. This allows for the association of the E56 Language of the text with the instance of F2 Expression by using the property P72 has language (is language of)."""@en ;
+                  rdfs:isDefinedBy <https://cidoc-crm.org/lrmoo/ModelVersion/version-1.1.1> ;
                   rdfs:label "F2 Expression"@en .
 
 
@@ -987,28 +1001,17 @@ An instance of F2 Expression which includes spoken or written text may be multip
 ###  ecrm:E13_Attribute_Assignment
 ecrm:E13_Attribute_Assignment rdf:type owl:Class ;
                               rdfs:comment
-"""This class comprises the actions of making assertions about one property of an object or any single relation between two items or concepts.
-The type of the property asserted to hold between two items or concepts can be described by the property P177 assigned property of type (is type of property assigned): E55 Type.
-For example, the class describes the actions of people making propositions and statements during certain scientific/scholarly procedures, e.g. the person and date when a condition statement was made, an identifier was assigned, the museum object was measured, etc.
-Which kinds of such assignments and statements need to be documented explicitly in structures of a schema rather than free text, depends on whether this information should be accessible by structured queries.
-This class allows for the documentation of how the respective assignment came about, and whose opinion it was.
-Note that all instances of properties described in a knowledge base are the opinion of someone.
-Per default, they are the opinion of the team maintaining the knowledge base.
-This fact must not individually be registered for all instances of properties provided by the maintaining team, because it would result in an endless recursion of whose opinion was the description of an opinion.
-Therefore, the use of instances of E13 Attribute Assignment marks the fact that the maintaining team is in general neutral to the validity of the respective assertion, but registers someone else’s opinion and how it came about.
-All properties assigned in such an action can also be seen as directly relating the respective pair of items or concepts.
-Multiple use of instances of E13 Attribute Assignment may possibly lead to a collection of contradictory values ([CIDOC-CRM version 7.1.3, 2024](https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html))."""@en ,
 """In GOLEM, an attribute assignment is a framework for modeling observations and inference-making processes.
 It involves the act of assigning a property to an entity or asserting a relationship between concepts.
 It is the activity of making a statement that links an attribute to a subject."""@en ;
                               rdfs:label "E13 Attribute Assignment"@en ;
                               skos:example
-                                          "Assigning the topic “friendship” to the work 'Harry Potter and the Philosopher's Stone'."@en .
+                                        "Assigning the topic “friendship” to the work 'Harry Potter and the Philosopher's Stone'."@en .
 
 ###  ecrm:E54_Dimension
 ecrm:E54_Dimension rdf:type owl:Class ;
                    skos:example 
-                              "The word count and the number of kudos on AO3 (https://archiveofourown.org/works)"@en .
+                             "The word count and the number of kudos on AO3 (https://archiveofourown.org/works)"@en .
 
 ###  ecrm:E55_Type
 ecrm:E55_Type rdf:type owl:Class ;
@@ -1037,7 +1040,7 @@ It encompasses the beginning, end, and the length of time between them, allowing
 It can represent broad periods, like an era, or specific moments, like a single date or time."""@en ;
                   rdfs:label "Time Interval"@en ;
                   skos:example 
-                              "July 31, 1980 (Harry Potter's birthday)"@en .
+                            "July 31, 1980 (Harry Potter's birthday)"@en .
 
 
 ### GOLEM ###
@@ -1047,12 +1050,12 @@ golem:G0_Character-Stoff rdf:type owl:Class ;
                          rdfs:subClassOf golem:G21_Conceptual_Object ,
                                           dlp_edns:social-object ,
                                           [ rdf:type owl:Restriction ;
-                                            owl:onProperty ecrm:P130i_features_are_also_found_on ;
-                                            owl:someValuesFrom golem:G1_Character
+                                              owl:onProperty ecrm:P130i_features_are_also_found_on ;
+                                                owl:someValuesFrom golem:G1_Character
                                           ] ;
                          owl:disjointWith golem:G1_Character ;            
-                         rdfs:comment
-"""The concept of Character-Stoff is derived from the German term Erzählstoff, referring to narrative material (Zgoll et al, 2020).
+                         skos:definition
+"""The concept of Character-Stoff is derived from the German term Erzählstoff, referring to narrative material (Zgoll, C. 2020).
 Character-Stoff represents the infinite potential of a character across all known and unknown variations, extending beyond any singular depiction.
 It encompasses all possible versions, features, actions, and roles of a character across time and media, while remaining open to reinterpretation and transformation.
 This polymorphous nature allows for endless modifications.
@@ -1067,24 +1070,25 @@ golem:G10_Narrative_Function rdf:type owl:Class ;
                              rdfs:subClassOf dlp_edns:role ,
                                              [ rdf:type owl:Restriction ;
                                                 owl:onProperty dlp_edns:d-used-by ;
-                                                owl:someValuesFrom [
-                                                    owl:unionOf (
-                                                        golem:G19_Work
-                                                        golem:G20_Expression
-                                                    )
-                                                ]
+                                                  owl:someValuesFrom [
+                                                      owl:unionOf (
+                                                          golem:G19_Work
+                                                          golem:G20_Expression
+                                                      )
+                                                  ]
                                              ] ,
                                              [ rdf:type owl:Restriction ;
                                                 owl:onProperty dlp_edns:modal-target ;
-                                                owl:allValuesFrom golem:G7_Narrative_Sequence 
+                                                  owl:allValuesFrom golem:G7_Narrative_Sequence 
                                              ] ,
                                              [ rdf:type owl:Restriction ;
                                                 owl:onProperty dlp_edns:played-by ;
-                                                owl:someValuesFrom golem:G9_Narrative_Unit
+                                                  owl:someValuesFrom golem:G9_Narrative_Unit
                                              ] ;
-                             rdfs:comment
-"""A narrative function refers to the functional roles that narrative units play within a story.
-For instance, the Proppian function (Propp, 1968) 'Villain causes harm or injury' can be illustrated by the narrative unit where Zephyros causes Hyacinthus's death, in a specfic variant of the myth."""@en ;
+                             skos:definition
+                                          "A narrative function refers to the functional roles that narrative units (G9) play within a story (G19)."@en ;
+                             skos:scopeNote             
+                                         "For instance, the Proppian function (Propp, 1968) 'Villain causes harm or injury' can be illustrated by the narrative unit where Zephyros causes Hyacinthus's death, in a specific variant of the myth."@en ;
                              rdfs:label "G10 Narrative Function"@en ;
                              skos:example 
                                        "Functions identified by Propp, Campbell, Greimas, or other literary and narrative theories."@en .
@@ -1093,84 +1097,85 @@ For instance, the Proppian function (Propp, 1968) 'Villain causes harm or injury
 golem:G11_Narrative_Role rdf:type owl:Class ;
                          rdfs:subClassOf dlp_edns:role ,
                                          [ rdf:type owl:Restriction ;
-                                           owl:onProperty dlp_edns:d-used-by ;
-                                           owl:someValuesFrom [
-                                                owl:unionOf (
-                                                    golem:G19_Work
-                                                    golem:G20_Expression
-                                                )
-                                            ]
+                                            owl:onProperty dlp_edns:d-used-by ;
+                                              owl:someValuesFrom [
+                                                    owl:unionOf (
+                                                        golem:G19_Work
+                                                        golem:G20_Expression
+                                                    )
+                                                ]
                                          ] ,
                                          [ rdf:type owl:Restriction ;
-                                           owl:onProperty dlp_edns:modal-target ;
-                                           owl:allValuesFrom golem:G7_Narrative_Sequence
+                                            owl:onProperty dlp_edns:modal-target ;
+                                              owl:allValuesFrom golem:G7_Narrative_Sequence
                                          ] ,
                                          [ rdf:type owl:Restriction ;
-                                           owl:onProperty dlp_edns:played-by ;
-                                           owl:someValuesFrom [
-                                                owl:unionOf (
-                                                    golem:G1_Character
-                                                    golem:G16_Object
-                                                )
-                                            ]
+                                            owl:onProperty dlp_edns:played-by ;
+                                              owl:someValuesFrom [
+                                                    owl:unionOf (
+                                                        golem:G1_Character
+                                                        golem:G16_Object
+                                                    )
+                                                ]
                                          ] ;
-                         rdfs:comment
-                                    "A narrative role refers to the functional roles that characters (G1), and, in some cases, animated objects (G16), play within a story."@en ;
+                         skos:definition
+                                      "A narrative role refers to the functional roles that characters (G1), and, in some cases objects (G16), play within a story."@en ;
                          rdfs:label "G11 Narrative Role"@en ;
                          skos:example 
-                                    "Narrator, dramatis personae from Propp Ontology (Pannach et al., 2021) or 'commedia dell’arte'."@en .
+                                   "Narrator, dramatis personae from Propp Ontology (Pannach et al., 2021) or 'commedia dell’arte'."@en .
 
 ###  golem:G12_Setting
 golem:G12_Setting rdf:type owl:Class ;
                   rdfs:subClassOf dlp_edns:situation ,
                                   [ rdf:type owl:Restriction ;
-                                    owl:onProperty dlp_edns:satisfies ;
-                                    owl:someValuesFrom [
-                                        owl:unionOf (
-                                            golem:G19_Work
-                                            golem:G20_Expression
-                                        )
-                                    ]
+                                      owl:onProperty dlp_edns:satisfies ;
+                                        owl:someValuesFrom [
+                                            owl:unionOf (
+                                                golem:G19_Work
+                                                golem:G20_Expression
+                                            )
+                                        ]
                                   ] ;
                   owl:disjointWith golem:G13_Narrative_Location ;
-                  rdfs:comment
+                  skos:definition
 """Setting is the narrative universe in which a story unfolds, encompassing the spatial, cultural, and social contexts that shape characters and events.
-It defines the situation and surroundings relevant to the narrative.
-Defining a setting for a Work is useful for its comparative and historical analysis with respect to other works.
+It defines the situation and surroundings relevant to the narrative."""@en ;
+                  skos:scopeNote
+"""Defining a setting for a Work is useful for its comparative and historical analysis with respect to other works.
 It is particularly apt to specify differences between canonical and fanfiction works that have alternate Universe settings."""@en ;
                   rdfs:label "G12 Setting"@en ;
                   skos:example
-                              "The Wizarding World for the Harry Potter novels."@en ,
-                              "The setting of 'Eveline' [by J. Joyce] is early 20th-century lower-middle-class Dublin' (Ryan, 2015)."@en .
+                            "The Wizarding World for the Harry Potter novels."@en ,
+                            "The setting of 'Eveline' (by J. Joyce) is early 20th-century lower-middle-class Dublin."@en .
 
 ###  golem:G13_Narrative_Location
 golem:G13_Narrative_Location rdf:type owl:Class ;
                              rdfs:subClassOf dlp_edns:non-agentive-social-object ,
                                               golem:G21_Conceptual_Object,
                                              [ rdf:type owl:Restriction ;
-                                               owl:onProperty dol:proper-part ;
-                                               owl:allValuesFrom golem:G13_Narrative_Location
+                                                owl:onProperty dol:proper-part ;
+                                                  owl:allValuesFrom golem:G13_Narrative_Location
                                              ] ,
                                              [ rdf:type owl:Restriction ;
-                                               owl:onProperty dol:proper-part-of ;
-                                               owl:allValuesFrom golem:G13_Narrative_Location
+                                                owl:onProperty dol:proper-part-of ;
+                                                  owl:allValuesFrom golem:G13_Narrative_Location
                                              ] ,
                                              [ rdf:type owl:Restriction ;
-                                               owl:onProperty dlp_edns:setting ;
-                                               owl:someValuesFrom golem:G12_Setting
+                                                owl:onProperty dlp_edns:setting ;
+                                                  owl:someValuesFrom golem:G12_Setting
                                              ] ,
                                              [ rdf:type owl:Restriction ;
-                                               owl:onProperty dlp_spat:participant-place-of ; 
-                                               owl:allValuesFrom golem:G5_Narrative_Event
+                                                owl:onProperty dlp_spat:participant-place-of ; 
+                                                  owl:allValuesFrom golem:G5_Narrative_Event
                                              ] ;
                              owl:disjointWith dlp_csm:non-physical-place ;  
-                             rdfs:comment
+                             skos:definition
 """A narrative location is the spatial context in which events unfold—serving as the immediate frame of action within a story. 
 It is a non-agentive social object shaped by the narrative structure.
 While it may derive features from real-world locations, it exists solely as an entity within the narrative domain."""@en ;
                              rdfs:label "G13 Narrative Location"@en ;
                              skos:example
-                                        "'England' or the 'Forbidden Forest' as depicted in the Harry Potter series—both conceived and situated within the fictional narrative context."@en .
+                                       "'England' or the 'Forbidden Forest' as depicted in the Harry Potter series—both conceived and situated within the fictional narrative context."@en .
 
 
 ###  golem:G14_Narrative-Stoff
@@ -1178,14 +1183,15 @@ golem:G14_Narrative-Stoff rdf:type owl:Class ;
                           rdfs:subClassOf golem:G21_Conceptual_Object ,
                                           dlp_edns:description ,
                                           [ rdf:type owl:Restriction ;
-                                            owl:onProperty ecrm:P130i_features_are_also_found_on ;
-                                            owl:someValuesFrom golem:G7_Narrative_Sequence
+                                              owl:onProperty ecrm:P130i_features_are_also_found_on ;
+                                                owl:someValuesFrom golem:G7_Narrative_Sequence
                                           ] ;
                           owl:disjointWith golem:G15_Fandom ;          
-                          rdfs:comment
+                          skos:definition
 """Narrative Stoff refers to the fundamental materials that form the basis of a narrative.
-It contains a chronological sequence of events (golem:G7_Narrative_Sequence) that could be manifested across various narratives and media.
-This concept highlights the potential variations of narrative units within different contexts."""@en ;
+It contains a chronological sequence of events (golem:G7_Narrative_Sequence) that could be manifested across various narratives and media."""@en ;
+                          skos:scopeNote
+                                      "This concept highlights the potential variations of narrative units (G9) within different contexts."@en ;
                           rdfs:label "G14 Narrative-Stoff"@en ;
                           skos:example
 """Apollo and Zephyros love Hyacinthus. While Apollo and Hyacinthus are playing a game with a discus, Zephyros uses the wind to change its direction, causing the discus to hit Hyacinthus and resulting in his death.
@@ -1195,48 +1201,50 @@ Afterward, Hyacinthus transforms into a flower."""@en .
 golem:G15_Fandom rdf:type owl:Class ;
                  rdfs:subClassOf golem:G21_Conceptual_Object ,
                                  [ rdf:type owl:Restriction ;
-                                   owl:onProperty ecrm:P130i_features_are_also_found_on ;
-                                   owl:someValuesFrom golem:G19_Work
+                                    owl:onProperty ecrm:P130i_features_are_also_found_on ;
+                                      owl:someValuesFrom golem:G19_Work
                                  ] ;
-                 rdfs:comment
-                            "A fandom is a group of fans who share a common interest in a particular work or topic, such as a book or movie, and engage in fan activities like discussions or creating fan works."@en ;
+                 skos:definition
+                              "A fandom is a group of fans who share a common interest in a particular work or topic, such as a book or movie, and engage in fan activities like discussions or creating fan works."@en ;
                  rdfs:label "G15 Fandom"@en ;
                  skos:example 
-                            "The entity identified by the label “Harry Potter - J. K. Rowling” on AO3."@en .
+                           "The entity identified by the label “Harry Potter - J. K. Rowling” on AO3."@en .
 
 ###  golem:G16_Object
 golem:G16_Object rdf:type owl:Class ;
                  rdfs:subClassOf golem:G21_Conceptual_Object ,
                                 [ rdf:type owl:Restriction ;
-                                owl:onProperty dlp_edns:used-by ;
-                                  owl:allValuesFrom [
-                                    owl:unionOf (
-                                    golem:G1_Character
-                                    golem:G16_Object)
-                                    ]
+                                  owl:onProperty dlp_edns:used-by ;
+                                    owl:allValuesFrom [
+                                      owl:unionOf (
+                                        golem:G1_Character
+                                        golem:G16_Object)
+                                        ]
                                   ] ,
                                 [ rdf:type owl:Restriction ;
-                                owl:onProperty golem:GP0_has_feature ;
-                                  owl:allValuesFrom golem:G26_Object_Feature
+                                    owl:onProperty golem:GP0_has_feature ;
+                                      owl:allValuesFrom golem:G26_Object_Feature
                                 ] ,
                                 [ rdf:type owl:Restriction ;
-                                owl:onProperty golem:GP5_appears_in ;
-                                  owl:someValuesFrom golem:G19_Work
+                                    owl:onProperty golem:GP5_appears_in ;
+                                      owl:someValuesFrom golem:G19_Work
                                 ] ;	
-                 rdfs:comment
-"""An object is a persistent entity with narrative significance in a work. Objects may participate in narrative events (G5), be used by characters or other objects, and fulfil narrative roles (G11).
-No strict ontological distinction is imposed between objects and characters, allowing an entity to belong to both classes."""@en ;
+                 skos:definition
+                              "An object is a persistent entity with narrative significance in a work. Objects may participate in narrative events (G5), be used by characters or other objects, and fulfil narrative roles (G11)."@en ;
+                 skos:scopeNote             
+                             "No strict ontological distinction is imposed between objects and characters, allowing an entity to belong to both classes."@en ;
                  rdfs:label "G16 Object"@en ;
                  skos:example
-                      "The Elder Wand carried by Harry Potter."@en .
+                           "The Elder Wand carried by Harry Potter."@en .
 
 ###  golem:G17_Character_Feature
 golem:G17_Character_Feature rdf:type owl:Class ;
                             rdfs:subClassOf golem:G2_Feature ;
                             owl:disjointWith golem:G18_Textual_Feature ;
-                            rdfs:comment
-"""Character traits or features are stable aspects defining a character's identity, including biographical (e.g., birth, death), physical (e.g., hair color, scars), and psychological features (e.g., personality).
-These three subcategories are specified using ecrm:E55_Type."""@en ;
+                            skos:definition
+                                         "Character traits or features are stable aspects defining a character's identity, including biographical (e.g., birth, death), physical (e.g., hair color, scars), and psychological features (e.g., personality)."@en ;
+                            skos:scopeNote             
+                                        "The three subcategories are specified using ecrm:E55_Type."@en ;
                             rdfs:label "G17 Character Feature"@en ;
                             skos:example
                                       "Harry Potter’s bravery as inferred from the sentence “Harry screwed up his courage” (chapter 17 of 'Harry Potter and the Philosopher’s Stone')."@en .
@@ -1244,11 +1252,12 @@ These three subcategories are specified using ecrm:E55_Type."""@en ;
 ### golem:G18_Textual_Feature
 golem:G18_Textual_Feature rdf:type owl:Class ;
                           rdfs:subClassOf golem:G2_Feature ;
-                          rdfs:comment
-"""Textual features are the elements or characteristics found in a narrative or fictions.
+                          skos:definition
+"""Textual features are the elements or characteristics found in narratives or works of fiction.
 These features include narrative style, like the tone and writing techniques employed by the author, as well as the point of view (POV) that determines the perspective from which the story is told, such as first-person or third-person.
-Textual features also contain the voice reflecting authors' attitude, the diction referring to the authors' choice of words, etc.
-Taxonomies of textual features can be further specified using ecrm:E55_Type."""@en ;
+Textual features also contain the voice reflecting authors' attitude, the diction referring to the authors' choice of words, etc."""@en ;
+                          skos:scopeNote
+                                      "Taxonomies of textual features can be further specified using ecrm:E55_Type."@en ;
                           rdfs:label "G18 Textual Feature"@en ;
                           skos:example 
                                     "Stream of consciousness, first-person perspective"@en .
@@ -1257,59 +1266,84 @@ Taxonomies of textual features can be further specified using ecrm:E55_Type."""@
 golem:G26_Object_Feature rdf:type owl:Class ;
                          rdfs:subClassOf golem:G2_Feature ;
                          owl:disjointWith golem:G18_Textual_Feature ;
-                         rdfs:comment
-                                    "An object feature is an attribute or quality that characterises a narrative object (G16), describing its physical, material, functional, or other object-specific properties."@en ;
+                         skos:definition
+                                      "An object feature is an attribute or quality that characterises a narrative object (G16), describing its physical, material, functional, or other object-specific properties."@en ;
+                         skos:scopeNote
+                                     "Taxonomies of object features can be further specified using ecrm:E55_Type."@en ;              
                          rdfs:label "G26 Object Feature"@en ;
                          skos:example
-                                    "The invisibility cloak owned by Harry Potter (G16) has the feature of rendering its wearer invisible (G26)."@en .
+                                   "The invisibility cloak owned by Harry Potter (G16) has the feature of rendering its wearer invisible (G26)."@en .
 
 ### golem:G19_Work
 golem:G19_Work rdf:type owl:Class ;
                rdfs:subClassOf lrm:F1_Work ,
-                               dlp_edns:description ;
-               rdfs:comment
+                               dlp_edns:description ,
+                               [ rdf:type owl:Restriction ;
+                                  owl:onProperty lrm:R3_is_realised_in ;
+                                    owl:someValuesFrom golem:G20_Expression 
+                               ] ,
+                               [ rdf:type owl:Restriction ;
+                                  owl:onProperty lrm:R3_is_realised_in ;
+                                    owl:allValuesFrom golem:G20_Expression
+                               ] ;
+               skos:definition
 """In GOLEM, a Work is a specific variant of a narrative Stoff.
 It includes specific characters, events, themes, and settings that are organized in a particular way (e.g. syuzhet)."""@en ;                
                rdfs:label "G19 Work"@en ;
                skos:example 
-                        "'Harry Potter and the Philosopher's Stone' (movie, 2001)."@en .
+                         "The narrative work of 'Harry Potter and the Philosopher's Stone', comprising its characters, events, themes, and narrative structure."@en .
 
 ### golem:G20_Expression
 golem:G20_Expression rdf:type owl:Class ;
                      rdfs:subClassOf lrm:F2_Expression ,
                                      [ rdf:type owl:Restriction ;
-                                       owl:onProperty golem:GP0_has_feature ;
-                                       owl:allValuesFrom golem:G18_Textual_Feature
+                                        owl:onProperty golem:GP0_has_feature ;
+                                          owl:allValuesFrom golem:G18_Textual_Feature
+                                     ] ,
+                                     [ rdf:type owl:Restriction ;
+                                        owl:onProperty lrm:R3i_realises ;
+                                          owl:someValuesFrom golem:G19_Work 
+                                     ] ,
+                                     [ rdf:type owl:Restriction ;
+                                        owl:onProperty lrm:R3i_realises ;
+                                          owl:allValuesFrom golem:G19_Work
+                                     ] ,
+                                     [ rdf:type owl:Restriction ;
+                                        owl:onProperty lrm:R3i_realises ;
+                                          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                            owl:onClass golem:G19_Work
                                      ] ;
-                     rdfs:comment
-                              "In GOLEM, an expression is the realization of a work, reflecting how a story is conveyed through specific forms such as texts, audio, movies, or other visual media."@en ;                
+                     owl:disjointWith golem:G1_Character ,
+                                      golem:G16_Object ;                
+                     skos:definition
+                                  "In GOLEM, an expression is the realization of a work, reflecting how a story is conveyed through specific forms such as texts, audio, movies, or other visual media."@en ;                
                      rdfs:label "G20 Expression"@en ;
                      skos:example 
-                              "The text of the English version of 'Harry Potter and the Philosopher's Stone'."@en .
+                               "The text of the English version of 'Harry Potter and the Philosopher's Stone'."@en .
 
 ### golem:G22_Sequence_Position
 golem:G22_Sequence_Position rdf:type owl:Class ;
                             rdfs:subClassOf dlp_edns:course ,
                                             [ rdf:type owl:Restriction ;
-                                            owl:onProperty golem:GP2_has_member ;
-                                            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-                                            owl:onClass golem:G9_Narrative_Unit
+                                                owl:onProperty golem:GP2_has_member ;
+                                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                    owl:onClass golem:G9_Narrative_Unit
                                             ] ,
                                             [ rdf:type owl:Restriction ;
-                                            owl:onProperty dlp_edns:component-of ;
-                                            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-                                            owl:onClass golem:G7_Narrative_Sequence
+                                                owl:onProperty dlp_edns:component-of ;
+                                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                    owl:onClass golem:G7_Narrative_Sequence
                                             ],
                                             [ rdf:type owl:Restriction ;
-                                            owl:onProperty dlp_edns:direct-successor ;
-                                            owl:maxCardinality "1"^^xsd:nonNegativeInteger
+                                                owl:onProperty dlp_edns:direct-successor ;
+                                                  owl:maxCardinality "1"^^xsd:nonNegativeInteger
                                             ] ,
                                             [ rdf:type owl:Restriction ;
-                                            owl:onProperty dlp_edns:direct-predecessor ;
-                                            owl:maxCardinality "1"^^xsd:nonNegativeInteger
+                                                owl:onProperty dlp_edns:direct-predecessor ;
+                                                  owl:maxCardinality "1"^^xsd:nonNegativeInteger
                                             ]  ;
-                            rdfs:comment 
-                                      "A position within exactly one narrative sequence (G7), identifying exactly one narrative unit (G9) and ordered relative to the other positions of the same sequence."@en ;
+                            skos:definition
+                                         "A position within exactly one narrative sequence (G7), identifying exactly one narrative unit (G9) and ordered relative to the other positions of the same sequence."@en ;
                             rdfs:label "G22 Sequence Position"@en ;
                             skos:example
 """The narrative unit H4 (“Apollo loves Hyacinthus”) is placed at position fab_4 in the fabula and at position syu_1 in the syuzhet of the same narrative.
@@ -1323,7 +1357,7 @@ golem:G21_Conceptual_Object rdf:type owl:Class ;
                             rdfs:subClassOf ecrm:E28_Conceptual_Object ,
                                             dlp_edns:social-object ;
                             rdfs:label "G21 Conceptual Object"@en ;
-                            rdfs:comment
+                            skos:definition
 """In GOLEM, a conceptual object is a non-material entity that constitutes an object of thought or conceptualisation within the narrative domain.
 It encompasses entities such as characters-stoff (G0), narratives-stoff (G14), fandoms (G15), objects (G16), characters (G1), and narrative locations (G13).
 These entities can be identified, described, interpreted, and discussed independently of any particular physical or digital carrier, and may be documented or communicated through multiple carriers."""@en .
@@ -1333,46 +1367,49 @@ golem:G1_Character rdf:type owl:Class ;
                    rdfs:subClassOf golem:G21_Conceptual_Object ,
                                     dlp_edns:agentive-social-object ,
                                     [ rdf:type owl:Restriction ;
-                                    owl:onProperty golem:GP0_has_feature ;
-                                    owl:allValuesFrom golem:G17_Character_Feature
+                                        owl:onProperty golem:GP0_has_feature ;
+                                          owl:allValuesFrom golem:G17_Character_Feature
                                     ] ,
                                     [ rdf:type owl:Restriction ;
-                                    owl:onProperty ecrm:P130_shows_features_of ;
-                                    owl:someValuesFrom golem:G0_Character-Stoff
+                                        owl:onProperty ecrm:P130_shows_features_of ;
+                                          owl:someValuesFrom golem:G0_Character-Stoff
                                     ] ,
                                     [ rdf:type owl:Restriction ;
-                                    owl:onProperty golem:GP5_appears_in ;
-                                    owl:someValuesFrom golem:G19_Work
+                                        owl:onProperty golem:GP5_appears_in ;
+                                          owl:someValuesFrom golem:G19_Work
                                     ] ;				
                    owl:disjointUnionOf (
                         golem:G23_Character_Individual
                         golem:G24_Character_Group
                   ) ;
-                   rdfs:comment 
+                   skos:definition
 """“Character is a text- or media-based figure in a storyworld, usually human or human-like,” understood through readers’ knowledge of real people (Jannidis, 2019).
-A character can be conceived either as a single individual (G23) or as a collective character representing a group of narrative entities (G24), without requiring its members to be explicitly specified.
-Readers attribute to characters mental states (G3) such as intentions and beliefs, and consider them capable of engaging in actions. 
+Readers attribute to characters mental states (G3) such as intentions and beliefs, and consider them capable of engaging in actions."""@en ;
+                   skos:scopeNote
+"""A character can be conceived either as a single individual (G23) or as a collective character representing a group of narrative entities (G24), without requiring its members to be explicitly specified.
 Characters can have specific functional roles within narratives (G11), such as protagonist or antagonist, or within the group they belong to (G25), such as leader, strategist, or spokesperson, influencing how readers perceive and interpret the story."""@en ;
                    rdfs:label "G1 Character"@en ;
-                   skos:example "Harry Potter in the novel 'Harry Potter and the Philosopher's Stone'."@en ,
-                                "The Fellowship of the Ring as a collective character in J.R.R. Tolkien's 'The Lord of the Rings'."@en .
+                   skos:example 
+                             "Harry Potter in the novel 'Harry Potter and the Philosopher's Stone'."@en ,
+                             "The Fellowship of the Ring as a collective character in J.R.R. Tolkien's 'The Lord of the Rings'."@en .
 
-### golem:G23:Character_Individual
+### golem:G23_Character_Individual
 golem:G23_Character_Individual rdf:type owl:Class  ;
                                rdfs:subClassOf golem:G1_Character ;
-                               rdfs:comment 
-                                          "An individual character representing a single person or person-like entity."@en ;
+                               skos:definition 
+                                            "An individual character representing a single person or person-like entity."@en ;
                                rdfs:label "G23 Character Individual"@en ;
                                skos:example
-                                          "Hermione Granger in 'Harry Potter and the Philosopher's Stone'."@en ,
-                                          "Dobby in 'Harry Potter and the Chamber of Secrets'."@en .
+                                         "Hermione Granger in 'Harry Potter and the Philosopher's Stone'."@en ,
+                                         "Dobby in 'Harry Potter and the Chamber of Secrets'."@en .
 
-### golem:G24:Character_Group
+### golem:G24_Character_Group
 golem:G24_Character_Group rdf:type owl:Class ;
                           rdfs:subClassOf golem:G1_Character ;
-                          rdfs:comment 
-"""A collective character representing a plurality of narrative entities, which may include individual characters (G23), objects (G16), or other character groups.
-The group is conceived either as a mereological aggregation of its members or as a structured and functionally organised whole, whose members can fulfil specific roles within it (G25).
+                          skos:definition
+                                       "A collective character representing a plurality of narrative entities, which may include individual characters (G23), objects (G16), or other character groups."@en ;
+                          skos:scopeNote             
+"""The group is conceived either as a mereological aggregation of its members or as a structured and functionally organised whole, whose members can fulfil specific roles within it (G25).
 Membership may be nested through other character groups."""@en ;
                           rdfs:label "G24 Character Group"@en ;
                           skos:example 
@@ -1403,9 +1440,10 @@ golem:G25_Group_Member_Role rdf:type owl:Class ;
                                                   )
                                               ]
                                           ] ;
-                            rdfs:comment
-"""A role representing a functional position within the organisation of a character group (G24). 
-It is fulfilled by at least one character (G1) or object (G16)."""@en ;
+                            skos:definition
+                                         "A role representing a functional position within the organisation of a character group (G24)."@en ;
+                            skos:scopeNote             
+                                        "It is fulfilled by at least one character (G1) or object (G16)."@en ;
                             rdfs:label "G25 Group Member Role"@en ;
                             skos:example
                                       "The leadership role within the Fellowship of the Ring, fulfilled by Aragorn, a member of the Fellowship."@en .  
@@ -1413,9 +1451,10 @@ It is fulfilled by at least one character (G1) or object (G16)."""@en ;
 ###  golem:G2_Feature
 golem:G2_Feature rdf:type owl:Class ;
                  rdfs:subClassOf dul_region:Region ;
-                 rdfs:comment
-"""A feature in the context of narrative refers to a distinct element or characteristic that contributes to the structure and meaning of a story.
-Features include character traits, object attributes, and textual elements. Taxonomies of features can be further specified using ecrm:E55_Type."""@en ;
+                 skos:definition
+                              "A feature, in the context of narrative, refers to a distinct element or characteristic that contributes to the structure and meaning of a story."@en ;
+                 skos:scopeNote             
+                             "Features include character traits, object attributes, and textual elements."@en ;
                  rdfs:label "G2 Feature"@en ;
                  skos:example 
                            "Style, theme, literary formal devices"@en .
@@ -1424,36 +1463,49 @@ Features include character traits, object attributes, and textual elements. Taxo
 golem:G3_Psychological_State rdf:type owl:Class ;
                              rdfs:subClassOf dol:state ,
                                              [ rdf:type owl:Restriction ;
-                                               owl:onProperty dlp_funct:state-of ;
-                                               owl:someValuesFrom golem:G1_Character
+                                                owl:onProperty dlp_funct:state-of ;
+                                                  owl:someValuesFrom [ owl:unionOf (
+                                                      golem:G1_Character
+                                                      golem:G16_Object
+                                                  ) ]
                                              ] ,
                                              [ rdf:type owl:Restriction ;
-                                               owl:onProperty dlp_temp:follows ;
-                                               owl:allValuesFrom [ owl:unionOf ( golem:G3_Psychological_State
-                                                                                  golem:G5_Narrative_Event ) ] 
+                                                owl:onProperty dlp_temp:follows ;
+                                                  owl:allValuesFrom [ owl:unionOf (
+                                                      golem:G3_Psychological_State
+                                                      golem:G5_Narrative_Event
+                                                  ) ]
                                              ] ,
                                              [ rdf:type owl:Restriction ;
-                                               owl:onProperty dlp_temp:precedes ;
-                                               owl:allValuesFrom [ owl:unionOf ( golem:G3_Psychological_State
-                                                                                  golem:G5_Narrative_Event ) ]  
-                                             ] ,                                    
-                                             [ rdf:type owl:Restriction ;
-                                               owl:onProperty dlp_temp:temporally-includes ;
-                                               owl:allValuesFrom [ owl:unionOf ( golem:G3_Psychological_State
-                                                                                  golem:G5_Narrative_Event ) ]
+                                                owl:onProperty dlp_temp:precedes ;
+                                                  owl:allValuesFrom [ owl:unionOf (
+                                                      golem:G3_Psychological_State
+                                                      golem:G5_Narrative_Event
+                                                  ) ]
                                              ] ,
                                              [ rdf:type owl:Restriction ;
-                                               owl:onProperty dlp_temp:temporally-included-in ;
-                                               owl:allValuesFrom [ owl:unionOf ( golem:G3_Psychological_State
-                                                                                  golem:G5_Narrative_Event ) ]
+                                                owl:onProperty dlp_temp:temporally-includes ;
+                                                  owl:allValuesFrom [ owl:unionOf (
+                                                      golem:G3_Psychological_State
+                                                      golem:G5_Narrative_Event
+                                                  ) ]
                                              ] ,
                                              [ rdf:type owl:Restriction ;
-                                               owl:onProperty dlp_temp:temporally-overlaps ;
-                                               owl:allValuesFrom [ owl:unionOf ( golem:G3_Psychological_State
-                                                                                  golem:G5_Narrative_Event ) ]
+                                                owl:onProperty dlp_temp:temporally-included-in ;
+                                                  owl:allValuesFrom [ owl:unionOf (
+                                                      golem:G3_Psychological_State
+                                                      golem:G5_Narrative_Event
+                                                  ) ]
+                                             ] ,
+                                             [ rdf:type owl:Restriction ;
+                                                owl:onProperty dlp_temp:temporally-overlaps ;
+                                                  owl:allValuesFrom [ owl:unionOf (
+                                                      golem:G3_Psychological_State
+                                                      golem:G5_Narrative_Event
+                                                  ) ]
                                              ] ;
-                             rdfs:comment
-                                       "A psychological state is a temporal mental condition that may change over time but possesses relatively constant qualities, such as emotions, motivations, beliefs, and goals."@en ;
+                             skos:definition
+                                          "A psychological state is a mental state that may change over time but possesses relatively stable qualities, such as emotions, motivations, beliefs, and goals."@en ;
                              rdfs:label "G3 Psychological State"@en ;
                              skos:example
 """Ron's jealousy (Yule Ball). In the Yule Ball scene, Ron's jealousy stems from his unacknowledged feeling for Hermione and his insecurity.
@@ -1464,27 +1516,26 @@ His anger reveals his jealousy (chapter 23 of Harry Potter and The Goblet of Fir
 golem:G4_Social_Relationship rdf:type owl:Class ;
                              rdfs:subClassOf dlp_edns:social-relationship ,
                                              [ rdf:type owl:Restriction ;
-                                               owl:onProperty dlp_edns:d-uses ;
-                                               owl:someValuesFrom golem:G6_Relationship_Role
+                                                owl:onProperty dlp_edns:d-uses ;
+                                                  owl:someValuesFrom golem:G6_Relationship_Role
                                              ] ,
                                              [ rdf:type owl:Restriction ;
-                                               owl:onProperty dlp_edns:d-uses ;
-                                               owl:allValuesFrom golem:G6_Relationship_Role   
+                                                owl:onProperty dlp_edns:d-uses ;
+                                                  owl:allValuesFrom golem:G6_Relationship_Role   
                                               ] ,
                                              [ rdf:type owl:Restriction ;
-                                               owl:onProperty dlp_edns:involves ;
-                                               owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ;
-                                                      owl:onClass [  rdf:type owl:Class ;
-                                                                      owl:unionOf (
-                                                                          golem:G1_Character
-                                                                          golem:G16_Object
-                                                                      )
-                                                                  ]
+                                                owl:onProperty dlp_edns:involves ;
+                                                  owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ;
+                                                          owl:onClass [  rdf:type owl:Class ;
+                                                                          owl:unionOf (
+                                                                              golem:G1_Character
+                                                                              golem:G16_Object
+                                                                          )
+                                                                      ]
                                             ] ;
                              owl:disjointWith golem:G13_Narrative_Location ;                
-                             rdfs:comment
-"""“A social description defining roles for the interaction of cognitive agents (DOLCE-Lite-Plus, 2005)” or dlp:agentive-social-objects.
-In GOLEM, a social relationship is a relationship between two or more narrative entities, such as characters (G1) or objects (G16), that establishes a connection between them within a narrative context."""@en ;
+                             skos:definition
+                                          "In GOLEM, a social relationship is a relationship between two or more narrative entities, such as characters (G1) or objects (G16), that establishes a connection between them within a narrative context."@en ;
                              rdfs:label "G4 Social Relationship"@en ;
                              skos:example
 """Romantic love between Ron and Hermione, which can be inferred from the following paragraph:
@@ -1497,54 +1548,55 @@ Ron threw away the fangs and broomstick he was holding and responded with such e
 golem:G5_Narrative_Event rdf:type owl:Class ;
                          rdfs:subClassOf dol:perdurant ,
                                       [ rdf:type owl:Restriction ;
-                                        owl:onProperty dlp_temp:follows ;
-                                        owl:allValuesFrom [
-                                            owl:unionOf (
-                                                golem:G3_Psychological_State
-                                                golem:G5_Narrative_Event
-                                            )
-                                        ]
+                                          owl:onProperty dlp_temp:follows ;
+                                            owl:allValuesFrom [
+                                                owl:unionOf (
+                                                    golem:G3_Psychological_State
+                                                    golem:G5_Narrative_Event
+                                                )
+                                            ]
                                       ] ,
                                       [ rdf:type owl:Restriction ;
-                                        owl:onProperty dlp_temp:precedes ;
-                                        owl:allValuesFrom [
-                                            owl:unionOf (
-                                                golem:G3_Psychological_State
-                                                golem:G5_Narrative_Event
-                                            )
-                                        ]
+                                          owl:onProperty dlp_temp:precedes ;
+                                            owl:allValuesFrom [
+                                                owl:unionOf (
+                                                    golem:G3_Psychological_State
+                                                    golem:G5_Narrative_Event
+                                                )
+                                            ]
                                       ] ,
                                       [ rdf:type owl:Restriction ;
-                                        owl:onProperty dlp_temp:temporally-included-in ;
-                                        owl:allValuesFrom [
-                                            owl:unionOf (
-                                                golem:G3_Psychological_State
-                                                golem:G5_Narrative_Event
-                                            )
-                                        ]
+                                          owl:onProperty dlp_temp:temporally-included-in ;
+                                            owl:allValuesFrom [
+                                                owl:unionOf (
+                                                    golem:G3_Psychological_State
+                                                    golem:G5_Narrative_Event
+                                                )
+                                            ]
                                       ] ,
                                       [ rdf:type owl:Restriction ;
-                                        owl:onProperty dlp_temp:temporally-includes ;
-                                        owl:allValuesFrom [
-                                            owl:unionOf (
-                                                golem:G3_Psychological_State
-                                                golem:G5_Narrative_Event
-                                            )
-                                        ]
+                                          owl:onProperty dlp_temp:temporally-includes ;
+                                            owl:allValuesFrom [
+                                                owl:unionOf (
+                                                    golem:G3_Psychological_State
+                                                    golem:G5_Narrative_Event
+                                                )
+                                            ]
                                       ] ,
                                       [ rdf:type owl:Restriction ;
-                                        owl:onProperty dlp_temp:temporally-overlaps ;
-                                        owl:allValuesFrom [
-                                            owl:unionOf (
-                                                golem:G3_Psychological_State
-                                                golem:G5_Narrative_Event
-                                            )
-                                        ]
+                                          owl:onProperty dlp_temp:temporally-overlaps ;
+                                            owl:allValuesFrom [
+                                                owl:unionOf (
+                                                    golem:G3_Psychological_State
+                                                    golem:G5_Narrative_Event
+                                                )
+                                            ]
                                       ] ;
                          owl:disjointWith golem:G3_Psychological_State ;                
-                         rdfs:comment
-"""A narrative event is a unit inferred from a span of text and it can express a change of state, a process, or a state of things that supports the story, as defined by its temporality and sequentiality.
-Events can be either external, like actions taken by characters, or psychological, involving changes in thoughts or feelings, which are distinct from a psychological state (cf. Gius and Vauth, 2022).
+                         skos:definition
+                                      "A narrative event is a unit inferred from a span of text and it can express a change of state, a process, or a state of things that supports the story, as defined by its temporality and sequentiality."@en ;
+                         skos:scopeNote             
+"""Events can be either external, like actions taken by characters, or psychological, involving changes in thoughts or feelings, which are distinct from a psychological state (cf. Gius and Vauth, 2022).
 Types of events can be specified using ecrm:E55_Type."""@en ;
                          rdfs:label "G5 Narrative Event"@en ;
                          skos:example
@@ -1557,66 +1609,68 @@ golem:G6_Relationship_Role rdf:type owl:Class ;
                            rdfs:subClassOf dlp_edns:role ,
                            [ rdf:type owl:Restriction ;
                               owl:onProperty dlp_edns:d-used-by ;
-                           owl:someValuesFrom golem:G4_Social_Relationship
+                                owl:someValuesFrom golem:G4_Social_Relationship
                            ] ,
                            [ rdf:type owl:Restriction ;
-                             owl:onProperty dlp_edns:played-by ;
-                              owl:someValuesFrom [
-                              owl:unionOf (
-                                    golem:G1_Character
-                                    golem:G16_Object
-                                )
-                              ]
+                               owl:onProperty dlp_edns:played-by ;
+                                owl:someValuesFrom [
+                                  owl:unionOf (
+                                        golem:G1_Character
+                                        golem:G16_Object
+                                    )
+                                  ]
                            ] ;
-                           rdfs:comment
-"""A relationship role represents the part played by a character (G1) or an object (G16) within a social relationship (G4).
-It describes the entity's relational position or function with respect to other participants, serving as a relational counterpart to its enduring qualities, which are represented by features (G2).
+                           skos:definition
+                                        "A relationship role represents the part played by a character (G1) or an object (G16) within a social relationship (G4)."@en ;
+                           skos:scopeNote             
+"""It describes the entity's relational position or function with respect to other participants, serving as a relational counterpart to its enduring qualities, which are represented by features (G2).
 Unlike roles associated with narrative events, relationship roles characterise an entity's position within a social relationship rather than its participation in a particular event (perdurant)."""@en ;
                            rdfs:label "G6 Relationship Role"@en ;
                            skos:example
-                                    "Beloved (both Ron and Hermione in the 'Ron and Hermione' romantic relationship)."@en ,
-                                    "Rival (Draco Malfoy in his antagonistic relationship with Harry Potter)."@en ,
-                                    "Adviser (the Sorting Hat in its advisory relationship with Harry Potter)."@en .
+                                     "Beloved (both Ron and Hermione in the 'Ron and Hermione' romantic relationship)."@en ,
+                                     "Rival (Draco Malfoy in his antagonistic relationship with Harry Potter)."@en ,
+                                     "Adviser (the Sorting Hat in its advisory relationship with Harry Potter)."@en .
 
 ###  golem:G7_Narrative_Sequence
 golem:G7_Narrative_Sequence rdf:type owl:Class ;
                             rdfs:subClassOf dlp_edns:course ,
                                             [ rdf:type owl:Restriction ;
-                                              owl:onProperty ecrm:P130_shows_features_of ;
-                                              owl:allValuesFrom golem:G14_Narrative-Stoff 
+                                                owl:onProperty ecrm:P130_shows_features_of ;
+                                                  owl:allValuesFrom golem:G14_Narrative-Stoff 
                                             ] ,
                                             [ rdf:type owl:Restriction ;
-                                              owl:onProperty dlp_edns:d-used-by ;
-                                              owl:someValuesFrom [
-                                                owl:unionOf (
-                                                    golem:G19_Work
-                                                    golem:G20_Expression
-                                                )
-                                              ]
+                                                owl:onProperty dlp_edns:d-used-by ;
+                                                  owl:someValuesFrom [
+                                                    owl:unionOf (
+                                                        golem:G19_Work
+                                                        golem:G20_Expression
+                                                    )
+                                                  ]
                                             ] ,
                                             [ rdf:type owl:Restriction ;
                                               owl:onProperty dlp_edns:modal-target-of ;
-                                              owl:allValuesFrom [
-                                                owl:unionOf (
-                                                    golem:G10_Narrative_Function
-                                                    golem:G11_Narrative_Role
-                                                )
-                                              ]
+                                                owl:allValuesFrom [
+                                                    owl:unionOf (
+                                                        golem:G10_Narrative_Function
+                                                        golem:G11_Narrative_Role
+                                                    )
+                                                  ]
                                             ] ,
                                             [ rdf:type owl:Restriction ;
-                                              owl:onProperty dlp_edns:sequences ;
-                                              owl:someValuesFrom golem:G5_Narrative_Event 
+                                                owl:onProperty dlp_edns:sequences ;
+                                                  owl:someValuesFrom golem:G5_Narrative_Event 
                                             ] ,
                                             [ rdf:type owl:Restriction ;
-                                              owl:onProperty dlp_edns:component ;
-                                              owl:someValuesFrom golem:G22_Sequence_Position
+                                                owl:onProperty dlp_edns:component ;
+                                                  owl:someValuesFrom golem:G22_Sequence_Position
                                             ] ;
                             owl:disjointWith golem:G13_Narrative_Location ;                
-                            rdfs:comment
-"""Narrative sequences can take various forms, including sequences of functions, such as Proppian functions (Propp, 1968), sequences of motifs, or hyleme sequences like fabula and syuzhet.
-A narrative sequence is a dlp:course composed (dlp:component) of sequence positions. Each position identifies exactly one narrative unit (golem:G9) through golem:GP2_has_member and is ordered with respect to the other positions of the same sequence. 
+                            skos:definition
+"""A narrative sequence is a dlp:course composed (dlp:component) of sequence positions. Each position identifies exactly one narrative unit (G9) through golem:GP2_has_member and is ordered with respect to the other positions of the same sequence.
 Order is stated on positions, and not directly between narrative units, because the same unit can occur in several sequences and take a different place in each.
-A narrative sequence also orders (dlp:sequences) a set of temporal entities called events (dlp:perdurant).
+A narrative sequence also orders (dlp:sequences) a set of temporal entities called events (dlp:perdurant)."""@en ;
+                            skos:scopeNote
+"""Narrative sequences can take various forms, including sequences of functions, such as Proppian functions (Propp, 1968), sequences of motifs, or hyleme sequences like fabula and syuzhet.
 Specifically, a type of narrative sequence is fabula, which refers to the sequence of events of a narrative in chronological and causal order (Abbott, 2019).
 It represents the underlying structure of the story or what happens in it.
 Since the concept of fabula is mainly defined in relation to that of syuzhet, its conceptual function is to express a specific ordering of some narrative units.
@@ -1637,10 +1691,10 @@ We were in a sunny field playing, as we both loved sports.
 He grabbed a diskus...He ran laughing to catch it.
 He should have gotten it, but in those last moments it felt like years....(5)
 A slight change in the wind destroyed everything.
-Instead of catching the diskus,it hit his head... I tried everything.
+Instead of catching the diskus, it hit his head... I tried everything.
 Everything. Magic, all forms of healing.
 (6) But I could not bring him back.
-Me, the god of healing, failed…(7) and in its place a flower, more beautiful than royal phonecian, was born…(8)
+Me, the god of healing, failed…(7) and in its place a flower, more beautiful than royal phoenician, was born…(8)
 I dared Zephyros, the West Wind, who also loved Hyacinthus.
 I dared him to take him away from me.
 My greed caused his death” (fanfiction story [Smile as Bright as the Sun as You Fade into Darkness](https://archiveofourown.org/works/38717322/chapters/96804426) from AO3).
@@ -1658,7 +1712,7 @@ H8: Apollo fails to save Hyacinthus (single-event)
 H9: [Hyacinthus] is dead (durative-resultative)
 [H10: Hyacinthus is a flower (durative-resultative)]
 
-Syuthet (sequence of hylemes; a hyleme is a type of G9_Narrative_Unit):
+Syuzhet (sequence of hylemes; a hyleme is a type of G9_Narrative_Unit):
 
 H4: [Apollo and Hyacinthus] play the game of discus (single-event)
 H6: Zephyros causes the wind to change (single-event)
@@ -1675,33 +1729,35 @@ H5: Zephyros is the West Wind. (durative-constant)"""@en .
 golem:G9_Narrative_Unit rdf:type owl:Class ; 
                         rdfs:subClassOf ecrm:E89_Propositional_Object ,
                                         dlp_edns:description , 
+                                          [ rdf:type owl:Restriction ; 
+                                            owl:onProperty ecrm:P67_refers_to ; 
+                                              owl:someValuesFrom golem:G5_Narrative_Event 
+                                          ] , 
                                         [ rdf:type owl:Restriction ; 
-                                          owl:onProperty ecrm:P67_refers_to ; 
-                                          owl:someValuesFrom golem:G5_Narrative_Event 
+                                            owl:onProperty dol:proper-part-of ; 
+                                              owl:someValuesFrom [
+                                                  owl:unionOf (
+                                                      golem:G19_Work
+                                                      golem:G20_Expression
+                                                  )
+                                              ]
                                         ] , 
                                         [ rdf:type owl:Restriction ; 
-                                          owl:onProperty dol:proper-part-of ; 
-                                          owl:someValuesFrom [
-                                                owl:unionOf (
-                                                    golem:G19_Work
-                                                    golem:G20_Expression
-                                                )
-                                            ]
-                                        ] , 
-                                        [ rdf:type owl:Restriction ; 
-                                          owl:onProperty dlp_edns:plays ; 
-                                          owl:someValuesFrom golem:G10_Narrative_Function 
+                                            owl:onProperty dlp_edns:plays ; 
+                                              owl:someValuesFrom golem:G10_Narrative_Function 
                                         ] ; 
                         owl:disjointWith golem:G5_Narrative_Event ;
-                        rdfs:comment
+                        skos:definition
 """A narrative unit is the minimal or fundamental component of narrative structure that articulates actions, states, or thematic elements within a story.
-The advantage of having narrative unit as a concept distinct from that of narrative event (G5) is that narrative units can be propositional objects formulated differently from how events are presented in the narrative.
-For example, hylemes (Zgoll et al., 2023; Pannach, 2023) are narrative units (statements) composed of a subject, predicate, and optional object.
-They represent the fundamental building blocks of any narrative structure,describing actions, states, or information present within a narrative , such as 'Apollo loves Hyacinthus.'"""@en ; 
+They represent the fundamental building blocks of any narrative structure, describing actions, states, or information present within a narrative."""@en ;
+                        skos:scopeNote
+"""The advantage of having narrative unit as a concept distinct from that of narrative event (G5) is that narrative units can be propositional objects formulated differently from how events are presented in the narrative.
+For example, hylemes (Zgoll et al., 2023; Pannach, 2023) are narrative units (statements) composed of a subject, predicate, and optional object."""@en ; 
                         rdfs:label "G9 Narrative Unit"@en ;
                         skos:example
-                                   "A hyleme such as 'Apollo loves Hyacinthus'."@en .
+                                  "A hyleme such as 'Apollo loves Hyacinthus'."@en .
 
+### Mutual disjointness of narrative functions, narrative roles, narrative locations, and relationship roles
 [] a owl:AllDisjointClasses ;
    owl:members (
       golem:G6_Relationship_Role
