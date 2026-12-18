@@ -242,8 +242,49 @@ jobs:
           ls -lh "$html_file"
 
 
+
       # ------------------------------------------------------------
-      # 7. Clean PyLODE auxiliary output
+      # 7. Fix PyLODE 'skos:example' text wrapping
+      # ------------------------------------------------------------
+
+      - name: Fix PyLODE example text wrapping
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          release_dir="${{ steps.release.outputs.release_dir }}"
+          ttl_filename="${{ steps.release.outputs.ttl_filename }}"
+          ontology_name="${ttl_filename%.ttl}"
+          html_file="$release_dir/$ontology_name.html"
+
+          python - "$html_file" <<'PY'
+          from pathlib import Path
+          import sys
+
+          html_file = Path(sys.argv[1])
+          html = html_file.read_text(encoding="utf-8")
+
+          css = """
+          <style>
+          td pre {
+              white-space: pre-wrap;
+              overflow-wrap: break-word;
+          }
+          </style>
+          """
+
+          if "</head>" not in html:
+              raise SystemExit("ERROR: Could not find </head> in PyLODE HTML")
+
+          html = html.replace("</head>", css + "\n</head>", 1)
+          html_file.write_text(html, encoding="utf-8")
+          PY
+
+          echo "Applied PyLODE text-wrapping CSS."
+
+
+      # ------------------------------------------------------------
+      # 8. Clean PyLODE auxiliary output
       # ------------------------------------------------------------
 
       - name: Clean PyLODE auxiliary output
@@ -267,7 +308,7 @@ jobs:
 
 
       # ------------------------------------------------------------
-      # 8. Determine the newest release
+      # 9. Determine the newest release
       # ------------------------------------------------------------
 
       - name: Find latest release
@@ -293,7 +334,7 @@ jobs:
 
 
       # ------------------------------------------------------------
-      # 9. Update stable aliases
+      # 10. Update stable aliases
       # ------------------------------------------------------------
 
       - name: Update stable aliases
@@ -345,7 +386,7 @@ jobs:
 
 
       # ------------------------------------------------------------
-      # 10. Commit generated release artifacts
+      # 11. Commit generated release artifacts
       # ------------------------------------------------------------
 
       - name: Commit generated release artifacts
@@ -367,7 +408,7 @@ jobs:
 
 
       # ------------------------------------------------------------
-      # 11. Checkout gh-pages separately
+      # 12. Checkout gh-pages separately
       # ------------------------------------------------------------
 
       - name: Checkout gh-pages for deployment
@@ -379,7 +420,7 @@ jobs:
 
 
       # ------------------------------------------------------------
-      # 12. Synchronize published ontology files
+      # 13. Synchronize published ontology files
       #
       # Replace only current/ and releases/ on gh-pages.
       # Preserve index.html, CNAME, .nojekyll, stylesheets,
@@ -414,7 +455,7 @@ jobs:
 
 
       # ------------------------------------------------------------
-      # 13. Commit and push the deployment
+      # 14. Commit and push the deployment
       # ------------------------------------------------------------
 
       - name: Commit and push gh-pages updates
