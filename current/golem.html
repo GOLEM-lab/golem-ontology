@@ -301,19 +301,19 @@ td {
     "https://schema.org/dateIssued": [
       {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
-        "@value": "2024-10-10"
+        "@value": "2026-12-18"
       }
     ],
     "https://schema.org/dateModified": [
       {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
-        "@value": "2026-12-16"
+        "@value": "2026-12-18"
       }
     ],
     "https://schema.org/description": [
       {
         "@language": "en",
-        "@value": "GOLEM ONTOLOGY FOR NARRATIVE AND FICTION\n========================================\n\nGOLEM v2.0\n----------\n\nCreated by Pianzola, F., Pannach, F., Cheng, L., Yang, X., and\nScotti, L. (GOLEM lab: https://golemlab.eu/), October 10, 2024.\n\nCC BY 4.0\nhttps://creativecommons.org/licenses/by/4.0/legalcode\n\n\nOVERVIEW\n========\n\nGOLEM\n-----\n\nOntology of fiction and narrative, developed as an extension of\nthe Erlangen CRM and aligned with the DOLCE-Lite-Plus Ecosystem.\nIt adopts a DOLCE+DnS Ultralite design pattern for modelling\ntextual and character attributes. GOLEM also reuses selected\nconstructs from LRMoo while preserving their original namespace\nand introducing only the additional classes and relations\nrequired for its modelling purposes.\n\nNarrative phenomena can be viewed as interconnected systems in\nwhich various components influence one another. Understanding\nthe properties of narratives requires analyzing them in relation\nto each other and within their broader context, rather than in\nisolation (Pianzola, 2018). Formal ontologies provide a\nstructured and systematic approach to representing the\nessential elements of storytelling. By capturing relevant\nconcepts, constraints, and interrelationships among narrative\nelements, ontology ensures a consistent and explicit\nrepresentation of the narrative domain.\n\nIn literary studies, traditional quantitative and probabilistic\nmethods often struggle to account for the semantic richness and\nintensional qualities of texts (Ciotti, 2016). In contrast,\nontology modeling highlights the complexities of narrative\nstructure, making these elements explicit and computable.\n\nThe GOLEM project developed an ontology that models narratives\nand fiction independently of their specific domains. To achieve\nthis, the project seeks to identify a common ground that defines\nhow key elements of narrative structure—such as events,\ncharacters, social relationships, and settings—interrelate.\nBy employing a modularization approach, GOLEM will create a\ncomprehensive library of modules that encapsulate these\nnarrative components, including modules for characters,\nrelationships, events, settings, and narrative inference.\n\nFurthermore, the ontology contributes to comparative studies\nby providing a structured framework for analyzing narratives\nacross different cultural contexts. It enhances our understanding\nof cumulative cultural evolution in narratives, allowing for a\nmore nuanced exploration of how narratives evolve and grow\ncumulatively over time (Pianzola et al., 2020).\n\n\nGOLEM v2.0\n----------\n\nGOLEM v2.0 introduces a major architectural and semantic\nrefactoring of the ontology. The ontology now adopts Erlangen\nCRM as its CRM foundation and uses a lightweight reuse strategy\nfor selected LRMoo constructs, avoiding the import of the full\nLRMoo and CRM OWL dependency chain. The feature model has been\nrevised through the DUL Region pattern, with G2_Feature\nrepresented as a region and GP0_has_feature aligned with the\ncorresponding region relation.\n\nThe v2.0 revision further removes the use of\ndol:generically-dependent-on, avoiding an unnecessary semantic\ncommitment where the relevant dependencies can instead be\naddressed through provenance mechanisms.\n\nThese changes substantially reduce the ontology's import\nclosure while preserving the intended semantics of the GOLEM\nconceptualization and improving computational tractability\nand maintainability.\n\nThe detailed description of each module can be read in the\nGitHub wiki:\nhttps://github.com/GOLEM-lab/golem-ontology/wiki\n\n\nREFERENCES\n==========\n\nAbbott, H. P. (2019). Narrativity. In P. Hühn et al. (Eds.),\nThe living handbook of narratology. Hamburg University.\n\nBartalesi, V., Meghini, C., & Metilli, D. (2017). A\nconceptualisation of narratives and its expression in the CRM.\nInternational Journal of Metadata, Semantics and Ontologies,\n12(1), 35-46. https://doi.org/10.1504/IJMSO.2017.087692\n\nBekiari, C., Bruseker, G., Canning, E., Doerr, M., Michon, P.,\nOre, C.-E., Stead, S., & Velios, A. (2024, October).\nConceptual reference model (CIDOC CRM), version 7.3\n(Tech. rep.). CIDOC CRM-SIG.\n\nCarroll, N. (2015). Interpretation. In The Routledge companion\nto philosophy of literature (pp. 302–312). Routledge.\n\nChaturvedi, S., Srivastava, S., Daume III, H., & Dyer, C.\n(2015). Modeling dynamic relationships between characters\nin literary novels. arXiv preprint arXiv:1511.09376.\nhttp://arxiv.org/abs/1511.09376\n\nCiotti, F. (2016). Toward a formal ontology for narrative.\nMATLIT: Materialidades da Literatura, 4(1), 29-44.\n\nDoerr, M., Kritsotaki, A., Rousakis, Y., Hiebel, G., &\nTheodoridou, M. (2023, October). CRMsci: The scientific\nobservation model (Tech. rep.). CIDOC CRM-SIG.\n\nGius, E., and Vauth M., (2022), “Towards an Event Based Plot Model:\nA Computational Narratology Approach,”\nJournal of Computational Literary Studies 1(1), DOI: 10.48694/jcls.110.\n\nJannidis, F. (2019). Character. In P. Hühn et al. (Eds.),\nThe living handbook of narratology. Hamburg University.\n\nKukkonen, K. (2019). Plot. In P. Hühn et al. (Eds.),\nThe living handbook of narratology. Hamburg University.\n\nLea, K. M. (1962). Italian popular comedy: A study in the\ncommedia dell'arte, 1560–1620 with special reference to the\nEnglish stage (Vol. 1). Russell & Russell.\n\nMika, P., & Gangemi, A. (2016). Descriptions of social\nrelations. Benefits, 1, 14.\n\nPannach, F. (2023, July). “Orpheus came to his end by being\nstruck by a thunderbolt”: Annotating events in mythological\nsequences. In Proceedings of the 17th Linguistic Annotation\nWorkshop (LAW-XVII) (pp. 10-18).\n\nPannach, F. A. K. (2024). Narrative echoes across time and space.\n\nPannach, F., Sporleder, C., May, W., Krishnan, A., &\nSewchurran, A. (2021). Of lions and Yakshis. Semantic Web,\n12(2), 219-239.\n\nPropp, V. (1968). Morphology of the folktale.\nUniversity of Texas Press.\n\nPianzola, F. (2018). Looking at narrative as a complex system:\nThe proteus principle. In Narrating complexity (pp. 101-122).\n\nPianzola, F., Acerbi, A., & Rebora, S. (2020). Cultural\naccumulation and improvement in online fan fiction.\nIn CEUR Workshop Proceedings (Vol. 2723). CEUR-WS. org.\n\nRyan, M.-L. (2019). Space. In P. Hühn et al. (Eds.),\nThe living handbook of narratology. Hamburg University.\n\nSanfilippo, E. M., & Ferrario, R. (2024).\nD3.1—Observations modeling: State of the art.\n\nSchöch, C., Hinzmann, M., Röttgermann, J., Dietz, K., &\nKlee, A. (2022). Smart modelling for literary history.\nInternational Journal of Humanities and Arts Computing,\n16(1), 78–93.\n\nZgoll, A., Cuperly, B., & Cöster-Gilbert, A. (2023).\nIn search of Dumuzi: An introduction to holistic narratology.\nIn The shape of stories (pp. 285-350). Brill.\n\nZgoll, C. (2020). Myths as polymorphous and polystratic\nErzählstoffe. In Mythische Sphärenwechsel: Methodisch neue\nZugänge zu antiken Mythen in Orient und Okzident\n(pp. 9-82)."
+        "@value": "GOLEM ONTOLOGY FOR NARRATIVE AND FICTION\n========================================\n\nGOLEM v2.0\n----------\n\nCreated by Pianzola, F., Pannach, F., Cheng, L., Yang, X., and\nScotti, L. (GOLEM lab: https://golemlab.eu/), October 10, 2024.\n\nCC BY 4.0\nhttps://creativecommons.org/licenses/by/4.0/legalcode\n\n\nOVERVIEW\n========\n\nGOLEM\n-----\n\nOntology of fiction and narrative, developed as an extension of\nthe Erlangen CRM and aligned with the DOLCE-Lite-Plus Ecosystem.\nIt adopts a DOLCE+DnS Ultralite design pattern for modelling\ntextual and character attributes. GOLEM also reuses selected\nconstructs from LRMoo while preserving their original namespace\nand introducing only the additional classes and relations\nrequired for its modelling purposes.\n\nNarrative phenomena can be viewed as interconnected systems in\nwhich various components influence one another. Understanding\nthe properties of narratives requires analyzing them in relation\nto each other and within their broader context, rather than in\nisolation (Pianzola, 2018). Formal ontologies provide a\nstructured and systematic approach to representing the\nessential elements of storytelling. By capturing relevant\nconcepts, constraints, and interrelationships among narrative\nelements, ontology ensures a consistent and explicit\nrepresentation of the narrative domain.\n\nIn literary studies, traditional quantitative and probabilistic\nmethods often struggle to account for the semantic richness and\nintensional qualities of texts (Ciotti, 2016). In contrast,\nontology modeling highlights the complexities of narrative\nstructure, making these elements explicit and computable.\n\nThe GOLEM project developed an ontology that models narratives\nand fiction independently of their specific domains. To achieve\nthis, the project seeks to identify a common ground that defines\nhow key elements of narrative structure—such as events,\ncharacters, social relationships, and settings—interrelate.\nBy employing a modularization approach, GOLEM will create a\ncomprehensive library of modules that encapsulate these\nnarrative components, including modules for characters,\nrelationships, events, settings, and narrative inference.\n\nFurthermore, the ontology contributes to comparative studies\nby providing a structured framework for analyzing narratives\nacross different cultural contexts. It enhances our understanding\nof cumulative cultural evolution in narratives, allowing for a\nmore nuanced exploration of how narratives evolve and grow\ncumulatively over time (Pianzola et al., 2020).\n\n\nGOLEM v2.0\n----------\n\nGOLEM v2.0 introduces a major architectural and semantic\nrefactoring of the ontology. The ontology now adopts Erlangen\nCRM as its CRM foundation and uses a lightweight reuse strategy\nfor selected LRMoo constructs, avoiding the import of the full\nLRMoo and CRM OWL dependency chain. These changes allow\nGOLEM to reuse established ontological frameworks while\nretaining control over the semantics and constraints specific\nto its own conceptualisation.\n\nThe feature model has been revised through the DUL Region\npattern, with G2_Feature represented as a region and\nGP0_has_feature aligned with the corresponding region relation.\nThis revision provides a lightweight approach to feature\nmodelling, avoiding the stronger metaphysical assumptions\nassociated with the DOLCE-Lite-Plus account of qualities, while\nretaining a general structure for representing features across\ndifferent types of narrative entities. It also establishes a\ncommon modelling pattern for character traits, object\nattributes, and textual features, while allowing feature\ntaxonomies to be further specified through ecrm:E55_Type.\n\nThe v2.0 revision further removes the use of\ndol:generically-dependent-on, avoiding an unnecessary semantic\ncommitment where the relevant dependencies can instead be\naddressed through provenance mechanisms. This reduces reliance\non a strong ontological relation when the intended connections\nconcern the origin and documentation of information.\n\nThe representation of narrative sequences has also been\nredesigned to ensure compliance with OWL 2 DL. The previous use\nof rdf:Seq and rdfs:member has been replaced by an explicit\nsequence-position pattern. Each position identifies a narrative\nunit and belongs to a narrative sequence, while ordering\nrelations are established between positions rather than\ndirectly between narrative units. This distinction makes it\npossible to represent the same narrative unit in multiple\nsequences, with different positions and successors in each,\nsupporting the representation of distinct narrative\norganisations such as fabula and syuzhet.\n\nG1_Character is partitioned into individual characters and\ncharacter groups. Character-group membership is modelled\nthrough a mereological relation that accommodates\nheterogeneous members, including individual characters,\nobjects, and other character groups, without entailing that\nevery member is itself a character. Groups can be\nconceptualised either as aggregations of their members or as\nstructured and functionally organised wholes, whose members\nmay fulfil specific roles within the group. While the model\ncaptures the mereological basis of these conceptualisations,\nit adopts a lightweight formalisation of the ontological\ncommitments associated with composition.\n\nThese changes substantially reduce the ontology's import\nclosure, clarify its modelling commitments, and establish a\nmore robust and expressive formal semantic framework,\nimproving computational tractability and maintainability\nwhile preserving and strengthening the intended semantics\nof the GOLEM conceptualisation.\n\nThe detailed description of each module can be read in the\nGitHub wiki:\nhttps://github.com/GOLEM-lab/golem-ontology/wiki\n\n\nREFERENCES\n==========\n\nAbbott, H. P. (2019). Narrativity. In P. Hühn et al. (Eds.),\nThe living handbook of narratology. Hamburg University.\n\nBartalesi, V., Meghini, C., & Metilli, D. (2017). A\nconceptualisation of narratives and its expression in the CRM.\nInternational Journal of Metadata, Semantics and Ontologies,\n12(1), 35-46. https://doi.org/10.1504/IJMSO.2017.087692\n\nBekiari, C., Bruseker, G., Canning, E., Doerr, M., Michon, P.,\nOre, C.-E., Stead, S., & Velios, A. (2024, October).\nConceptual reference model (CIDOC CRM), version 7.3\n(Tech. rep.). CIDOC CRM-SIG.\n\nCarroll, N. (2015). Interpretation. In The Routledge companion\nto philosophy of literature (pp. 302–312). Routledge.\n\nChaturvedi, S., Srivastava, S., Daume III, H., & Dyer, C.\n(2015). Modeling dynamic relationships between characters\nin literary novels. arXiv preprint arXiv:1511.09376.\nhttp://arxiv.org/abs/1511.09376\n\nCiotti, F. (2016). Toward a formal ontology for narrative.\nMATLIT: Materialidades da Literatura, 4(1), 29-44.\n\nDoerr, M., Kritsotaki, A., Rousakis, Y., Hiebel, G., &\nTheodoridou, M. (2023, October). CRMsci: The scientific\nobservation model (Tech. rep.). CIDOC CRM-SIG.\n\nGius, E., and Vauth M., (2022), “Towards an Event Based Plot Model:\nA Computational Narratology Approach,”\nJournal of Computational Literary Studies 1(1), DOI: 10.48694/jcls.110.\n\nJannidis, F. (2019). Character. In P. Hühn et al. (Eds.),\nThe living handbook of narratology. Hamburg University.\n\nKukkonen, K. (2019). Plot. In P. Hühn et al. (Eds.),\nThe living handbook of narratology. Hamburg University.\n\nLea, K. M. (1962). Italian popular comedy: A study in the\ncommedia dell'arte, 1560–1620 with special reference to the\nEnglish stage (Vol. 1). Russell & Russell.\n\nMika, P., & Gangemi, A. (2016). Descriptions of social\nrelations. Benefits, 1, 14.\n\nPannach, F. (2023, July). “Orpheus came to his end by being\nstruck by a thunderbolt”: Annotating events in mythological\nsequences. In Proceedings of the 17th Linguistic Annotation\nWorkshop (LAW-XVII) (pp. 10-18).\n\nPannach, F. A. K. (2024). Narrative echoes across time and space.\n\nPannach, F., Sporleder, C., May, W., Krishnan, A., &\nSewchurran, A. (2021). Of lions and Yakshis. Semantic Web,\n12(2), 219-239.\n\nPropp, V. (1968). Morphology of the folktale.\nUniversity of Texas Press.\n\nPianzola, F. (2018). Looking at narrative as a complex system:\nThe proteus principle. In Narrating complexity (pp. 101-122).\n\nPianzola, F., Acerbi, A., & Rebora, S. (2020). Cultural\naccumulation and improvement in online fan fiction.\nIn CEUR Workshop Proceedings (Vol. 2723). CEUR-WS. org.\n\nRyan, M.-L. (2019). Space. In P. Hühn et al. (Eds.),\nThe living handbook of narratology. Hamburg University.\n\nSanfilippo, E. M., & Ferrario, R. (2024).\nD3.1—Observations modeling: State of the art.\n\nSchöch, C., Hinzmann, M., Röttgermann, J., Dietz, K., &\nKlee, A. (2022). Smart modelling for literary history.\nInternational Journal of Humanities and Arts Computing,\n16(1), 78–93.\n\nZgoll, A., Cuperly, B., & Cöster-Gilbert, A. (2023).\nIn search of Dumuzi: An introduction to holistic narratology.\nIn The shape of stories (pp. 285-350). Brill.\n\nZgoll, C. (2020). Myths as polymorphous and polystratic\nErzählstoffe. In Mythische Sphärenwechsel: Methodisch neue\nZugänge zu antiken Mythen in Orient und Okzident\n(pp. 9-82)."
       }
     ],
     "https://schema.org/license": [
@@ -386,13 +386,13 @@ td {
             <dt>
               <a class="hover_property" href="http://purl.org/dc/terms/modified" title="Date on which the resource was changed. Defined in DCMI Metadata Terms">Date Modified</a>
             </dt>
-            <dd><p>2026-12-16</p></dd>
+            <dd><p>2026-12-18</p></dd>
           </div>
           <div>
             <dt>
               <a class="hover_property" href="http://purl.org/dc/terms/issued" title="Date of formal issuance of the resource. Defined in DCMI Metadata Terms">Date Issued</a>
             </dt>
-            <dd><p>2024-10-10</p></dd>
+            <dd><p>2026-12-18</p></dd>
           </div>
           <div>
             <dt>
@@ -492,18 +492,56 @@ cumulatively over time (Pianzola et al., 2020).</p>
 refactoring of the ontology. The ontology now adopts Erlangen
 CRM as its CRM foundation and uses a lightweight reuse strategy
 for selected LRMoo constructs, avoiding the import of the full
-LRMoo and CRM OWL dependency chain. The feature model has been
-revised through the DUL Region pattern, with G2_Feature
-represented as a region and GP0_has_feature aligned with the
-corresponding region relation.</p>
+LRMoo and CRM OWL dependency chain. These changes allow
+GOLEM to reuse established ontological frameworks while
+retaining control over the semantics and constraints specific
+to its own conceptualisation.</p>
+<p>The feature model has been revised through the DUL Region
+pattern, with G2_Feature represented as a region and
+GP0_has_feature aligned with the corresponding region relation.
+This revision provides a lightweight approach to feature
+modelling, avoiding the stronger metaphysical assumptions
+associated with the DOLCE-Lite-Plus account of qualities, while
+retaining a general structure for representing features across
+different types of narrative entities. It also establishes a
+common modelling pattern for character traits, object
+attributes, and textual features, while allowing feature
+taxonomies to be further specified through ecrm:E55_Type.</p>
 <p>The v2.0 revision further removes the use of
 dol:generically-dependent-on, avoiding an unnecessary semantic
 commitment where the relevant dependencies can instead be
-addressed through provenance mechanisms.</p>
+addressed through provenance mechanisms. This reduces reliance
+on a strong ontological relation when the intended connections
+concern the origin and documentation of information.</p>
+<p>The representation of narrative sequences has also been
+redesigned to ensure compliance with OWL 2 DL. The previous use
+of rdf:Seq and rdfs:member has been replaced by an explicit
+sequence-position pattern. Each position identifies a narrative
+unit and belongs to a narrative sequence, while ordering
+relations are established between positions rather than
+directly between narrative units. This distinction makes it
+possible to represent the same narrative unit in multiple
+sequences, with different positions and successors in each,
+supporting the representation of distinct narrative
+organisations such as fabula and syuzhet.</p>
+<p>G1_Character is partitioned into individual characters and
+character groups. Character-group membership is modelled
+through a mereological relation that accommodates
+heterogeneous members, including individual characters,
+objects, and other character groups, without entailing that
+every member is itself a character. Groups can be
+conceptualised either as aggregations of their members or as
+structured and functionally organised wholes, whose members
+may fulfil specific roles within the group. While the model
+captures the mereological basis of these conceptualisations,
+it adopts a lightweight formalisation of the ontological
+commitments associated with composition.</p>
 <p>These changes substantially reduce the ontology's import
-closure while preserving the intended semantics of the GOLEM
-conceptualization and improving computational tractability
-and maintainability.</p>
+closure, clarify its modelling commitments, and establish a
+more robust and expressive formal semantic framework,
+improving computational tractability and maintainability
+while preserving and strengthening the intended semantics
+of the GOLEM conceptualisation.</p>
 <p>The detailed description of each module can be read in the
 GitHub wiki:
 https://github.com/GOLEM-lab/golem-ontology/wiki</p>
@@ -1015,7 +1053,7 @@ Any imaginary version of Harry Potter could be potentially true, as the Characte
                           <span class="cardinality">some</span>
                           <span>
                             <span>
-                              <a href="ncf0d14988e654c999c9a2d5f4eb5764ab25">ncf0d14988e654c999c9a2d5f4eb5764ab25</a>
+                              <a href="na071a5f37f5b479eb0497c19bd9f1dfbb25">na071a5f37f5b479eb0497c19bd9f1dfbb25</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -1116,7 +1154,7 @@ Any imaginary version of Harry Potter could be potentially true, as the Characte
                           <span class="cardinality">some</span>
                           <span>
                             <span>
-                              <a href="ncf0d14988e654c999c9a2d5f4eb5764ab31">ncf0d14988e654c999c9a2d5f4eb5764ab31</a>
+                              <a href="na071a5f37f5b479eb0497c19bd9f1dfbb31">na071a5f37f5b479eb0497c19bd9f1dfbb31</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -1154,7 +1192,7 @@ Any imaginary version of Harry Potter could be potentially true, as the Characte
                           <span class="cardinality">some</span>
                           <span>
                             <span>
-                              <a href="ncf0d14988e654c999c9a2d5f4eb5764ab36">ncf0d14988e654c999c9a2d5f4eb5764ab36</a>
+                              <a href="na071a5f37f5b479eb0497c19bd9f1dfbb36">na071a5f37f5b479eb0497c19bd9f1dfbb36</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -1230,7 +1268,7 @@ It is particularly apt to specify differences between canonical and fanfiction w
                       <span class="cardinality">some</span>
                       <span>
                         <span>
-                          <a href="ncf0d14988e654c999c9a2d5f4eb5764ab40">ncf0d14988e654c999c9a2d5f4eb5764ab40</a>
+                          <a href="na071a5f37f5b479eb0497c19bd9f1dfbb40">na071a5f37f5b479eb0497c19bd9f1dfbb40</a>
                           <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                         </span>
                       </span>
@@ -1587,7 +1625,7 @@ Afterward, Hyacinthus transforms into a flower.</pre>
                           <span class="cardinality">only</span>
                           <span>
                             <span>
-                              <a href="ncf0d14988e654c999c9a2d5f4eb5764ab50">ncf0d14988e654c999c9a2d5f4eb5764ab50</a>
+                              <a href="na071a5f37f5b479eb0497c19bd9f1dfbb50">na071a5f37f5b479eb0497c19bd9f1dfbb50</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -2642,7 +2680,7 @@ Membership may be nested through other character groups.</p></td>
                           <span class="cardinality">only</span>
                           <span>
                             <span>
-                              <a href="ncf0d14988e654c999c9a2d5f4eb5764ab72">ncf0d14988e654c999c9a2d5f4eb5764ab72</a>
+                              <a href="na071a5f37f5b479eb0497c19bd9f1dfbb72">na071a5f37f5b479eb0497c19bd9f1dfbb72</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -2661,7 +2699,7 @@ Membership may be nested through other character groups.</p></td>
                           <span class="cardinality">some</span>
                           <span>
                             <span>
-                              <a href="ncf0d14988e654c999c9a2d5f4eb5764ab76">ncf0d14988e654c999c9a2d5f4eb5764ab76</a>
+                              <a href="na071a5f37f5b479eb0497c19bd9f1dfbb76">na071a5f37f5b479eb0497c19bd9f1dfbb76</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -2816,7 +2854,7 @@ His anger reveals his jealousy (chapter 23 of Harry Potter and The Goblet of Fir
                           <span class="cardinality">some</span>
                           <span>
                             <span>
-                              <a href="ncf0d14988e654c999c9a2d5f4eb5764ab80">ncf0d14988e654c999c9a2d5f4eb5764ab80</a>
+                              <a href="na071a5f37f5b479eb0497c19bd9f1dfbb80">na071a5f37f5b479eb0497c19bd9f1dfbb80</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -2835,7 +2873,7 @@ His anger reveals his jealousy (chapter 23 of Harry Potter and The Goblet of Fir
                           <span class="cardinality">only</span>
                           <span>
                             <span>
-                              <a href="ncf0d14988e654c999c9a2d5f4eb5764ab84">ncf0d14988e654c999c9a2d5f4eb5764ab84</a>
+                              <a href="na071a5f37f5b479eb0497c19bd9f1dfbb84">na071a5f37f5b479eb0497c19bd9f1dfbb84</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -2854,7 +2892,7 @@ His anger reveals his jealousy (chapter 23 of Harry Potter and The Goblet of Fir
                           <span class="cardinality">only</span>
                           <span>
                             <span>
-                              <a href="ncf0d14988e654c999c9a2d5f4eb5764ab88">ncf0d14988e654c999c9a2d5f4eb5764ab88</a>
+                              <a href="na071a5f37f5b479eb0497c19bd9f1dfbb88">na071a5f37f5b479eb0497c19bd9f1dfbb88</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -2873,7 +2911,7 @@ His anger reveals his jealousy (chapter 23 of Harry Potter and The Goblet of Fir
                           <span class="cardinality">only</span>
                           <span>
                             <span>
-                              <a href="ncf0d14988e654c999c9a2d5f4eb5764ab92">ncf0d14988e654c999c9a2d5f4eb5764ab92</a>
+                              <a href="na071a5f37f5b479eb0497c19bd9f1dfbb92">na071a5f37f5b479eb0497c19bd9f1dfbb92</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -2892,7 +2930,7 @@ His anger reveals his jealousy (chapter 23 of Harry Potter and The Goblet of Fir
                           <span class="cardinality">only</span>
                           <span>
                             <span>
-                              <a href="ncf0d14988e654c999c9a2d5f4eb5764ab96">ncf0d14988e654c999c9a2d5f4eb5764ab96</a>
+                              <a href="na071a5f37f5b479eb0497c19bd9f1dfbb96">na071a5f37f5b479eb0497c19bd9f1dfbb96</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -2911,7 +2949,7 @@ His anger reveals his jealousy (chapter 23 of Harry Potter and The Goblet of Fir
                           <span class="cardinality">only</span>
                           <span>
                             <span>
-                              <a href="ncf0d14988e654c999c9a2d5f4eb5764ab100">ncf0d14988e654c999c9a2d5f4eb5764ab100</a>
+                              <a href="na071a5f37f5b479eb0497c19bd9f1dfbb100">na071a5f37f5b479eb0497c19bd9f1dfbb100</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -3083,7 +3121,7 @@ Ron threw away the fangs and broomstick [process event] he was holding and respo
                           <span class="cardinality">only</span>
                           <span>
                             <span>
-                              <a href="ncf0d14988e654c999c9a2d5f4eb5764ab110">ncf0d14988e654c999c9a2d5f4eb5764ab110</a>
+                              <a href="na071a5f37f5b479eb0497c19bd9f1dfbb110">na071a5f37f5b479eb0497c19bd9f1dfbb110</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -3102,7 +3140,7 @@ Ron threw away the fangs and broomstick [process event] he was holding and respo
                           <span class="cardinality">only</span>
                           <span>
                             <span>
-                              <a href="ncf0d14988e654c999c9a2d5f4eb5764ab114">ncf0d14988e654c999c9a2d5f4eb5764ab114</a>
+                              <a href="na071a5f37f5b479eb0497c19bd9f1dfbb114">na071a5f37f5b479eb0497c19bd9f1dfbb114</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -3121,7 +3159,7 @@ Ron threw away the fangs and broomstick [process event] he was holding and respo
                           <span class="cardinality">only</span>
                           <span>
                             <span>
-                              <a href="ncf0d14988e654c999c9a2d5f4eb5764ab118">ncf0d14988e654c999c9a2d5f4eb5764ab118</a>
+                              <a href="na071a5f37f5b479eb0497c19bd9f1dfbb118">na071a5f37f5b479eb0497c19bd9f1dfbb118</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -3140,7 +3178,7 @@ Ron threw away the fangs and broomstick [process event] he was holding and respo
                           <span class="cardinality">only</span>
                           <span>
                             <span>
-                              <a href="ncf0d14988e654c999c9a2d5f4eb5764ab122">ncf0d14988e654c999c9a2d5f4eb5764ab122</a>
+                              <a href="na071a5f37f5b479eb0497c19bd9f1dfbb122">na071a5f37f5b479eb0497c19bd9f1dfbb122</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -3159,7 +3197,7 @@ Ron threw away the fangs and broomstick [process event] he was holding and respo
                           <span class="cardinality">only</span>
                           <span>
                             <span>
-                              <a href="ncf0d14988e654c999c9a2d5f4eb5764ab126">ncf0d14988e654c999c9a2d5f4eb5764ab126</a>
+                              <a href="na071a5f37f5b479eb0497c19bd9f1dfbb126">na071a5f37f5b479eb0497c19bd9f1dfbb126</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -3258,7 +3296,7 @@ Unlike roles associated with narrative events, relationship roles characterise a
                           <span class="cardinality">some</span>
                           <span>
                             <span>
-                              <a href="ncf0d14988e654c999c9a2d5f4eb5764ab131">ncf0d14988e654c999c9a2d5f4eb5764ab131</a>
+                              <a href="na071a5f37f5b479eb0497c19bd9f1dfbb131">na071a5f37f5b479eb0497c19bd9f1dfbb131</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -3398,7 +3436,7 @@ H5: Zephyros is the West Wind. (durative-constant)</pre>
                           <span class="cardinality">some</span>
                           <span>
                             <span>
-                              <a href="ncf0d14988e654c999c9a2d5f4eb5764ab136">ncf0d14988e654c999c9a2d5f4eb5764ab136</a>
+                              <a href="na071a5f37f5b479eb0497c19bd9f1dfbb136">na071a5f37f5b479eb0497c19bd9f1dfbb136</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -3417,7 +3455,7 @@ H5: Zephyros is the West Wind. (durative-constant)</pre>
                           <span class="cardinality">only</span>
                           <span>
                             <span>
-                              <a href="ncf0d14988e654c999c9a2d5f4eb5764ab140">ncf0d14988e654c999c9a2d5f4eb5764ab140</a>
+                              <a href="na071a5f37f5b479eb0497c19bd9f1dfbb140">na071a5f37f5b479eb0497c19bd9f1dfbb140</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -3574,7 +3612,7 @@ For example, hylemes (Zgoll et al., 2023; Pannach, 2023) are narrative units (st
                           <span class="cardinality">some</span>
                           <span>
                             <span>
-                              <a href="ncf0d14988e654c999c9a2d5f4eb5764ab147">ncf0d14988e654c999c9a2d5f4eb5764ab147</a>
+                              <a href="na071a5f37f5b479eb0497c19bd9f1dfbb147">na071a5f37f5b479eb0497c19bd9f1dfbb147</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -5307,7 +5345,7 @@ No further dependence is implied (e.g. mereological, causal).</p></li>
               </th>
               <td>
                 <span>
-                  <a href="#G1_Character">G1 Character</a>
+                  <a href="#G16Object">G16 Object</a>
                   <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                 </span>
                 <span class="cardinality">or</span>
@@ -5317,7 +5355,7 @@ No further dependence is implied (e.g. mereological, causal).</p></li>
                 </span>
                 <span class="cardinality">or</span>
                 <span>
-                  <a href="#G16Object">G16 Object</a>
+                  <a href="#G1_Character">G1 Character</a>
                   <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                 </span>
               </td>
