@@ -283,13 +283,41 @@ td {
     <script id="schema.org" type="application/ld+json">
 [
   {
+    "@id": "https://orcid.org/0000-0001-6102-8603",
+    "https://schema.org/name": [
+      {
+        "@value": "Xiaoyan Yang"
+      }
+    ]
+  },
+  {
+    "@id": "https://orcid.org/0000-0003-4216-8410",
+    "https://schema.org/name": [
+      {
+        "@value": "Franziska Pannach"
+      }
+    ]
+  },
+  {
     "@id": "https://w3id.org/golem/ontology",
     "@type": [
       "https://schema.org/DefinedTermSet"
     ],
     "https://schema.org/creator": [
       {
-        "@value": "GOLEM Lab"
+        "@id": "https://orcid.org/0000-0001-6102-8603"
+      },
+      {
+        "@id": "https://orcid.org/0000-0001-6634-121X"
+      },
+      {
+        "@id": "https://orcid.org/0000-0003-4216-8410"
+      },
+      {
+        "@id": "https://orcid.org/0009-0007-1610-9341"
+      },
+      {
+        "@id": "https://w3id.org/golem/ontology#Luotong_Cheng"
       }
     ],
     "https://schema.org/dateCreated": [
@@ -300,20 +328,19 @@ td {
     ],
     "https://schema.org/dateIssued": [
       {
-        "@type": "http://www.w3.org/2001/XMLSchema#date",
-        "@value": "2024-10-10"
+        "@value": "2026-12-18"
       }
     ],
     "https://schema.org/dateModified": [
       {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
-        "@value": "2026-12-16"
+        "@value": "2026-12-19"
       }
     ],
     "https://schema.org/description": [
       {
         "@language": "en",
-        "@value": "GOLEM ONTOLOGY FOR NARRATIVE AND FICTION\n========================================\n\nGOLEM v2.0\n----------\n\nCreated by Pianzola, F., Pannach, F., Cheng, L., Yang, X., and\nScotti, L. (GOLEM lab: https://golemlab.eu/), October 10, 2024.\n\nCC BY 4.0\nhttps://creativecommons.org/licenses/by/4.0/legalcode\n\n\nOVERVIEW\n========\n\nGOLEM\n-----\n\nOntology of fiction and narrative, developed as an extension of\nthe Erlangen CRM and aligned with the DOLCE-Lite-Plus Ecosystem.\nIt adopts a DOLCE+DnS Ultralite design pattern for modelling\ntextual and character attributes. GOLEM also reuses selected\nconstructs from LRMoo while preserving their original namespace\nand introducing only the additional classes and relations\nrequired for its modelling purposes.\n\nNarrative phenomena can be viewed as interconnected systems in\nwhich various components influence one another. Understanding\nthe properties of narratives requires analyzing them in relation\nto each other and within their broader context, rather than in\nisolation (Pianzola, 2018). Formal ontologies provide a\nstructured and systematic approach to representing the\nessential elements of storytelling. By capturing relevant\nconcepts, constraints, and interrelationships among narrative\nelements, ontology ensures a consistent and explicit\nrepresentation of the narrative domain.\n\nIn literary studies, traditional quantitative and probabilistic\nmethods often struggle to account for the semantic richness and\nintensional qualities of texts (Ciotti, 2016). In contrast,\nontology modeling highlights the complexities of narrative\nstructure, making these elements explicit and computable.\n\nThe GOLEM project developed an ontology that models narratives\nand fiction independently of their specific domains. To achieve\nthis, the project seeks to identify a common ground that defines\nhow key elements of narrative structure—such as events,\ncharacters, social relationships, and settings—interrelate.\nBy employing a modularization approach, GOLEM will create a\ncomprehensive library of modules that encapsulate these\nnarrative components, including modules for characters,\nrelationships, events, settings, and narrative inference.\n\nFurthermore, the ontology contributes to comparative studies\nby providing a structured framework for analyzing narratives\nacross different cultural contexts. It enhances our understanding\nof cumulative cultural evolution in narratives, allowing for a\nmore nuanced exploration of how narratives evolve and grow\ncumulatively over time (Pianzola et al., 2020).\n\n\nGOLEM v2.0\n----------\n\nGOLEM v2.0 introduces a major architectural and semantic\nrefactoring of the ontology. The ontology now adopts Erlangen\nCRM as its CRM foundation and uses a lightweight reuse strategy\nfor selected LRMoo constructs, avoiding the import of the full\nLRMoo and CRM OWL dependency chain. The feature model has been\nrevised through the DUL Region pattern, with G2_Feature\nrepresented as a region and GP0_has_feature aligned with the\ncorresponding region relation.\n\nThe v2.0 revision further removes the use of\ndol:generically-dependent-on, avoiding an unnecessary semantic\ncommitment where the relevant dependencies can instead be\naddressed through provenance mechanisms.\n\nThese changes substantially reduce the ontology's import\nclosure while preserving the intended semantics of the GOLEM\nconceptualization and improving computational tractability\nand maintainability.\n\nThe detailed description of each module can be read in the\nGitHub wiki:\nhttps://github.com/GOLEM-lab/golem-ontology/wiki\n\n\nREFERENCES\n==========\n\nAbbott, H. P. (2019). Narrativity. In P. Hühn et al. (Eds.),\nThe living handbook of narratology. Hamburg University.\n\nBartalesi, V., Meghini, C., & Metilli, D. (2017). A\nconceptualisation of narratives and its expression in the CRM.\nInternational Journal of Metadata, Semantics and Ontologies,\n12(1), 35-46. https://doi.org/10.1504/IJMSO.2017.087692\n\nBekiari, C., Bruseker, G., Canning, E., Doerr, M., Michon, P.,\nOre, C.-E., Stead, S., & Velios, A. (2024, October).\nConceptual reference model (CIDOC CRM), version 7.3\n(Tech. rep.). CIDOC CRM-SIG.\n\nCarroll, N. (2015). Interpretation. In The Routledge companion\nto philosophy of literature (pp. 302–312). Routledge.\n\nChaturvedi, S., Srivastava, S., Daume III, H., & Dyer, C.\n(2015). Modeling dynamic relationships between characters\nin literary novels. arXiv preprint arXiv:1511.09376.\nhttp://arxiv.org/abs/1511.09376\n\nCiotti, F. (2016). Toward a formal ontology for narrative.\nMATLIT: Materialidades da Literatura, 4(1), 29-44.\n\nDoerr, M., Kritsotaki, A., Rousakis, Y., Hiebel, G., &\nTheodoridou, M. (2023, October). CRMsci: The scientific\nobservation model (Tech. rep.). CIDOC CRM-SIG.\n\nGius, E., and Vauth M., (2022), “Towards an Event Based Plot Model:\nA Computational Narratology Approach,”\nJournal of Computational Literary Studies 1(1), DOI: 10.48694/jcls.110.\n\nJannidis, F. (2019). Character. In P. Hühn et al. (Eds.),\nThe living handbook of narratology. Hamburg University.\n\nKukkonen, K. (2019). Plot. In P. Hühn et al. (Eds.),\nThe living handbook of narratology. Hamburg University.\n\nLea, K. M. (1962). Italian popular comedy: A study in the\ncommedia dell'arte, 1560–1620 with special reference to the\nEnglish stage (Vol. 1). Russell & Russell.\n\nMika, P., & Gangemi, A. (2016). Descriptions of social\nrelations. Benefits, 1, 14.\n\nPannach, F. (2023, July). “Orpheus came to his end by being\nstruck by a thunderbolt”: Annotating events in mythological\nsequences. In Proceedings of the 17th Linguistic Annotation\nWorkshop (LAW-XVII) (pp. 10-18).\n\nPannach, F. A. K. (2024). Narrative echoes across time and space.\n\nPannach, F., Sporleder, C., May, W., Krishnan, A., &\nSewchurran, A. (2021). Of lions and Yakshis. Semantic Web,\n12(2), 219-239.\n\nPropp, V. (1968). Morphology of the folktale.\nUniversity of Texas Press.\n\nPianzola, F. (2018). Looking at narrative as a complex system:\nThe proteus principle. In Narrating complexity (pp. 101-122).\n\nPianzola, F., Acerbi, A., & Rebora, S. (2020). Cultural\naccumulation and improvement in online fan fiction.\nIn CEUR Workshop Proceedings (Vol. 2723). CEUR-WS. org.\n\nRyan, M.-L. (2019). Space. In P. Hühn et al. (Eds.),\nThe living handbook of narratology. Hamburg University.\n\nSanfilippo, E. M., & Ferrario, R. (2024).\nD3.1—Observations modeling: State of the art.\n\nSchöch, C., Hinzmann, M., Röttgermann, J., Dietz, K., &\nKlee, A. (2022). Smart modelling for literary history.\nInternational Journal of Humanities and Arts Computing,\n16(1), 78–93.\n\nZgoll, A., Cuperly, B., & Cöster-Gilbert, A. (2023).\nIn search of Dumuzi: An introduction to holistic narratology.\nIn The shape of stories (pp. 285-350). Brill.\n\nZgoll, C. (2020). Myths as polymorphous and polystratic\nErzählstoffe. In Mythische Sphärenwechsel: Methodisch neue\nZugänge zu antiken Mythen in Orient und Okzident\n(pp. 9-82)."
+        "@value": "GOLEM ONTOLOGY FOR NARRATIVE AND FICTION\n========================================\n\nGOLEM v2.0\n----------\n\nCreated by Pianzola, F., Pannach, F., Cheng, L., Yang, X., and\nScotti, L. (GOLEM lab: https://golemlab.eu/), October 10, 2024.\n\nCC BY 4.0\nhttps://creativecommons.org/licenses/by/4.0/legalcode\n\n\nOVERVIEW\n========\n\nGOLEM\n-----\n\nOntology of fiction and narrative, developed as an extension of\nthe Erlangen CRM and aligned with the DOLCE-Lite-Plus Ecosystem.\nIt adopts a DOLCE+DnS Ultralite design pattern for modelling\ntextual and character attributes. GOLEM also reuses selected\nconstructs from LRMoo while preserving their original namespace\nand introducing only the additional classes and relations\nrequired for its modelling purposes.\n\nNarrative phenomena can be viewed as interconnected systems in\nwhich various components influence one another. Understanding\nthe properties of narratives requires analyzing them in relation\nto each other and within their broader context, rather than in\nisolation (Pianzola, 2018). Formal ontologies provide a\nstructured and systematic approach to representing the\nessential elements of storytelling. By capturing relevant\nconcepts, constraints, and interrelationships among narrative\nelements, ontology ensures a consistent and explicit\nrepresentation of the narrative domain.\n\nIn literary studies, traditional quantitative and probabilistic\nmethods often struggle to account for the semantic richness and\nintensional qualities of texts (Ciotti, 2016). In contrast,\nontology modeling highlights the complexities of narrative\nstructure, making these elements explicit and computable.\n\nThe GOLEM project developed an ontology that models narratives\nand fiction independently of their specific domains. To achieve\nthis, the project seeks to identify a common ground that defines\nhow key elements of narrative structure—such as events,\ncharacters, social relationships, and settings—interrelate.\nBy employing a modularization approach, GOLEM will create a\ncomprehensive library of modules that encapsulate these\nnarrative components, including modules for characters,\nrelationships, events, settings, and narrative inference.\n\nFurthermore, the ontology contributes to comparative studies\nby providing a structured framework for analyzing narratives\nacross different cultural contexts. It enhances our understanding\nof cumulative cultural evolution in narratives, allowing for a\nmore nuanced exploration of how narratives evolve and grow\ncumulatively over time (Pianzola et al., 2020).\n\n\nGOLEM v2.0\n----------\n\nGOLEM v2.0 introduces a major architectural and semantic\nrefactoring of the ontology. The ontology now adopts Erlangen\nCRM as its CRM foundation and uses a lightweight reuse strategy\nfor selected LRMoo constructs, avoiding the import of the full\nLRMoo and CRM OWL dependency chain. These changes allow\nGOLEM to reuse established ontological frameworks while\nretaining control over the semantics and constraints specific\nto its own conceptualisation.\n\nThe feature model has been revised through the DUL Region\npattern, with G2_Feature represented as a region and\nGP0_has_feature aligned with the corresponding region relation.\nThis revision provides a lightweight approach to feature\nmodelling, avoiding the stronger metaphysical assumptions\nassociated with the DOLCE-Lite-Plus account of qualities, while\nretaining a general structure for representing features across\ndifferent types of narrative entities. It also establishes a\ncommon modelling pattern for character traits, object\nattributes, and textual features, while allowing feature\ntaxonomies to be further specified through ecrm:E55_Type.\n\nThe v2.0 revision further removes the use of\ndol:generically-dependent-on, avoiding an unnecessary semantic\ncommitment where the relevant dependencies can instead be\naddressed through provenance mechanisms. This reduces reliance\non a strong ontological relation when the intended connections\nconcern the origin and documentation of information.\n\nThe representation of narrative sequences has also been\nredesigned to ensure compliance with OWL 2 DL. The previous use\nof rdf:Seq and rdfs:member has been replaced by an explicit\nsequence-position pattern. Each position identifies a narrative\nunit and belongs to a narrative sequence, while ordering\nrelations are established between positions rather than\ndirectly between narrative units. This distinction makes it\npossible to represent the same narrative unit in multiple\nsequences, with different positions and successors in each,\nsupporting the representation of distinct narrative\norganisations such as fabula and syuzhet.\n\nG1_Character is partitioned into individual characters and\ncharacter groups. Character-group membership is modelled\nthrough a mereological relation that accommodates\nheterogeneous members, including individual characters,\nobjects, and other character groups, without entailing that\nevery member is itself a character. Groups can be\nconceptualised either as aggregations of their members or as\nstructured and functionally organised wholes, whose members\nmay fulfil specific roles within the group. While the model\ncaptures the mereological basis of these conceptualisations,\nit adopts a lightweight formalisation of the ontological\ncommitments associated with composition.\n\nThese changes substantially reduce the ontology's import\nclosure, clarify its modelling commitments, and establish a\nmore robust and expressive formal semantic framework,\nimproving computational tractability and maintainability\nwhile preserving and strengthening the intended semantics\nof the GOLEM conceptualisation.\n\nThe detailed description of each module can be read in the\nGitHub wiki:\nhttps://github.com/GOLEM-lab/golem-ontology/wiki\n\n\nREFERENCES\n==========\n\nAbbott, H. P. (2019). Narrativity. In P. Hühn et al. (Eds.),\nThe living handbook of narratology. Hamburg University.\n\nBartalesi, V., Meghini, C., & Metilli, D. (2017). A\nconceptualisation of narratives and its expression in the CRM.\nInternational Journal of Metadata, Semantics and Ontologies,\n12(1), 35-46. https://doi.org/10.1504/IJMSO.2017.087692\n\nBekiari, C., Bruseker, G., Canning, E., Doerr, M., Michon, P.,\nOre, C.-E., Stead, S., & Velios, A. (2024, October).\nConceptual reference model (CIDOC CRM), version 7.3\n(Tech. rep.). CIDOC CRM-SIG.\n\nCarroll, N. (2015). Interpretation. In The Routledge companion\nto philosophy of literature (pp. 302–312). Routledge.\n\nChaturvedi, S., Srivastava, S., Daume III, H., & Dyer, C.\n(2015). Modeling dynamic relationships between characters\nin literary novels. arXiv preprint arXiv:1511.09376.\nhttp://arxiv.org/abs/1511.09376\n\nCiotti, F. (2016). Toward a formal ontology for narrative.\nMATLIT: Materialidades da Literatura, 4(1), 29-44.\n\nDoerr, M., Kritsotaki, A., Rousakis, Y., Hiebel, G., &\nTheodoridou, M. (2023, October). CRMsci: The scientific\nobservation model (Tech. rep.). CIDOC CRM-SIG.\n\nGius, E., and Vauth M., (2022), “Towards an Event Based Plot Model:\nA Computational Narratology Approach,”\nJournal of Computational Literary Studies 1(1), DOI: 10.48694/jcls.110.\n\nJannidis, F. (2019). Character. In P. Hühn et al. (Eds.),\nThe living handbook of narratology. Hamburg University.\n\nKukkonen, K. (2019). Plot. In P. Hühn et al. (Eds.),\nThe living handbook of narratology. Hamburg University.\n\nLea, K. M. (1962). Italian popular comedy: A study in the\ncommedia dell'arte, 1560–1620 with special reference to the\nEnglish stage (Vol. 1). Russell & Russell.\n\nMika, P., & Gangemi, A. (2016). Descriptions of social\nrelations. Benefits, 1, 14.\n\nPannach, F. (2023, July). “Orpheus came to his end by being\nstruck by a thunderbolt”: Annotating events in mythological\nsequences. In Proceedings of the 17th Linguistic Annotation\nWorkshop (LAW-XVII) (pp. 10-18).\n\nPannach, F. A. K. (2024). Narrative echoes across time and space.\n\nPannach, F., Sporleder, C., May, W., Krishnan, A., &\nSewchurran, A. (2021). Of lions and Yakshis. Semantic Web,\n12(2), 219-239.\n\nPropp, V. (1968). Morphology of the folktale.\nUniversity of Texas Press.\n\nPianzola, F. (2018). Looking at narrative as a complex system:\nThe proteus principle. In Narrating complexity (pp. 101-122).\n\nPianzola, F., Acerbi, A., & Rebora, S. (2020). Cultural\naccumulation and improvement in online fan fiction.\nIn CEUR Workshop Proceedings (Vol. 2723). CEUR-WS. org.\n\nRyan, M.-L. (2019). Space. In P. Hühn et al. (Eds.),\nThe living handbook of narratology. Hamburg University.\n\nSanfilippo, E. M., & Ferrario, R. (2024).\nD3.1—Observations modeling: State of the art.\n\nSchöch, C., Hinzmann, M., Röttgermann, J., Dietz, K., &\nKlee, A. (2022). Smart modelling for literary history.\nInternational Journal of Humanities and Arts Computing,\n16(1), 78–93.\n\nZgoll, A., Cuperly, B., & Cöster-Gilbert, A. (2023).\nIn search of Dumuzi: An introduction to holistic narratology.\nIn The shape of stories (pp. 285-350). Brill.\n\nZgoll, C. (2020). Myths as polymorphous and polystratic\nErzählstoffe. In Mythische Sphärenwechsel: Methodisch neue\nZugänge zu antiken Mythen in Orient und Okzident\n(pp. 9-82)."
       }
     ],
     "https://schema.org/license": [
@@ -332,7 +359,39 @@ td {
     ],
     "https://schema.org/publisher": [
       {
+        "@id": "https://w3id.org/golem/ontology#GOLEM_Lab"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/golem/ontology#GOLEM_Lab",
+    "https://schema.org/name": [
+      {
         "@value": "GOLEM Lab"
+      }
+    ]
+  },
+  {
+    "@id": "https://orcid.org/0009-0007-1610-9341",
+    "https://schema.org/name": [
+      {
+        "@value": "Luca Scotti"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/golem/ontology#Luotong_Cheng",
+    "https://schema.org/name": [
+      {
+        "@value": "Luotong Cheng"
+      }
+    ]
+  },
+  {
+    "@id": "https://orcid.org/0000-0001-6634-121X",
+    "https://schema.org/name": [
+      {
+        "@value": "Federico Pianzola"
       }
     ]
   }
@@ -376,13 +435,125 @@ td pre {
             <dt>
               <a class="hover_property" href="http://purl.org/dc/terms/publisher" title="An entity responsible for making the resource available. Defined in DCMI Metadata Terms">Publisher</a>
             </dt>
-            <dd><p>GOLEM Lab</p></dd>
+            <dd>
+              <span>
+                <span>GOLEM Lab</span>
+              </span>
+            </dd>
           </div>
           <div>
             <dt>
               <a class="hover_property" href="http://purl.org/dc/terms/creator" title="An entity responsible for making the resource. Defined in DCMI Metadata Terms">Creator</a>
             </dt>
-            <dd><p>GOLEM Lab</p></dd>
+            <dd>
+              <ul>
+                <li>
+                  <span>
+                    <span>Xiaoyan Yang</span>
+                    <a href="https://orcid.org/0000-0001-6102-8603">
+                    <svg width="15px" height="15px" viewBox="0 0 72 72" version="1.1"
+                        xmlns="http://www.w3.org/2000/svg"
+                        xmlns:xlink="http://www.w3.org/1999/xlink">
+                        <title>Orcid logo</title>
+                        <g id="Symbols" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                            <g id="hero" transform="translate(-924.000000, -72.000000)" fill-rule="nonzero">
+                                <g id="Group-4">
+                                    <g id="vector_iD_icon" transform="translate(924.000000, 72.000000)">
+                                        <path d="M72,36 C72,55.884375 55.884375,72 36,72 C16.115625,72 0,55.884375 0,36 C0,16.115625 16.115625,0 36,0 C55.884375,0 72,16.115625 72,36 Z" id="Path" fill="#A6CE39"></path>
+                                        <g id="Group" transform="translate(18.868966, 12.910345)" fill="#FFFFFF">
+                                            <polygon id="Path" points="5.03734929 39.1250878 0.695429861 39.1250878 0.695429861 9.14431787 5.03734929 9.14431787 5.03734929 22.6930505 5.03734929 39.1250878"></polygon>
+                                            <path d="M11.409257,9.14431787 L23.1380784,9.14431787 C34.303014,9.14431787 39.2088191,17.0664074 39.2088191,24.1486995 C39.2088191,31.846843 33.1470485,39.1530811 23.1944669,39.1530811 L11.409257,39.1530811 L11.409257,9.14431787 Z M15.7511765,35.2620194 L22.6587756,35.2620194 C32.49858,35.2620194 34.7541226,27.8438084 34.7541226,24.1486995 C34.7541226,18.1301509 30.8915059,13.0353795 22.4332213,13.0353795 L15.7511765,13.0353795 L15.7511765,35.2620194 Z" id="Shape"></path>
+                                            <path d="M5.71401206,2.90182329 C5.71401206,4.441452 4.44526937,5.72914146 2.86638958,5.72914146 C1.28750978,5.72914146 0.0187670918,4.441452 0.0187670918,2.90182329 C0.0187670918,1.33420133 1.28750978,0.0745051096 2.86638958,0.0745051096 C4.44526937,0.0745051096 5.71401206,1.36219458 5.71401206,2.90182329 Z" id="Path"></path>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </svg></a>
+                  </span>
+                </li>
+                <li>
+                  <span>
+                    <span>Federico Pianzola</span>
+                    <a href="https://orcid.org/0000-0001-6634-121X">
+                    <svg width="15px" height="15px" viewBox="0 0 72 72" version="1.1"
+                        xmlns="http://www.w3.org/2000/svg"
+                        xmlns:xlink="http://www.w3.org/1999/xlink">
+                        <title>Orcid logo</title>
+                        <g id="Symbols" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                            <g id="hero" transform="translate(-924.000000, -72.000000)" fill-rule="nonzero">
+                                <g id="Group-4">
+                                    <g id="vector_iD_icon" transform="translate(924.000000, 72.000000)">
+                                        <path d="M72,36 C72,55.884375 55.884375,72 36,72 C16.115625,72 0,55.884375 0,36 C0,16.115625 16.115625,0 36,0 C55.884375,0 72,16.115625 72,36 Z" id="Path" fill="#A6CE39"></path>
+                                        <g id="Group" transform="translate(18.868966, 12.910345)" fill="#FFFFFF">
+                                            <polygon id="Path" points="5.03734929 39.1250878 0.695429861 39.1250878 0.695429861 9.14431787 5.03734929 9.14431787 5.03734929 22.6930505 5.03734929 39.1250878"></polygon>
+                                            <path d="M11.409257,9.14431787 L23.1380784,9.14431787 C34.303014,9.14431787 39.2088191,17.0664074 39.2088191,24.1486995 C39.2088191,31.846843 33.1470485,39.1530811 23.1944669,39.1530811 L11.409257,39.1530811 L11.409257,9.14431787 Z M15.7511765,35.2620194 L22.6587756,35.2620194 C32.49858,35.2620194 34.7541226,27.8438084 34.7541226,24.1486995 C34.7541226,18.1301509 30.8915059,13.0353795 22.4332213,13.0353795 L15.7511765,13.0353795 L15.7511765,35.2620194 Z" id="Shape"></path>
+                                            <path d="M5.71401206,2.90182329 C5.71401206,4.441452 4.44526937,5.72914146 2.86638958,5.72914146 C1.28750978,5.72914146 0.0187670918,4.441452 0.0187670918,2.90182329 C0.0187670918,1.33420133 1.28750978,0.0745051096 2.86638958,0.0745051096 C4.44526937,0.0745051096 5.71401206,1.36219458 5.71401206,2.90182329 Z" id="Path"></path>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </svg></a>
+                  </span>
+                </li>
+                <li>
+                  <span>
+                    <span>Franziska Pannach</span>
+                    <a href="https://orcid.org/0000-0003-4216-8410">
+                    <svg width="15px" height="15px" viewBox="0 0 72 72" version="1.1"
+                        xmlns="http://www.w3.org/2000/svg"
+                        xmlns:xlink="http://www.w3.org/1999/xlink">
+                        <title>Orcid logo</title>
+                        <g id="Symbols" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                            <g id="hero" transform="translate(-924.000000, -72.000000)" fill-rule="nonzero">
+                                <g id="Group-4">
+                                    <g id="vector_iD_icon" transform="translate(924.000000, 72.000000)">
+                                        <path d="M72,36 C72,55.884375 55.884375,72 36,72 C16.115625,72 0,55.884375 0,36 C0,16.115625 16.115625,0 36,0 C55.884375,0 72,16.115625 72,36 Z" id="Path" fill="#A6CE39"></path>
+                                        <g id="Group" transform="translate(18.868966, 12.910345)" fill="#FFFFFF">
+                                            <polygon id="Path" points="5.03734929 39.1250878 0.695429861 39.1250878 0.695429861 9.14431787 5.03734929 9.14431787 5.03734929 22.6930505 5.03734929 39.1250878"></polygon>
+                                            <path d="M11.409257,9.14431787 L23.1380784,9.14431787 C34.303014,9.14431787 39.2088191,17.0664074 39.2088191,24.1486995 C39.2088191,31.846843 33.1470485,39.1530811 23.1944669,39.1530811 L11.409257,39.1530811 L11.409257,9.14431787 Z M15.7511765,35.2620194 L22.6587756,35.2620194 C32.49858,35.2620194 34.7541226,27.8438084 34.7541226,24.1486995 C34.7541226,18.1301509 30.8915059,13.0353795 22.4332213,13.0353795 L15.7511765,13.0353795 L15.7511765,35.2620194 Z" id="Shape"></path>
+                                            <path d="M5.71401206,2.90182329 C5.71401206,4.441452 4.44526937,5.72914146 2.86638958,5.72914146 C1.28750978,5.72914146 0.0187670918,4.441452 0.0187670918,2.90182329 C0.0187670918,1.33420133 1.28750978,0.0745051096 2.86638958,0.0745051096 C4.44526937,0.0745051096 5.71401206,1.36219458 5.71401206,2.90182329 Z" id="Path"></path>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </svg></a>
+                  </span>
+                </li>
+                <li>
+                  <span>
+                    <span>Luca Scotti</span>
+                    <a href="https://orcid.org/0009-0007-1610-9341">
+                    <svg width="15px" height="15px" viewBox="0 0 72 72" version="1.1"
+                        xmlns="http://www.w3.org/2000/svg"
+                        xmlns:xlink="http://www.w3.org/1999/xlink">
+                        <title>Orcid logo</title>
+                        <g id="Symbols" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                            <g id="hero" transform="translate(-924.000000, -72.000000)" fill-rule="nonzero">
+                                <g id="Group-4">
+                                    <g id="vector_iD_icon" transform="translate(924.000000, 72.000000)">
+                                        <path d="M72,36 C72,55.884375 55.884375,72 36,72 C16.115625,72 0,55.884375 0,36 C0,16.115625 16.115625,0 36,0 C55.884375,0 72,16.115625 72,36 Z" id="Path" fill="#A6CE39"></path>
+                                        <g id="Group" transform="translate(18.868966, 12.910345)" fill="#FFFFFF">
+                                            <polygon id="Path" points="5.03734929 39.1250878 0.695429861 39.1250878 0.695429861 9.14431787 5.03734929 9.14431787 5.03734929 22.6930505 5.03734929 39.1250878"></polygon>
+                                            <path d="M11.409257,9.14431787 L23.1380784,9.14431787 C34.303014,9.14431787 39.2088191,17.0664074 39.2088191,24.1486995 C39.2088191,31.846843 33.1470485,39.1530811 23.1944669,39.1530811 L11.409257,39.1530811 L11.409257,9.14431787 Z M15.7511765,35.2620194 L22.6587756,35.2620194 C32.49858,35.2620194 34.7541226,27.8438084 34.7541226,24.1486995 C34.7541226,18.1301509 30.8915059,13.0353795 22.4332213,13.0353795 L15.7511765,13.0353795 L15.7511765,35.2620194 Z" id="Shape"></path>
+                                            <path d="M5.71401206,2.90182329 C5.71401206,4.441452 4.44526937,5.72914146 2.86638958,5.72914146 C1.28750978,5.72914146 0.0187670918,4.441452 0.0187670918,2.90182329 C0.0187670918,1.33420133 1.28750978,0.0745051096 2.86638958,0.0745051096 C4.44526937,0.0745051096 5.71401206,1.36219458 5.71401206,2.90182329 Z" id="Path"></path>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </svg></a>
+                  </span>
+                </li>
+                <li>
+                  <span>
+                    <span>Luotong Cheng</span>
+                  </span>
+                </li>
+              </ul>
+            </dd>
           </div>
           <div>
             <dt>
@@ -394,13 +565,13 @@ td pre {
             <dt>
               <a class="hover_property" href="http://purl.org/dc/terms/modified" title="Date on which the resource was changed. Defined in DCMI Metadata Terms">Date Modified</a>
             </dt>
-            <dd><p>2026-12-16</p></dd>
+            <dd><p>2026-12-19</p></dd>
           </div>
           <div>
             <dt>
               <a class="hover_property" href="http://purl.org/dc/terms/issued" title="Date of formal issuance of the resource. Defined in DCMI Metadata Terms">Date Issued</a>
             </dt>
-            <dd><p>2024-10-10</p></dd>
+            <dd><p>2026-12-18</p></dd>
           </div>
           <div>
             <dt>
@@ -500,18 +671,56 @@ cumulatively over time (Pianzola et al., 2020).</p>
 refactoring of the ontology. The ontology now adopts Erlangen
 CRM as its CRM foundation and uses a lightweight reuse strategy
 for selected LRMoo constructs, avoiding the import of the full
-LRMoo and CRM OWL dependency chain. The feature model has been
-revised through the DUL Region pattern, with G2_Feature
-represented as a region and GP0_has_feature aligned with the
-corresponding region relation.</p>
+LRMoo and CRM OWL dependency chain. These changes allow
+GOLEM to reuse established ontological frameworks while
+retaining control over the semantics and constraints specific
+to its own conceptualisation.</p>
+<p>The feature model has been revised through the DUL Region
+pattern, with G2_Feature represented as a region and
+GP0_has_feature aligned with the corresponding region relation.
+This revision provides a lightweight approach to feature
+modelling, avoiding the stronger metaphysical assumptions
+associated with the DOLCE-Lite-Plus account of qualities, while
+retaining a general structure for representing features across
+different types of narrative entities. It also establishes a
+common modelling pattern for character traits, object
+attributes, and textual features, while allowing feature
+taxonomies to be further specified through ecrm:E55_Type.</p>
 <p>The v2.0 revision further removes the use of
 dol:generically-dependent-on, avoiding an unnecessary semantic
 commitment where the relevant dependencies can instead be
-addressed through provenance mechanisms.</p>
+addressed through provenance mechanisms. This reduces reliance
+on a strong ontological relation when the intended connections
+concern the origin and documentation of information.</p>
+<p>The representation of narrative sequences has also been
+redesigned to ensure compliance with OWL 2 DL. The previous use
+of rdf:Seq and rdfs:member has been replaced by an explicit
+sequence-position pattern. Each position identifies a narrative
+unit and belongs to a narrative sequence, while ordering
+relations are established between positions rather than
+directly between narrative units. This distinction makes it
+possible to represent the same narrative unit in multiple
+sequences, with different positions and successors in each,
+supporting the representation of distinct narrative
+organisations such as fabula and syuzhet.</p>
+<p>G1_Character is partitioned into individual characters and
+character groups. Character-group membership is modelled
+through a mereological relation that accommodates
+heterogeneous members, including individual characters,
+objects, and other character groups, without entailing that
+every member is itself a character. Groups can be
+conceptualised either as aggregations of their members or as
+structured and functionally organised wholes, whose members
+may fulfil specific roles within the group. While the model
+captures the mereological basis of these conceptualisations,
+it adopts a lightweight formalisation of the ontological
+commitments associated with composition.</p>
 <p>These changes substantially reduce the ontology's import
-closure while preserving the intended semantics of the GOLEM
-conceptualization and improving computational tractability
-and maintainability.</p>
+closure, clarify its modelling commitments, and establish a
+more robust and expressive formal semantic framework,
+improving computational tractability and maintainability
+while preserving and strengthening the intended semantics
+of the GOLEM conceptualisation.</p>
 <p>The detailed description of each module can be read in the
 GitHub wiki:
 https://github.com/GOLEM-lab/golem-ontology/wiki</p>
@@ -867,6 +1076,19 @@ An instance of F2 Expression which includes spoken or written text may be multip
             </tr>
           </table>
         </div>
+        <div class="property entity" id="Agent">
+          <h3>Agent
+            <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>http://purl.org/dc/terms/Agent</code>
+              </td>
+            </tr>
+          </table>
+        </div>
         <div class="property entity" id="TimeInterval">
           <h3>Time Interval
             <sup class="sup-c" title="OWL/RDFS Class">c</sup>
@@ -892,6 +1114,32 @@ It can represent broad periods, like an era, or specific moments, like a single 
               </th>
               <td>
                 <pre>July 31, 1980 (Harry Potter's birthday)</pre>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="Organization">
+          <h3>Organization
+            <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>http://xmlns.com/foaf/0.1/Organization</code>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="Person">
+          <h3>Person
+            <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>http://xmlns.com/foaf/0.1/Person</code>
               </td>
             </tr>
           </table>
@@ -1023,7 +1271,7 @@ Any imaginary version of Harry Potter could be potentially true, as the Characte
                           <span class="cardinality">some</span>
                           <span>
                             <span>
-                              <a href="n4f9e0c3ae36b4dd49b8401ea74418465b25">n4f9e0c3ae36b4dd49b8401ea74418465b25</a>
+                              <a href="n167a810347fe45f1a2a76c23f03146c6b25">n167a810347fe45f1a2a76c23f03146c6b25</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -1124,7 +1372,7 @@ Any imaginary version of Harry Potter could be potentially true, as the Characte
                           <span class="cardinality">some</span>
                           <span>
                             <span>
-                              <a href="n4f9e0c3ae36b4dd49b8401ea74418465b31">n4f9e0c3ae36b4dd49b8401ea74418465b31</a>
+                              <a href="n167a810347fe45f1a2a76c23f03146c6b31">n167a810347fe45f1a2a76c23f03146c6b31</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -1143,7 +1391,7 @@ Any imaginary version of Harry Potter could be potentially true, as the Characte
                           <span class="cardinality">some</span>
                           <span>
                             <span>
-                              <a href="n4f9e0c3ae36b4dd49b8401ea74418465b35">n4f9e0c3ae36b4dd49b8401ea74418465b35</a>
+                              <a href="n167a810347fe45f1a2a76c23f03146c6b35">n167a810347fe45f1a2a76c23f03146c6b35</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -1238,7 +1486,7 @@ It is particularly apt to specify differences between canonical and fanfiction w
                       <span class="cardinality">some</span>
                       <span>
                         <span>
-                          <a href="n4f9e0c3ae36b4dd49b8401ea74418465b40">n4f9e0c3ae36b4dd49b8401ea74418465b40</a>
+                          <a href="n167a810347fe45f1a2a76c23f03146c6b40">n167a810347fe45f1a2a76c23f03146c6b40</a>
                           <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                         </span>
                       </span>
@@ -1614,7 +1862,7 @@ Afterward, Hyacinthus transforms into a flower.</pre>
                           <span class="cardinality">only</span>
                           <span>
                             <span>
-                              <a href="n4f9e0c3ae36b4dd49b8401ea74418465b51">n4f9e0c3ae36b4dd49b8401ea74418465b51</a>
+                              <a href="n167a810347fe45f1a2a76c23f03146c6b51">n167a810347fe45f1a2a76c23f03146c6b51</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -2587,7 +2835,7 @@ Membership may be nested through other character groups.</p></td>
                           <span class="cardinality">some</span>
                           <span>
                             <span>
-                              <a href="n4f9e0c3ae36b4dd49b8401ea74418465b71">n4f9e0c3ae36b4dd49b8401ea74418465b71</a>
+                              <a href="n167a810347fe45f1a2a76c23f03146c6b71">n167a810347fe45f1a2a76c23f03146c6b71</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -2625,7 +2873,7 @@ Membership may be nested through other character groups.</p></td>
                           <span class="cardinality">only</span>
                           <span>
                             <span>
-                              <a href="n4f9e0c3ae36b4dd49b8401ea74418465b76">n4f9e0c3ae36b4dd49b8401ea74418465b76</a>
+                              <a href="n167a810347fe45f1a2a76c23f03146c6b76">n167a810347fe45f1a2a76c23f03146c6b76</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -2824,7 +3072,7 @@ His anger reveals his jealousy (chapter 23 of Harry Potter and The Goblet of Fir
                           <span class="cardinality">some</span>
                           <span>
                             <span>
-                              <a href="n4f9e0c3ae36b4dd49b8401ea74418465b80">n4f9e0c3ae36b4dd49b8401ea74418465b80</a>
+                              <a href="n167a810347fe45f1a2a76c23f03146c6b80">n167a810347fe45f1a2a76c23f03146c6b80</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -2843,7 +3091,7 @@ His anger reveals his jealousy (chapter 23 of Harry Potter and The Goblet of Fir
                           <span class="cardinality">only</span>
                           <span>
                             <span>
-                              <a href="n4f9e0c3ae36b4dd49b8401ea74418465b84">n4f9e0c3ae36b4dd49b8401ea74418465b84</a>
+                              <a href="n167a810347fe45f1a2a76c23f03146c6b84">n167a810347fe45f1a2a76c23f03146c6b84</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -2862,7 +3110,7 @@ His anger reveals his jealousy (chapter 23 of Harry Potter and The Goblet of Fir
                           <span class="cardinality">only</span>
                           <span>
                             <span>
-                              <a href="n4f9e0c3ae36b4dd49b8401ea74418465b88">n4f9e0c3ae36b4dd49b8401ea74418465b88</a>
+                              <a href="n167a810347fe45f1a2a76c23f03146c6b88">n167a810347fe45f1a2a76c23f03146c6b88</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -2881,7 +3129,7 @@ His anger reveals his jealousy (chapter 23 of Harry Potter and The Goblet of Fir
                           <span class="cardinality">only</span>
                           <span>
                             <span>
-                              <a href="n4f9e0c3ae36b4dd49b8401ea74418465b92">n4f9e0c3ae36b4dd49b8401ea74418465b92</a>
+                              <a href="n167a810347fe45f1a2a76c23f03146c6b92">n167a810347fe45f1a2a76c23f03146c6b92</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -2900,7 +3148,7 @@ His anger reveals his jealousy (chapter 23 of Harry Potter and The Goblet of Fir
                           <span class="cardinality">only</span>
                           <span>
                             <span>
-                              <a href="n4f9e0c3ae36b4dd49b8401ea74418465b96">n4f9e0c3ae36b4dd49b8401ea74418465b96</a>
+                              <a href="n167a810347fe45f1a2a76c23f03146c6b96">n167a810347fe45f1a2a76c23f03146c6b96</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -2919,7 +3167,7 @@ His anger reveals his jealousy (chapter 23 of Harry Potter and The Goblet of Fir
                           <span class="cardinality">only</span>
                           <span>
                             <span>
-                              <a href="n4f9e0c3ae36b4dd49b8401ea74418465b100">n4f9e0c3ae36b4dd49b8401ea74418465b100</a>
+                              <a href="n167a810347fe45f1a2a76c23f03146c6b100">n167a810347fe45f1a2a76c23f03146c6b100</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -3091,7 +3339,7 @@ Ron threw away the fangs and broomstick [process event] he was holding and respo
                           <span class="cardinality">only</span>
                           <span>
                             <span>
-                              <a href="n4f9e0c3ae36b4dd49b8401ea74418465b110">n4f9e0c3ae36b4dd49b8401ea74418465b110</a>
+                              <a href="n167a810347fe45f1a2a76c23f03146c6b110">n167a810347fe45f1a2a76c23f03146c6b110</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -3110,7 +3358,7 @@ Ron threw away the fangs and broomstick [process event] he was holding and respo
                           <span class="cardinality">only</span>
                           <span>
                             <span>
-                              <a href="n4f9e0c3ae36b4dd49b8401ea74418465b114">n4f9e0c3ae36b4dd49b8401ea74418465b114</a>
+                              <a href="n167a810347fe45f1a2a76c23f03146c6b114">n167a810347fe45f1a2a76c23f03146c6b114</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -3129,7 +3377,7 @@ Ron threw away the fangs and broomstick [process event] he was holding and respo
                           <span class="cardinality">only</span>
                           <span>
                             <span>
-                              <a href="n4f9e0c3ae36b4dd49b8401ea74418465b118">n4f9e0c3ae36b4dd49b8401ea74418465b118</a>
+                              <a href="n167a810347fe45f1a2a76c23f03146c6b118">n167a810347fe45f1a2a76c23f03146c6b118</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -3148,7 +3396,7 @@ Ron threw away the fangs and broomstick [process event] he was holding and respo
                           <span class="cardinality">only</span>
                           <span>
                             <span>
-                              <a href="n4f9e0c3ae36b4dd49b8401ea74418465b122">n4f9e0c3ae36b4dd49b8401ea74418465b122</a>
+                              <a href="n167a810347fe45f1a2a76c23f03146c6b122">n167a810347fe45f1a2a76c23f03146c6b122</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -3167,7 +3415,7 @@ Ron threw away the fangs and broomstick [process event] he was holding and respo
                           <span class="cardinality">only</span>
                           <span>
                             <span>
-                              <a href="n4f9e0c3ae36b4dd49b8401ea74418465b126">n4f9e0c3ae36b4dd49b8401ea74418465b126</a>
+                              <a href="n167a810347fe45f1a2a76c23f03146c6b126">n167a810347fe45f1a2a76c23f03146c6b126</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -3266,7 +3514,7 @@ Unlike roles associated with narrative events, relationship roles characterise a
                           <span class="cardinality">some</span>
                           <span>
                             <span>
-                              <a href="n4f9e0c3ae36b4dd49b8401ea74418465b131">n4f9e0c3ae36b4dd49b8401ea74418465b131</a>
+                              <a href="n167a810347fe45f1a2a76c23f03146c6b131">n167a810347fe45f1a2a76c23f03146c6b131</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -3406,7 +3654,7 @@ H5: Zephyros is the West Wind. (durative-constant)</pre>
                           <span class="cardinality">some</span>
                           <span>
                             <span>
-                              <a href="n4f9e0c3ae36b4dd49b8401ea74418465b136">n4f9e0c3ae36b4dd49b8401ea74418465b136</a>
+                              <a href="n167a810347fe45f1a2a76c23f03146c6b136">n167a810347fe45f1a2a76c23f03146c6b136</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -3463,7 +3711,7 @@ H5: Zephyros is the West Wind. (durative-constant)</pre>
                           <span class="cardinality">only</span>
                           <span>
                             <span>
-                              <a href="n4f9e0c3ae36b4dd49b8401ea74418465b142">n4f9e0c3ae36b4dd49b8401ea74418465b142</a>
+                              <a href="n167a810347fe45f1a2a76c23f03146c6b142">n167a810347fe45f1a2a76c23f03146c6b142</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -3582,7 +3830,7 @@ For example, hylemes (Zgoll et al., 2023; Pannach, 2023) are narrative units (st
                           <span class="cardinality">some</span>
                           <span>
                             <span>
-                              <a href="n4f9e0c3ae36b4dd49b8401ea74418465b147">n4f9e0c3ae36b4dd49b8401ea74418465b147</a>
+                              <a href="n167a810347fe45f1a2a76c23f03146c6b147">n167a810347fe45f1a2a76c23f03146c6b147</a>
                               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                             </span>
                           </span>
@@ -5266,6 +5514,19 @@ No further dependence is implied (e.g. mereological, causal).</p></li>
             </tr>
           </table>
         </div>
+        <div class="property entity" id="homepage">
+          <h3>homepage
+            <sup class="sup-op" title="OWL Object Property">op</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>http://xmlns.com/foaf/0.1/homepage</code>
+              </td>
+            </tr>
+          </table>
+        </div>
         <div class="property entity" id="GP0_has_feature">
           <h3>has feature
             <sup class="sup-op" title="OWL Object Property">op</sup>
@@ -6161,6 +6422,19 @@ No further dependence is implied (e.g. mereological, causal).</p></li>
             </tr>
           </table>
         </div>
+        <div class="property entity" id="name">
+          <h3>name
+            <sup class="sup-dp" title="OWL Datatype Property">dp</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>http://xmlns.com/foaf/0.1/name</code>
+              </td>
+            </tr>
+          </table>
+        </div>
       </div>
       <div class="section" id="annotationproperties">
         <h2>Annotation Properties</h2>
@@ -6573,7 +6847,16 @@ No further dependence is implied (e.g. mereological, causal).</p></li>
               <a href="#F2Expression">F2 Expression</a>
             </li>
             <li>
+              <a href="#Agent">Agent</a>
+            </li>
+            <li>
               <a href="#TimeInterval">Time Interval</a>
+            </li>
+            <li>
+              <a href="#Organization">Organization</a>
+            </li>
+            <li>
+              <a href="#Person">Person</a>
             </li>
             <li>
               <a href="#G0Character-Stoff">G0 Character-Stoff</a>
@@ -6823,6 +7106,9 @@ No further dependence is implied (e.g. mereological, causal).</p></li>
               <a href="#temporallyoverlaps">temporally overlaps</a>
             </li>
             <li>
+              <a href="#homepage">homepage</a>
+            </li>
+            <li>
               <a href="#GP0_has_feature">has feature</a>
             </li>
             <li>
@@ -6873,6 +7159,9 @@ No further dependence is implied (e.g. mereological, causal).</p></li>
           <ul class="second">
             <li>
               <a href="#P90hasvalue">P90 has value</a>
+            </li>
+            <li>
+              <a href="#name">name</a>
             </li>
           </ul>
         </li>
