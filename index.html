@@ -103,22 +103,81 @@
       </p>
 
       <p>
-        GOLEM v2.0 introduces a major architectural and semantic refactoring.
-        It adopts Erlangen CRM as its CRM foundation and reuses selected LRMoo
-        constructs through a lightweight strategy, avoiding the import of the
-        full LRMoo and CRM OWL dependency chain. The feature model has been
-        revised through the DUL Region pattern, with <code>G2_Feature</code>
-        represented as a region and <code>GP0_has_feature</code> aligned with
-        the corresponding region relation. The revision also removes
-        <code>dol:generically-dependent-on</code>, avoiding an unnecessary
-        semantic commitment where dependencies can instead be addressed through
-        provenance mechanisms. These changes reduce the ontology's import
-        closure while preserving its intended semantics and improving
-        computational tractability and maintainability. Detailed descriptions
+        GOLEM v2.0 introduces a major architectural and semantic
+        refactoring of the ontology. The ontology now adopts Erlangen
+        CRM as its CRM foundation and uses a lightweight reuse strategy
+        for selected LRMoo constructs, avoiding the import of the full
+        LRMoo and CRM OWL dependency chain. These changes allow
+        GOLEM to reuse established ontological frameworks while
+        retaining control over the semantics and constraints specific
+        to its own conceptualisation.
+      </p>
+
+      <p>
+        The feature model has been revised through the DUL Region
+        pattern, with <code>G2_Feature</code> represented as a region and
+        <code>GP0_has_feature</code> aligned with the corresponding region relation.
+        This revision provides a lightweight approach to feature
+        modelling, avoiding the stronger metaphysical assumptions
+        associated with the DOLCE-Lite-Plus account of qualities, while
+        retaining a general structure for representing features across
+        different types of narrative entities. It also establishes a
+        common modelling pattern for character traits, object
+        attributes, and textual features, while allowing feature
+        taxonomies to be further specified through <code>ecrm:E55_Type</code>.
+      </p>
+
+      <p>
+        The v2.0 revision further removes the use of
+        <code>dol:generically-dependent-on</code>, avoiding an unnecessary semantic
+        commitment where the relevant dependencies can instead be
+        addressed through provenance mechanisms. This reduces reliance
+        on a strong ontological relation when the intended connections
+        concern the origin and documentation of information.
+      </p>
+
+      <p>
+        The representation of narrative sequences has also been
+        redesigned to ensure compliance with OWL 2 DL. The previous use
+        of <code>rdf:Seq</code> and <code>rdfs:member</code> has been replaced by an explicit
+        sequence-position pattern. Each position identifies a narrative
+        unit and belongs to a narrative sequence, while ordering
+        relations are established between positions rather than
+        directly between narrative units. This distinction makes it
+        possible to represent the same narrative unit in multiple
+        sequences, with different positions and successors in each,
+        supporting the representation of distinct narrative
+        organisations such as fabula and syuzhet.
+      </p>
+
+      <p>
+        <code>G1_Character</code> is partitioned into individual characters and
+        character groups. Character-group membership is modelled
+        through a mereological relation that accommodates
+        heterogeneous members, including individual characters,
+        objects, and other character groups, without entailing that
+        every member is itself a character. Groups can be
+        conceptualised either as aggregations of their members or as
+        structured and functionally organised wholes, whose members
+        may fulfil specific roles within the group. While the model
+        captures the mereological basis of these conceptualisations,
+        it adopts a lightweight formalisation of the ontological
+        commitments associated with composition.
+      </p>
+
+      <p>
+        These changes substantially reduce the ontology's import
+        closure, clarify its modelling commitments, and establish a
+        more robust and expressive formal semantic framework,
+        improving computational tractability and maintainability
+        while preserving and strengthening the intended semantics
+        of the GOLEM conceptualisation.
+        Detailed descriptions
         of the individual modules are available in the GOLEM ontology
         <a href="https://github.com/GOLEM-lab/golem-ontology/wiki"
            target="_blank" rel="noopener noreferrer">documentation</a> on GitHub.
       </p>
+
     </section>
 
     <section class="section section-ontology" id="resources">
