@@ -1,10 +1,10 @@
-## OWL Ontology Validator
+# OWL Ontology Validator
 
-This script validates an OWL ontology through a set of configurable validation stages. It can be used both locally during development and in automated deployment workflows.
+This script validates an OWL ontology through a set of configurable validation stages. It can be used locally during development and in automated deployment workflows, either directly on the host system or through Docker.
 
 It uses [ROBOT](https://robot.obolibrary.org/) to parse the source ontology, resolve and merge its complete import closure, validate the OWL 2 DL profile, and perform logical reasoning with the HermiT reasoner.
 
-### Validation stages
+## Validation stages
 
 The validator supports three independent stages:
 
@@ -17,15 +17,30 @@ The validator supports three independent stages:
 
 Multiple individual stages can be combined in a single execution.
 
-### Requirements
+## Requirements
 
+### Native execution
+
+- Bash.
 - Java runtime.
 - `curl` or `wget` for downloading ROBOT when it is not already cached.
-- ROBOT is downloaded automatically; its JAR is not included in the repository.
 
-The validator uses **ROBOT 1.9.11** by default. The downloaded JAR is stored outside the repository in a local cache.
+ROBOT is downloaded automatically when required; its JAR is not included in the repository.
 
-### Usage
+### Docker execution
+
+- Docker Engine or a compatible Docker installation.
+- Docker Compose is not required.
+
+The repository provides a Dockerfile at `docker/validator/Dockerfile`, which defines an environment containing Java 17 and ROBOT 1.9.11.
+
+The image can be built locally and reused for subsequent validation runs.
+
+## Usage
+
+The validator can be executed directly on the host system or inside the provided Docker image.
+
+### Native execution
 
 From the repository root:
 
@@ -82,7 +97,43 @@ Display available options:
 ./scripts/validator/validate.sh --help
 ```
 
-### Options
+### Docker execution
+
+First, build the validator image from the repository root:
+
+```bash
+docker build \
+    --build-arg ROBOT_VERSION=1.9.11 \
+    --tag golem-validator:1.9.11 \
+    --file docker/validator/Dockerfile \
+    .
+```
+
+The repository root is used as the build context, while the Dockerfile defines the Java runtime and ROBOT installation.
+
+Once the image has been built, run the validator by mounting the repository into the container:
+
+```bash
+docker run --rm \
+    --user "$(id -u):$(id -g)" \
+    -e ROBOT_MEMORY=8G \
+    -e HOME=/tmp/golem-home \
+    -e XDG_CACHE_HOME=/tmp/golem-cache \
+    -v "$(pwd):/workspace" \
+    -w /workspace \
+    golem-validator:1.9.11 \
+    ./scripts/validator/validate.sh \
+    --full \
+    golem_dev/golem_source/golem_v2-0_dev.ttl
+```
+
+The repository is mounted at `/workspace`, making the ontology source files and imported ontologies accessible to the validator.
+
+The container runs using the host user's numeric UID and GID to avoid creating root-owned files in the mounted repository. Temporary home and cache directories are configured inside the container.
+
+The same invocation can be used with any supported validation option and ontology source path.
+
+## Options
 
 | Option | Description |
 |---|---|
@@ -98,11 +149,11 @@ The Java heap allocation can also be configured through the `ROBOT_MEMORY` envir
 
 The default allocation is `8G`. The `--memory` option takes precedence over `ROBOT_MEMORY`.
 
-### ROBOT management and caching
+## ROBOT management and caching
 
 The validator uses ROBOT **1.9.11** by default.
 
-If no custom JAR is specified through `--robot` or the `ROBOT_JAR` environment variable, the script automatically downloads ROBOT when it is not already available in the local cache.
+When executed natively, if no custom JAR is specified through `--robot` or the `ROBOT_JAR` environment variable, the script automatically downloads ROBOT when it is not already available in the local cache.
 
 The default cache location is:
 
@@ -114,7 +165,9 @@ The cache location follows the XDG Base Directory convention and can be overridd
 
 This approach avoids storing the ROBOT JAR in the repository and allows developers to reuse the same downloaded version across local validation runs.
 
-### Execution and temporary files
+When executed through Docker, the ROBOT JAR is already included in the image at `/opt/robot/robot.jar`. The `ROBOT_JAR` environment variable is configured accordingly, so no additional download or cache is required at runtime.
+
+## Execution and temporary files
 
 The validator creates a temporary workspace for intermediate files, including the merged import closure and validation reports.
 
@@ -122,29 +175,48 @@ Temporary files are automatically removed when execution terminates.
 
 The script terminates immediately with a non-zero exit status if any requested validation stage fails.
 
-### GitHub Actions
+## GitHub Actions
 
-The same validation script is executed in GitHub Actions. ROBOT is downloaded automatically to the runner's temporary cache when necessary.
+The release publication workflow uses the Docker-based validator to provide a consistent validation environment.
 
-Example workflow step:
+The workflow builds the image from `docker/validator/Dockerfile` and executes the validation script inside the resulting container.
+
+The selected release ontology and the repository's imported ontologies are made available through a mounted workspace.
+
+Example workflow steps:
 
 ```yaml
-- name: Validate OWL ontology
+- name: Build GOLEM validator image
+  shell: bash
+  run: |
+    set -euo pipefail
+
+    docker build \
+      --build-arg ROBOT_VERSION=1.9.11 \
+      --tag golem-validator:1.9.11 \
+      --file docker/validator/Dockerfile \
+      .
+
+- name: Validate ontology in Docker
   shell: bash
   env:
     ROBOT_MEMORY: 8G
   run: |
     set -euo pipefail
 
-    export XDG_CACHE_HOME="$RUNNER_TEMP/golem-validator-cache"
-
     ttl_file="${{ steps.release.outputs.ttl_file }}"
 
-    ./scripts/validator/validate.sh \
+    docker run --rm \
+      --user "$(id -u):$(id -g)" \
+      --env ROBOT_MEMORY \
+      --env HOME=/tmp/golem-home \
+      --env XDG_CACHE_HOME=/tmp/golem-cache \
+      --volume "$GITHUB_WORKSPACE:/workspace" \
+      --workdir /workspace \
+      golem-validator:1.9.11 \
+      ./scripts/validator/validate.sh \
       --full \
       "$ttl_file"
 ```
 
-The ROBOT JAR is stored in the runner's temporary directory rather than the repository. No separate ROBOT download step or externally managed machine is required.
-
-The same validation procedure is therefore used locally and during deployment, ensuring consistency between development and publication workflows.
+The image is built directly by the workflow and does not need to be published to an external container registry.
