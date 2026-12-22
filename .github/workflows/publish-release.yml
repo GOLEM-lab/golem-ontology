@@ -136,36 +136,51 @@ jobs:
 
 
       # ----------------------------------------------------------------
-      # 3. Validate OWL 2 DL profile and check consistency and coherence
+      # 3. Build the GOLEM ontology validator image
       # ----------------------------------------------------------------
 
-      - name: Set up Java for OWL 2 DL validation
-        uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: '17'
+      - name: Build GOLEM validator image
+        shell: bash
+        run: |
+          set -euo pipefail
 
-      - name: Validate OWL 2 DL profile and check logical coherence
+          docker build \
+            --build-arg ROBOT_VERSION=1.9.11 \
+            --tag golem-validator:1.9.11 \
+            --file docker/validator/Dockerfile \
+            .
+
+      # ----------------------------------------------------------------
+      # 4. Validate OWL 2 DL profile and check logical coherence
+      # ----------------------------------------------------------------
+
+      - name: Validate ontology in Docker
         shell: bash
         env:
           ROBOT_MEMORY: 8G
         run: |
           set -euo pipefail
 
-          export XDG_CACHE_HOME="$RUNNER_TEMP/golem-validator-cache"
-
           ttl_file="${{ steps.release.outputs.ttl_file }}"
 
           echo "Validating OWL 2 DL profile and checking coherence:"
           echo "  Ontology: $ttl_file"
+          echo "  Image:    golem-validator:1.9.11"
 
-          ./scripts/validator/validate.sh \
+          docker run --rm \
+            --user "$(id -u):$(id -g)" \
+            --env ROBOT_MEMORY \
+            --env HOME=/tmp/golem-home \
+            --env XDG_CACHE_HOME=/tmp/golem-cache \
+            --volume "$GITHUB_WORKSPACE:/workspace" \
+            --workdir /workspace \
+            golem-validator:1.9.11 \
+            ./scripts/validator/validate.sh \
             --full \
             "$ttl_file"
 
-
       # ------------------------------------------------------------
-      # 4. Generate RDF/XML and JSON-LD serializations
+      # 5. Generate RDF/XML and JSON-LD serializations
       # ------------------------------------------------------------
 
       - name: Generate RDF serializations
@@ -185,7 +200,7 @@ jobs:
 
 
       # ------------------------------------------------------------
-      # 5. Set up Python for PyLODE
+      # 6. Set up Python for PyLODE
       #
       # PyLODE is installed directly rather than through the
       # pylode-to-pages GitHub Action.
@@ -212,7 +227,7 @@ jobs:
 
 
       # ------------------------------------------------------------
-      # 6. Generate PyLODE documentation
+      # 7. Generate PyLODE documentation
       # ------------------------------------------------------------
 
       - name: Generate PyLODE documentation
@@ -244,7 +259,7 @@ jobs:
 
 
       # ------------------------------------------------------------
-      # 7. Fix PyLODE 'skos:example' text wrapping
+      # 8. Fix PyLODE 'skos:example' text wrapping
       # ------------------------------------------------------------
 
       - name: Fix PyLODE example text wrapping
@@ -284,7 +299,7 @@ jobs:
 
 
       # ------------------------------------------------------------
-      # 8. Clean PyLODE auxiliary output
+      # 9. Clean PyLODE auxiliary output
       # ------------------------------------------------------------
 
       - name: Clean PyLODE auxiliary output
@@ -308,7 +323,7 @@ jobs:
 
 
       # ------------------------------------------------------------
-      # 9. Determine the newest release
+      # 10. Determine the newest release
       # ------------------------------------------------------------
 
       - name: Find latest release
@@ -334,7 +349,7 @@ jobs:
 
 
       # ------------------------------------------------------------
-      # 10. Update stable aliases
+      # 11. Update stable aliases
       # ------------------------------------------------------------
 
       - name: Update stable aliases
@@ -386,7 +401,7 @@ jobs:
 
 
       # ------------------------------------------------------------
-      # 11. Commit generated release artifacts
+      # 12. Commit generated release artifacts
       # ------------------------------------------------------------
 
       - name: Commit generated release artifacts
@@ -408,7 +423,7 @@ jobs:
 
 
       # ------------------------------------------------------------
-      # 12. Checkout gh-pages separately
+      # 13. Checkout gh-pages separately
       # ------------------------------------------------------------
 
       - name: Checkout gh-pages for deployment
@@ -420,7 +435,7 @@ jobs:
 
 
       # ------------------------------------------------------------
-      # 13. Synchronize published ontology files
+      # 14. Synchronize published ontology files
       #
       # Replace only current/ and releases/ on gh-pages.
       # Preserve index.html, CNAME, .nojekyll, stylesheets,
@@ -455,7 +470,7 @@ jobs:
 
 
       # ------------------------------------------------------------
-      # 14. Commit and push the deployment
+      # 15. Commit and push the deployment
       # ------------------------------------------------------------
 
       - name: Commit and push gh-pages updates

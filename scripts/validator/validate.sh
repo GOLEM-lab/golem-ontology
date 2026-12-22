@@ -413,7 +413,7 @@ info "GOLEM Ontology Validator"
 
 printf '  Ontology: %s\n' "$SOURCE"
 printf '  ROBOT:    %s\n' "$ROBOT_JAR"
-printf '  Version:  %s (automatic cache version)\n' "$ROBOT_VERSION"
+printf '  Version:  %s\n' "$ROBOT_VERSION"
 printf '  Memory:   %s\n' "$MEMORY"
 printf '  Workspace: %s\n' "$WORK_DIR"
 
